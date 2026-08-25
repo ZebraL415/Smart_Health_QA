@@ -1,63 +1,197 @@
-# 坐得健康 · 智能健康问答系统 3.0.1
+# 坐得健康 · 智能健康问答系统
 
-这是一个面向办公室久坐场景的课程实验软件。它先从本地 CSV 与 OWL 中检索可追溯证据，再组织回答；可选接入本地 Ollama 或云端 DeepSeek，但 LLM 不能绕过医学边界，也不能替代原始证据。
+[![跨平台检查](https://github.com/ZebraL415/Smart_Health_QA/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraL415/Smart_Health_QA/actions/workflows/ci.yml)
 
-GitHub：`git@github.com:ZebraL415/Smart_Health_QA.git`
+一个面向办公室久坐场景的健康科普问答系统。它从本地 CSV 知识库和 OWL 本体中检索证据，给出带来源的建议；不连接大模型也能完整运行，并可按需接入本地 Ollama 或云端 DeepSeek。
 
-## 本次交付
+当前版本：`3.0.1` · 支持 macOS / Windows · 默认仅在本机运行
 
-- 280 条启用知识、1137 条口语关键词、57 个本体类、360 条关系。
-- 24 个登记来源（其中 21 个已被当前记录引用）和 280 条逐记录证据链，知识页可直接打开原始来源。
-- CSV、OWL、来源、别名、概念和清单均由 `database/master` 自动生成，避免双份手工维护。
-- 智能问答、知识浏览、本体图谱、资料来源和系统状态五个页面。
-- 对话存档、删除、上下文承接、否定语义和“做过但仍无效”的替代方案处理。
-- 本体增强和 LLM 增强开关；Ollama 与 DeepSeek 两套接口并存。
-- macOS 与 Windows 启动脚本，项目可放在中文或带空格的路径。
+> [!WARNING]
+> 本项目用于课程实验和一般健康科普，不提供医学诊断、处方或治疗。当前知识已完成来源与逻辑审计，但持证临床人员逐条复核覆盖率仍为 **0%**；出现持续、加重或紧急症状时应及时就医。
 
-> 医学边界：当前启用记录完成了来源和逻辑审计，但持证临床人员逐条复核覆盖率仍为 **0%**。软件只能用于课程实验和一般科普，不能标注为医学审核通过，不能用于诊断、处方或治疗。
+## 这个项目能做什么
 
-## 从零开始运行
+| 功能 | 用户能看到什么 |
+| --- | --- |
+| 智能问答 | 输入“久坐后手麻怎么办”等自然语言问题，获得核心建议和关联方案 |
+| 证据追溯 | 展开“系统为什么这样回答”，查看原始知识、来源和本体关系 |
+| 上下文对话 | 在同一对话中继续追问，识别“已经试过但没用”等否定和替代意图 |
+| 知识浏览 | 搜索、筛选本地知识记录，核对来源与适用边界 |
+| 本体图谱 | 查看健康问题、方案和来源之间的关系 |
+| 对话管理 | 新建、保存和删除本机对话记录 |
+| 增强开关 | 在系统状态页独立开启或关闭本体增强、LLM 增强 |
+| 系统检查 | 查看数据版本、记录数量、模型状态和运行环境 |
 
-需要 Python 3.10—3.13，推荐 3.11 或 3.12。首次安装需要联网下载 `jieba`；之后不启用云端 LLM 时可离线运行。
+当前本地数据库包含：
 
-### macOS
+- 280 条启用知识记录、1137 条口语关键词；
+- 57 个本体类、360 条关系；
+- 24 个登记来源，其中 21 个已被当前记录引用；
+- 280 条逐记录证据链。
 
-1. 双击 `启动_macOS.command`；首次运行会自动建立 `.venv` 并安装依赖。
-2. 浏览器未自动打开时，访问终端显示的 `http://127.0.0.1:8765`。
-3. 停止时回到终端按 `Control + C`。
+## 五分钟开始使用
 
-若重复双击，启动器会识别已经运行的本系统并直接打开原页面；若 `8765` 被其他软件占用，则自动选择另一个本机端口，并在终端显示实际网址。
+### 1. 准备环境
 
-终端方式：
+| 项目 | 要求 |
+| --- | --- |
+| 操作系统 | macOS 或 Windows 10/11 |
+| Python | 3.10—3.13，推荐 3.11 或 3.12 |
+| 浏览器 | Safari、Chrome、Edge、Firefox 等现代浏览器 |
+| 网络 | 首次安装依赖时需要；不使用云端 LLM 时，之后可离线运行 |
+| 大模型 | 非必需，核心问答无需模型即可工作 |
+
+先安装 [Python](https://www.python.org/downloads/)。Windows 安装时请勾选 **Add Python to PATH**。
+
+### 2. 下载项目
+
+熟悉 Git 的用户可以运行：
+
+```bash
+git clone https://github.com/ZebraL415/Smart_Health_QA.git
+cd Smart_Health_QA
+```
+
+也可以在 GitHub 页面选择 **Code → Download ZIP**，解压后进入项目文件夹。
+
+### 3. 启动软件
+
+#### macOS
+
+双击根目录中的 `启动_macOS.command`。首次启动会自动创建 `.venv` 虚拟环境并安装依赖。
+
+也可以使用终端：
 
 ```bash
 sh scripts/setup_mac.sh
 sh scripts/run_mac.command
 ```
 
-### Windows 10/11
+如果 macOS 阻止首次打开，请在“系统设置 → 隐私与安全性”中允许该脚本，或在项目目录运行：
 
-1. 安装 Python 3.10—3.13，并勾选 “Add Python to PATH”。
-2. 双击 `启动_Windows.bat`；首次运行会自动建立 `.venv` 并安装依赖。
-3. 停止时在命令窗口按 `Ctrl + C`，或直接关闭窗口。
+```bash
+chmod +x 启动_macOS.command scripts/*.command scripts/*.sh
+```
 
-## LLM 是可选增强，不是运行前提
+#### Windows 10/11
 
-- 不配置模型：系统使用确定性检索、本体关系和证据模板，全部核心功能仍可运行。
-- 本地 Ollama：在系统状态页选择 Ollama；需另行安装模型。
-- 云端 DeepSeek：在系统状态页选择模型并载入临时 API Key。Key 仅保存在当前 Python 进程内存，不写入文件、SQLite、浏览器存储或日志；关闭软件后清除。
-- 云端模式会发送当前问题和最少量上下文，请勿输入姓名、证件号、联系方式等可识别个人信息。
+双击根目录中的 `启动_Windows.bat`。首次启动会自动创建 `.venv` 虚拟环境并安装依赖。
 
-## 数据库怎样维护
+也可以在命令提示符中运行：
 
-正式编辑只发生在 `database/master/*.csv`，不要直接修改 `data/knowledge.csv` 或 OWL：
+```bat
+scripts\setup_windows.bat
+scripts\run_windows.bat
+```
+
+### 4. 打开和停止
+
+启动成功后，浏览器通常会自动打开。若没有弹出页面，请访问终端或命令窗口中显示的网址，默认是：
+
+```text
+http://127.0.0.1:8765
+```
+
+如果 `8765` 已被占用，启动器会寻找其他可用端口，并显示实际网址。重复启动时，启动器会尽量识别已运行的本系统并打开原页面。
+
+停止软件：
+
+- macOS：回到终端按 `Control + C`；
+- Windows：回到命令窗口按 `Ctrl + C`，或关闭该窗口。
+
+## 第一次打开后怎么用
+
+1. 在左侧点击“新建对话”。
+2. 在“智能问答”页输入一个具体问题，例如“久坐后右手有点麻怎么办”。
+3. 先阅读核心回答和补充方案；需要核对依据时，展开“系统为什么这样回答”。
+4. 可以继续追问，例如“这个动作已经做过但还是疼”，系统会结合当前对话重新判断。
+5. 前往“知识浏览”“本体图谱”和“资料来源”查看原始数据；在“系统状态”中管理增强开关与模型配置。
+
+提问时尽量写清楚部位、症状、持续时间和已经尝试过的方法。信息不足或超出知识范围时，系统可能返回“信息不足”或“超出当前范围”，而不是编造答案。
+
+## 系统怎样生成回答
+
+```text
+用户问题与当前对话
+        ↓
+部位、症状、否定、意图和医学边界识别
+        ↓
+本地知识检索 ── 可选的一跳本体关系扩展
+        ↓
+证据筛选、排序与安全检查
+        ↓
+确定性回答模板 ── 可选的 LLM 证据约束整理
+        ↓
+回答 + 原始知识 + 来源 + 检索说明
+```
+
+LLM 只能整理已经检索到的证据，不能添加未经本地知识库支持的医学结论，也不能绕过急症、用药和越界规则。检索设计详见 [检索规则](docs/RETRIEVAL_RULES.md)，整体组件关系见 [系统架构](docs/ARCHITECTURE.md)。
+
+## 是否需要配置大模型
+
+不需要。不配置模型时，确定性检索、本体增强、来源追溯、对话和所有管理页面仍可使用。
+
+> [!NOTE]
+> LLM 是可选的语言整理层，不是知识来源。课堂演示或离线使用可保持关闭；希望回答更自然时，再在“系统状态”页启用。
+
+系统保留两类接口：
+
+| 接口 | 适合场景 | 额外准备 |
+| --- | --- | --- |
+| Ollama | 数据不离开本机、电脑性能允许 | 安装 Ollama 并下载兼容模型 |
+| DeepSeek API | 不希望在本机部署模型 | 可用 API Key 和网络连接 |
+
+DeepSeek Key 只保存在当前 Python 进程内存中，不写入配置文件、SQLite、浏览器存储或日志；软件关闭后即清除。云端模式会发送当前问题和最少量对话上下文，请勿输入姓名、证件号、联系方式或其他敏感信息。模型安装和接口说明见 [LLM 扩展文档](docs/LLM_EXTENSION.md)。
+
+## 使用边界和已知限制
+
+- **覆盖范围有限**：知识主要覆盖久坐、肩颈腰背、眼部疲劳、手腕不适、下肢循环、消化代谢和疲劳情绪等办公室健康主题，不是开放领域医学问答。
+- **不是临床系统**：不得将结果用于诊断、处方、急救判断或替代医生意见。
+- **数据仍在扩充**：280 条知识无法覆盖所有表达和个体情况，低相关问题会被拒答或提示补充信息。
+- **来源不等于临床复核**：来源和证据链可追溯，但当前尚未完成持证临床人员逐条审核。
+- **LLM 不保证更正确**：模型可能改善语言连贯性，却不会扩大经过验证的知识范围。
+- **跨平台验证有边界**：持续集成会在 macOS、Windows 的 Python 3.11/3.12 上执行代码检查；正式交付前仍应在目标 Windows 10/11 真机完成一次双击安装、启动、提问和停止验收。
+- **仅供当前项目使用**：仓库目前未附开放源代码许可证，未获得明确授权前，不应将代码或数据用于商业产品或医学部署。
+
+医学安全设计详见 [医学安全说明](docs/MEDICAL_SAFETY.md)。
+
+## 文件组织
+
+```text
+Smart_Health_QA/
+├── app.py                         程序统一入口
+├── 启动_macOS.command             macOS 一键启动
+├── 启动_Windows.bat               Windows 一键启动
+├── database/
+│   ├── master/                   唯一可编辑的主数据
+│   ├── raw/v2.7.0/               冻结的旧版原始数据
+│   ├── evaluation/               回归测试和独立挑战样本
+│   ├── audit/                    构建、来源和评测报告
+│   ├── schema/                   字段定义
+│   └── 健康知识数据库_3.0.xlsx    供人工浏览和复核的工作簿
+├── data/                         由构建脚本生成的运行数据和 OWL
+├── config/                       程序设置与生成配置
+├── src/health_qa/                查询理解、检索、安全、回答、存储和 API
+├── web/                          本地 Web 界面
+├── scripts/                      安装、启动、数据构建和评测脚本
+├── tests/                        自动化测试
+├── docs/                         架构、规则、安全和迭代文档
+├── runtime/                      本机对话数据库，不提交到 Git
+└── logs/                         本机审计日志，不提交到 Git
+```
+
+第一次阅读代码，建议从 `app.py`、`src/health_qa/application.py`、`src/health_qa/retrieval.py` 和 `web/` 开始。
+
+## 数据库和 OWL 怎样维护
+
+`database/master/*.csv` 是唯一权威编辑层。`data/knowledge.csv`、`data/health_ontology.owl`、`config/*.json` 和清单文件均由脚本生成，不应手工维护多份副本。
 
 ```text
 database/master/*.csv
         │  scripts/build_database.py
         ▼
-data/*.csv + health_ontology.owl + config/*.json + manifest.json
-        │  启动时 SHA-256、一致性与关系校验
+data/*.csv + OWL + config/*.json + manifest.json
+        │  哈希、一致性、关系和来源校验
         ▼
 检索 / 本体增强 / 证据展示 / 可选 LLM 整理
 ```
@@ -70,55 +204,84 @@ python3 scripts/build_database.py --check
 .venv/bin/python app.py --validate
 ```
 
-Windows 将最后一条换成 `.venv\Scripts\python.exe app.py --validate`。字段、来源准入、迭代步骤和文件关系见 [数据库交付说明](database/README.md)。
+Windows 的最后一条命令为：
 
-## 精简验收
+```bat
+.venv\Scripts\python.exe app.py --validate
+```
 
-常规提交只运行发布阻断项；检索链路变更时额外运行 50 条独立语义挑战集：
+字段含义、来源准入、版本迭代和正式接入流程见 [数据库维护说明](database/README.md) 与 [数据字典](docs/DATA_DICTIONARY.md)。
+
+## 验证和测试
+
+运行完整自动化测试：
 
 ```bash
-.venv/bin/python -m unittest tests.test_core tests.test_api tests.test_portability -v
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
-验收覆盖数据清单与哈希、关键急症、用药边界、否定语义、失败方案上下文、280 条分页、API、本地资源和跨平台路径。50 条独立挑战集还覆盖部位＋症状组合、局部否定、多概念、信息不足和跨领域干扰；报告保存在 `database/audit/semantic_retrieval_report.json`。
+Windows：
 
-## 文件结构
-
-```text
-├── app.py                         统一入口
-├── database/
-│   ├── master/                   唯一可编辑的主数据
-│   ├── raw/v2.7.0/               冻结的旧版原始数据
-│   ├── evaluation/               回归与独立挑战样本
-│   ├── audit/                    构建、来源和测试报告
-│   └── 健康知识数据库_3.0.xlsx    供人工浏览与复核的工作簿
-├── data/                         软件运行文件，由构建脚本生成
-├── config/                       生成配置与程序设置
-├── src/health_qa/                加载、检索、安全、回答与 API
-├── web/                          本地前端
-├── tests/                        精简发布验收与 LLM 单元测试
-├── scripts/                      构建、校验、启动和评测
-├── docs/                         架构、安全、迭代与报告
-├── runtime/                      本机对话 SQLite，不提交
-└── logs/                         本机审计日志，不提交
+```bat
+.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-## 常用命令
+检索逻辑发生变化时，再运行独立语义挑战集：
 
 ```bash
-.venv/bin/python app.py --validate
-.venv/bin/python app.py --no-llm
-.venv/bin/python app.py --no-ontology
-.venv/bin/python app.py --cli
+.venv/bin/python scripts/evaluate_retrieval.py \
+  --cases database/evaluation/independent_challenge.csv \
+  --output database/audit/semantic_retrieval_report.json
 ```
 
-可加 `--no-browser`、`--port 9000` 或 `--host 127.0.0.1`。默认只监听本机 `127.0.0.1`。
+GitHub Actions 会在 macOS 和 Windows、Python 3.11 与 3.12 上检查数据构建、程序校验、核心逻辑、API 和可移植性。当前测试范围和结果见 [测试报告](docs/TEST_REPORT.md)。
 
-## 发布前检查
+## 常见问题
 
-- 不提交 `.venv`、`runtime/*.sqlite3`、`logs/*.jsonl`、API Key 或个人绝对路径。
-- 运行 `python3 scripts/build_database.py --check` 和精简验收。
-- 在真实 Windows 10/11 机器完成一次双击安装、启动、提问和停止；CI 不能替代真机验收。
-- 对急症、疾病名、药物、禁忌和具体动作完成持证临床复核后，才能提升审核状态。
+### 浏览器没有自动打开
 
-更多说明：[架构](docs/ARCHITECTURE.md) · [医学安全](docs/MEDICAL_SAFETY.md) · [可追溯性](docs/TRACEABILITY.md) · [TODO](TODO.md) · [迭代历史](docs/ITERATION_LOG.md)
+复制终端中显示的 `http://127.0.0.1:端口号`，在浏览器中打开。不要只尝试固定端口，因为端口冲突时程序会自动换用其他端口。
+
+### 出现 `Address already in use`
+
+通常说明旧进程仍在运行。先访问原来的网址，或回到旧终端按 `Control + C` / `Ctrl + C` 停止后再启动。当前启动器会尽量自动识别本项目进程和空闲端口。
+
+### 出现 `No module named jieba`
+
+说明依赖没有安装到项目虚拟环境，请重新运行对应平台的安装脚本：
+
+```bash
+sh scripts/setup_mac.sh
+```
+
+```bat
+scripts\setup_windows.bat
+```
+
+### 回答与问题不相关
+
+先展开“系统为什么这样回答”，检查系统识别出的关键词、否定和本体概念。然后尝试补充具体部位、症状和上下文。若仍可稳定复现，请提交 Issue，并附上问题文本、预期主题和实际命中的记录编号；不要附带个人健康隐私。
+
+更多启动问题见 [故障排查](docs/TROUBLESHOOTING.md)。
+
+## 进一步了解
+
+- [系统架构](docs/ARCHITECTURE.md)：后端、前端、数据层和回答链路；
+- [API 说明](docs/API.md)：本地 HTTP 接口；
+- [检索规则](docs/RETRIEVAL_RULES.md)：语义识别、否定和排序；
+- [可追溯性](docs/TRACEABILITY.md)：知识、证据和来源如何连接；
+- [医学安全](docs/MEDICAL_SAFETY.md)：拒答、边界和审核状态；
+- [LLM 扩展](docs/LLM_EXTENSION.md)：Ollama 与云端模型接口；
+- [迭代历史](docs/ITERATION_LOG.md) 与 [变更记录](CHANGELOG.md)；
+- [后续任务](TODO.md)。
+
+## 获取帮助
+
+如果遇到可复现的问题，请在 [GitHub Issues](https://github.com/ZebraL415/Smart_Health_QA/issues) 中说明：
+
+- 操作系统和 Python 版本；
+- 启动方式与完整错误信息；
+- 最小复现步骤；
+- 期望结果和实际结果。
+
+请先删除 API Key、姓名、联系方式、病历或其他个人信息。项目由 `ZebraL415` 与课程项目组维护。
