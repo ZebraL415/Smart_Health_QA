@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="面向办公室久坐人群的本地智能健康科普问答实验系统">
+    <title>坐得健康 · 智能问答实验系统</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="返回系统首页">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>
+          <strong>坐得健康</strong>
+          <small>OFFICE WELLNESS LAB</small>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="功能板块" role="tablist">
+        <button class="nav-button active" id="nav-qa" type="button" role="tab" aria-controls="qa-view" aria-selected="true" data-view="qa">智能问答</button>
+        <button class="nav-button" id="nav-knowledge" type="button" role="tab" aria-controls="knowledge-view" aria-selected="false" data-view="knowledge">知识浏览</button>
+        <button class="nav-button" id="nav-ontology" type="button" role="tab" aria-controls="ontology-view" aria-selected="false" data-view="ontology">本体图谱</button>
+        <button class="nav-button" id="nav-sources" type="button" role="tab" aria-controls="sources-view" aria-selected="false" data-view="sources">资料来源</button>
+        <button class="nav-button" id="nav-system" type="button" role="tab" aria-controls="system-view" aria-selected="false" data-view="system">系统状态</button>
+      </nav>
+      <div class="runtime-pills" aria-label="运行状态">
+        <span class="pill pill-local" id="deployment-pill"><i></i> 本地离线</span>
+        <span class="pill" id="mode-pill">正在检查数据…</span>
+        <span class="pill pill-muted" id="llm-pill">LLM 状态检查中…</span>
+      </div>
+    </header>
+
+    <main class="app-grid" id="qa-view" role="tabpanel" aria-labelledby="nav-qa" data-view-panel="qa">
+      <aside class="side-panel" aria-label="对话与系统说明">
+        <section class="side-section conversation-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">本机会话</p>
+              <h3>对话</h3>
+            </div>
+            <button class="text-button" id="refresh-conversations" type="button">刷新</button>
+          </div>
+          <button class="new-conversation-button" id="new-conversation" type="button">
+            <span aria-hidden="true">＋</span> 新建对话
+          </button>
+          <ol class="conversation-list" id="conversation-list">
+            <li class="conversation-empty">正在读取对话…</li>
+          </ol>
+        </section>
+
+        <section class="side-section scope-section">
+          <p class="eyebrow">当前覆盖范围</p>
+          <h2>办公室久坐相关科普</h2>
+          <div class="scope-grid">
+            <span>肩颈腰背</span><span>眼部疲劳</span><span>手腕不适</span>
+            <span>下肢循环</span><span>消化代谢</span><span>疲劳情绪</span>
+          </div>
+          <p class="boundary-note">不进行诊断，不提供处方和药物剂量。紧急或持续症状请及时就医。</p>
+        </section>
+
+        <section class="side-section data-section">
+          <div class="section-heading">
+            <p class="eyebrow">知识底座</p>
+            <span class="health-dot" id="health-dot" aria-label="数据状态"></span>
+          </div>
+          <dl class="metric-list">
+            <div><dt id="metric-records">—</dt><dd>知识记录</dd></div>
+            <div><dt id="metric-classes">—</dt><dd>本体类</dd></div>
+            <div><dt id="metric-relations">—</dt><dd>关系边</dd></div>
+            <div><dt id="metric-sources">—</dt><dd>来源组</dd></div>
+          </dl>
+          <p class="tiny-note" id="data-note">数据状态加载中</p>
+        </section>
+
+      </aside>
+
+      <section class="workspace" aria-label="智能问答区">
+        <div class="conversation-header">
+          <div>
+            <span class="conversation-kicker">当前对话</span>
+            <strong id="active-conversation-title">新对话</strong>
+          </div>
+          <span class="context-status" id="context-status">等待第一条问题</span>
+        </div>
+        <div class="intro-block" id="intro-block">
+          <p class="eyebrow">本地知识 + 领域本体</p>
+          <h1>把久坐带来的不舒服，<br><em>问得更明白一点。</em></h1>
+          <p class="intro-copy">系统先定位原始知识记录，再沿本体中的明确关系补充方案。所有建议逐条绑定来源，不让算法自由编造医学内容。</p>
+          <div class="example-row" aria-label="示例问题">
+            <button class="example-chip" type="button">久坐腰疼直不起来怎么办？</button>
+            <button class="example-chip" type="button">鼠标手怎么缓解？</button>
+            <button class="example-chip" type="button">眼睛干涩流眼泪</button>
+            <button class="example-chip" type="button">踝泵运动怎么做？</button>
+          </div>
+        </div>
+
+        <div class="conversation" id="conversation" aria-live="polite"></div>
+
+        <form class="composer" id="query-form">
+          <label for="query-input">描述你的问题</label>
+          <div class="composer-body">
+            <textarea id="query-input" name="query" maxlength="500" rows="2" placeholder="例如：久坐后肩颈很僵，屏幕应该怎么调整？" required></textarea>
+            <button class="send-button" id="send-button" type="submit">
+              <span>检索建议</span><b aria-hidden="true">↗</b>
+            </button>
+          </div>
+          <div class="composer-meta">
+            <span>Enter 发送 · Shift + Enter 换行</span>
+            <span id="privacy-note">对话可承接上下文 · 回答仍只来自本地证据</span>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <main class="secondary-view" id="knowledge-view" role="tabpanel" aria-labelledby="nav-knowledge" data-view-panel="knowledge" hidden>
+      <header class="view-header">
+        <div><p class="eyebrow">KNOWLEDGE EXPLORER</p><h1>知识记录浏览</h1></div>
+        <p>查看启用知识、审核状态、边界级别及“来源—证据—记录”链路。运行 CSV 与 OWL 均由主数据库自动生成。</p>
+      </header>
+      <form class="filter-bar" id="knowledge-form">
+        <input id="knowledge-search" type="search" placeholder="搜索关键词、摘要或记录 ID">
+        <select id="knowledge-source" aria-label="按来源筛选">
+          <option value="">全部来源</option>
+        </select>
+        <button type="submit">筛选记录</button>
+      </form>
+      <div class="knowledge-meta" id="knowledge-meta">正在读取数据库总量…</div>
+      <div class="record-grid" id="knowledge-grid"></div>
+      <nav class="knowledge-pagination" id="knowledge-pagination" aria-label="知识记录分页"></nav>
+    </main>
+
+    <main class="secondary-view" id="ontology-view" role="tabpanel" aria-labelledby="nav-ontology" data-view-panel="ontology" hidden>
+      <header class="view-header">
+        <div><p class="eyebrow">ONTOLOGY MAP</p><h1>领域本体概览</h1></div>
+        <p>问题类与缓解方案类通过具体知识个体的 <code>relieved_by</code> 关系连接；系统只做严格一跳扩展。</p>
+      </header>
+      <div class="ontology-summary" id="ontology-summary"></div>
+      <div class="ontology-board" id="ontology-board"></div>
+    </main>
+
+    <main class="secondary-view" id="sources-view" role="tabpanel" aria-labelledby="nav-sources" data-view-panel="sources" hidden>
+      <header class="view-header">
+        <div><p class="eyebrow">SOURCE REGISTER</p><h1>资料来源登记</h1></div>
+        <p>每个来源均登记原始链接、日期、页面定位、适用边界和反向支持记录数；页面不复制受版权保护的原文。</p>
+      </header>
+      <div class="source-register" id="source-register"></div>
+    </main>
+
+    <main class="secondary-view" id="system-view" role="tabpanel" aria-labelledby="nav-system" data-view-panel="system" hidden>
+      <header class="view-header">
+        <div><p class="eyebrow">SYSTEM &amp; VALIDATION</p><h1>系统状态与验收</h1></div>
+        <p>用于现场演示运行模式、数据版本、哈希验签、来源覆盖、审核披露与可选 LLM 接口状态。</p>
+      </header>
+      <section class="feature-controls" id="feature-controls" aria-label="增强功能开关"></section>
+      <div class="system-grid" id="system-grid"></div>
+      <section class="architecture-strip">
+        <h2>当前执行链路</h2>
+        <ol><li>安全边界识别</li><li>口语与短语归一</li><li>可解释混合检索</li><li>OWL 个体关系扩展</li><li>证据约束生成</li><li>AI 整理 + 原文核对</li></ol>
+      </section>
+    </main>
+
+    <footer class="method-footer">
+      <span>处理链路</span>
+      <ol>
+        <li><b>01</b> 输入规范化</li>
+        <li><b>02</b> 混合检索</li>
+        <li><b>03</b> 本体扩展</li>
+        <li><b>04</b> 证据编排</li>
+        <li><b>05</b> 来源呈现</li>
+      </ol>
+    </footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

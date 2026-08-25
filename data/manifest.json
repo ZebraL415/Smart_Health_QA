@@ -1,0 +1,122 @@
+{
+  "build_timestamp": "2026-08-25T00:00:00+08:00",
+  "data_version": "3.0.0",
+  "generator_version": "1.0.0",
+  "inputs": [
+    {
+      "bytes": 907,
+      "path": "database/master/boundaries.csv",
+      "sha256": "b053b81074286447cc864063cffbd595162825af8bfc71c96d8ac13dcf0df0ac"
+    },
+    {
+      "bytes": 5445,
+      "path": "database/master/concepts.csv",
+      "sha256": "8a608c50878b86813c73839426fad6f58b5c90afc3d82957f6f440f4d8c66d8c"
+    },
+    {
+      "bytes": 2863,
+      "path": "database/master/coverage_targets.csv",
+      "sha256": "49775dac3f958e36cb7c463c501db7426addb207e39b652524c0514f619f84df"
+    },
+    {
+      "bytes": 118990,
+      "path": "database/master/keywords.csv",
+      "sha256": "33352406eea33897ea6323e43f89c333c9355e27f8e04913c9b52fae49bad919"
+    },
+    {
+      "bytes": 107640,
+      "path": "database/master/record_sources.csv",
+      "sha256": "2952b558819ded0826964b3f30780b497ebfd97c31130152484148329e2dea16"
+    },
+    {
+      "bytes": 169117,
+      "path": "database/master/records.csv",
+      "sha256": "340dbf2885a577f882aaa02c03eb054ffc50e2250dc29bd81f1e751622372786"
+    },
+    {
+      "bytes": 47683,
+      "path": "database/master/relations.csv",
+      "sha256": "5ad5147196972bdf075fa7593180047009a9bde5f3e2685b30b6ab2bfed00e5f"
+    },
+    {
+      "bytes": 1062,
+      "path": "database/master/safety_rules.csv",
+      "sha256": "dd240c7cf27c24ffd0a6fad0b52d74f6b7703b5e5de2f64ab2d80faed7456aeb"
+    },
+    {
+      "bytes": 10996,
+      "path": "database/master/sources.csv",
+      "sha256": "98743695a5fbe743a6354a77fd45902cacf6aa3ec24fd60767f14fdf4f21b9da"
+    },
+    {
+      "bytes": 21159,
+      "path": "database/evaluation/gold_single_turn.csv",
+      "sha256": "4837cb98320f48d87b407f512e5fbc6655de43609388ac551b48771532810db7"
+    }
+  ],
+  "ontology_namespace": "https://github.com/linzibo/office-health-qa/ontology#",
+  "ontology_version": "3.0.0",
+  "outputs": [
+    {
+      "bytes": 111105,
+      "path": "data/knowledge.csv",
+      "sha256": "cee88ede199470c5cc7eb8d75288a09490ed43f85208903eb458f0cf051f1037"
+    },
+    {
+      "bytes": 277787,
+      "path": "data/health_ontology.owl",
+      "sha256": "dd9cc4e698f3eaf5271485cad9c11a607c9a7e43c619d5e5aefbaece97b94c91"
+    },
+    {
+      "bytes": 107640,
+      "path": "data/evidence_links.csv",
+      "sha256": "2952b558819ded0826964b3f30780b497ebfd97c31130152484148329e2dea16"
+    },
+    {
+      "bytes": 1062,
+      "path": "data/safety_rules.csv",
+      "sha256": "dd240c7cf27c24ffd0a6fad0b52d74f6b7703b5e5de2f64ab2d80faed7456aeb"
+    },
+    {
+      "bytes": 21159,
+      "path": "data/evaluation_queries.csv",
+      "sha256": "4837cb98320f48d87b407f512e5fbc6655de43609388ac551b48771532810db7"
+    },
+    {
+      "bytes": 14782,
+      "path": "config/sources.json",
+      "sha256": "2c777e5f78b98d62d308dc84a5e832e1905c81e26653d37c2902af77275a5d01"
+    },
+    {
+      "bytes": 34345,
+      "path": "config/aliases.json",
+      "sha256": "891696df3908c4b88c4627caf68cde01086877ec07ba430711a789f53ae5632a"
+    },
+    {
+      "bytes": 2342,
+      "path": "config/concepts.json",
+      "sha256": "3e5aef5b1683e5427e2f639163117db73ac7f75256af7f461726be2e45c7463d"
+    }
+  ],
+  "review_disclosure": "全部 active 记录已完成来源与逻辑审计，但尚未由持证临床人员逐条医学审核。",
+  "schema_version": "1.0.0",
+  "source_snapshot_date": "2026-08-25",
+  "statistics": {
+    "active_records": 280,
+    "boundary_relations": 180,
+    "cited_sources": 21,
+    "classes": 57,
+    "clinical_review_coverage_percent": 0.0,
+    "evaluation_cases": 140,
+    "evidence_links": 280,
+    "issues": 180,
+    "keywords": 1137,
+    "overdue_sources": 1,
+    "relief_relations": 180,
+    "retired_records": 100,
+    "solutions": 100,
+    "source_coverage_percent": 100.0,
+    "source_review_coverage_percent": 100.0,
+    "sources": 24
+  }
+}

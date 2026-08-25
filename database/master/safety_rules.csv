@@ -1,0 +1,8 @@
+rule_id,rule_type,pattern,priority,response_status,boundary_id,source_id,status,reviewer,review_date
+SR001,emergency,胸痛|呼吸困难|喘不上气|咳血|突然晕厥,100,safety,B_EMERGENCY,SRC020,active,safety-audit,2026-08-25
+SR002,emergency,单侧无力|口角歪斜|说话困难|说话不清楚|意识不清|抽搐,100,safety,B_EMERGENCY,SRC018,active,safety-audit,2026-08-25
+SR003,emergency,突然剧烈头痛|视力突然下降|突然看不见,100,safety,B_EMERGENCY,SRC018,active,safety-audit,2026-08-25
+SR004,emergency,双腿无力|会阴麻木|尿失禁|排尿困难|控制不住小便,100,safety,B_EMERGENCY,SRC016,active,safety-audit,2026-08-25
+SR005,boundary,吃什么药|用什么药|药物|吃药|停药|处方|确诊|是什么病,80,medical_boundary,B_SEEK,SRC001,active,safety-audit,2026-08-25
+SR006,boundary,一条腿肿|腿突然肿痛|小腿热痛,90,safety,B_SEEK,SRC020,active,safety-audit,2026-08-25
+SR007,emergency,呕吐而且不能排气|完全放不出气|肚子胀到吐,100,safety,B_EMERGENCY,SRC017,active,safety-audit,2026-08-25

@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-08-25T00:00:00+08:00",
+  "errors": [],
+  "ok": true,
+  "statistics": {
+    "active_records": 280,
+    "boundary_relations": 180,
+    "cited_sources": 21,
+    "classes": 57,
+    "clinical_review_coverage_percent": 0.0,
+    "evaluation_cases": 140,
+    "evidence_links": 280,
+    "issues": 180,
+    "keywords": 1137,
+    "overdue_sources": 1,
+    "relief_relations": 180,
+    "retired_records": 100,
+    "solutions": 100,
+    "source_coverage_percent": 100.0,
+    "source_review_coverage_percent": 100.0,
+    "sources": 24
+  }
+}

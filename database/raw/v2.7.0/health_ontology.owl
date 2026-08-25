@@ -1,0 +1,1724 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#"
+     xml:base="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_synonym -->
+
+    <owl:AnnotationProperty rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_synonym"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_boundary -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_boundary">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#MedicalBoundary"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#relieved_by -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#relieved_by">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#SubHealthIssue"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#ReliefSolution"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_answer_summary -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_answer_summary"/>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_keywords -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_keywords"/>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_record_id -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_record_id"/>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_source_id -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#has_source_id"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Digestive_Metabolic_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Ankle -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Ankle">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Eye -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Eye">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Neck -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Neck">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Shoulder -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Shoulder">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Waist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Waist">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Wrist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Wrist">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Cervical_Vertigo -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Cervical_Vertigo">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Nervous_Sensory_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Circulatory_Cardiovascular_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Digestive_Metabolic_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Air -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Air">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Chair -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Chair">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Desk -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Desk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Light -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Light">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Screen -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Screen">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_WristRest -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_WristRest">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_202020 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_202020">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Healthy_Preventive_Habit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_45min -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_45min">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Healthy_Preventive_Habit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Diet -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Diet">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Healthy_Preventive_Habit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Exercise -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Exercise">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Healthy_Preventive_Habit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Nap -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Nap">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Healthy_Preventive_Habit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Nervous_Sensory_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Musculoskeletal_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Musculoskeletal_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Nervous_Sensory_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Wrist_Discomfort -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Wrist_Discomfort">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Musculoskeletal_System"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Circulatory_Cardiovascular_System -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Circulatory_Cardiovascular_System">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#SubHealthIssue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Daily_Relief_Exercise">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#ReliefSolution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Digestive_Metabolic_System -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Digestive_Metabolic_System">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#SubHealthIssue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Healthy_Preventive_Habit -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Healthy_Preventive_Habit">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#ReliefSolution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#MedicalBoundary -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#MedicalBoundary"/>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Musculoskeletal_System -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Musculoskeletal_System">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#SubHealthIssue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Nervous_Sensory_System -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Nervous_Sensory_System">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#SubHealthIssue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Office_Env_Optimization">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#ReliefSolution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#ReliefSolution -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#ReliefSolution"/>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#SubHealthIssue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#SubHealthIssue"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K011"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K023"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K096"/>
+        <has_answer_summary>建议遵循“20-20-20”护眼法则，每看屏幕20分钟，远眺20英尺（约6米）外20秒，并配合做眼保健操缓解眼部肌肉紧张。</has_answer_summary>
+        <has_keywords>眼睛干涩;流眼泪;视疲劳;看电脑久;眼干;眼睛酸;眼疲劳;眼干涩</has_keywords>
+        <has_record_id>K001</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025"/>
+        <has_answer_summary>久坐会导致肠胃蠕动减慢。建议增加富含纤维的膳食摄入，保证充足饮水，并每45分钟起身活动，辅以顺时针揉腹动作促进肠道蠕动。</has_answer_summary>
+        <has_keywords>久坐便秘;消化不良;肚子胀;排便困难;拉不出</has_keywords>
+        <has_record_id>K002</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018"/>
+        <has_answer_summary>长时间维持同一坐姿易导致腰背肌肉劳损。建议进行坐位腰部扭转拉伸，并检查座椅靠背角度，必要时增加腰部支撑垫以维持腰椎正常生理曲度。</has_answer_summary>
+        <has_keywords>腰背僵硬;腰部酸痛;久坐腰疼;后背发紧;腰直不起来;腰僵;背酸</has_keywords>
+        <has_record_id>K003</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K093"/>
+        <has_answer_summary>久坐会阻碍下肢血液回流。建议每45分钟起身走动，坐姿时可进行踝泵运动（脚尖上下点动）与抬腿动作，促进血液循环。</has_answer_summary>
+        <has_keywords>下肢静脉曲张;小腿胀;腿酸;脚踝肿;久坐腿麻;腿肿</has_keywords>
+        <has_record_id>K004</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K013"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K094"/>
+        <has_answer_summary>长期伏案易引发肩颈肌肉筋膜炎。建议调整屏幕高度与视线平齐，日常进行颈部米字操和耸肩绕环动作，缓解局部肌肉痉挛。</has_answer_summary>
+        <has_keywords>肩颈酸痛;脖子僵硬;肩膀硬;颈椎痛;低头族;脖子痛;颈椎不适</has_keywords>
+        <has_record_id>K005</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K006 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K006">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Wrist_Discomfort"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K015"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K020"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K092"/>
+        <has_answer_summary>频繁使用键鼠易导致腕管综合征前期症状。建议使用键盘与鼠标腕托保持手腕平直，并定时进行手腕牵拉与抓握放松训练。</has_answer_summary>
+        <has_keywords>鼠标手;手腕痛;手腕发麻;打字手酸;腕关节不适;手腕酸</has_keywords>
+        <has_record_id>K006</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K022"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K026"/>
+        <has_answer_summary>久坐不动可能导致一过性脑供血不足。建议避免猛然起立，日常保持每45分钟起身拉伸，并适当进行午睡或闭目养神以恢复精力。</has_answer_summary>
+        <has_keywords>头晕;脑供血不足;久坐头晕;站起来晕;昏昏沉沉;头昏</has_keywords>
+        <has_record_id>K007</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K008 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K008">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Cervical_Vertigo"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <has_answer_summary>颈椎长期姿势不良可能压迫血管或神经引发头晕。建议改善坐姿，避免长时间低头，可尝试颈部米字操，若伴随剧烈眩晕请及时就医。</has_answer_summary>
+        <has_keywords>颈源性头晕;脖子疼头晕;转头晕;后脑勺发紧;脖子发紧</has_keywords>
+        <has_record_id>K008</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K009 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K009">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>久坐代谢率降低易导致脂肪在腹部囤积。建议采用站立办公与升降桌交替模式，增加日常纤维膳食摄入，并保证每周至少150分钟中等强度有氧运动。</has_answer_summary>
+        <has_keywords>腹部脂肪堆积;小肚子;久坐发胖;游泳圈;长胖</has_keywords>
+        <has_record_id>K009</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K010 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K010">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K023"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K096"/>
+        <has_answer_summary>长时间注视屏幕会导致睫状肌痉挛。建议调整办公环境至适宜光线，避免屏幕反光，并严格执行“20-20-20”护眼法则。</has_answer_summary>
+        <has_keywords>视力下降;看东西模糊;眼睛花;屏幕刺眼;眼花</has_keywords>
+        <has_record_id>K010</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K011 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K011">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Eye"/>
+        <has_answer_summary>正确的眼保健操通过按摩眼周穴位（如天应穴、睛明穴、太阳穴等），可有效促进眼部血液循环，缓解视疲劳，建议每日上下午各做一次。</has_answer_summary>
+        <has_keywords>眼保健操;怎么做眼操;保护眼睛动作;揉穴位</has_keywords>
+        <has_record_id>K011</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Neck"/>
+        <has_answer_summary>颈部米字操是以头顶为笔尖，在空中缓慢画“米”字。动作需轻柔，每个方向停留3-5秒，可有效拉伸颈部各个方向的肌肉群。</has_answer_summary>
+        <has_keywords>颈部米字操;脖子怎么拉伸;缓解颈椎动作</has_keywords>
+        <has_record_id>K012</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K013 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K013">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Shoulder"/>
+        <has_answer_summary>双肩向上耸起靠近耳朵，然后向后、向下画圈绕环。此动作可放松斜方肌和肩胛提肌，建议连续做10-15次为一组。</has_answer_summary>
+        <has_keywords>耸肩绕环;肩膀怎么放松;肩部拉伸;斜方肌酸痛</has_keywords>
+        <has_record_id>K013</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Waist"/>
+        <has_answer_summary>坐在椅子上，双脚平放，上半身缓慢向一侧扭转，手可扶住椅背辅助，保持10-15秒后换另一侧。能有效缓解腰背部僵硬感。</has_answer_summary>
+        <has_keywords>坐位腰部扭转;腰怎么拉伸;坐在椅子上放松腰</has_keywords>
+        <has_record_id>K014</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K015 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K015">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Wrist"/>
+        <has_answer_summary>伸直一侧手臂，掌心向上或向下，用另一只手将手掌向身体方向轻压，保持15秒；随后用力张开五指再紧紧抓握，重复数次。</has_answer_summary>
+        <has_keywords>手腕牵拉;抓握;放松手腕;缓解鼠标手动作</has_keywords>
+        <has_record_id>K015</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Ankle"/>
+        <has_answer_summary>坐在椅子上，双腿自然垂下，用力勾起脚尖停留3秒，再用力绷直脚尖停留3秒，类似水泵运作。可有效促进下肢静脉回流。</has_answer_summary>
+        <has_keywords>踝泵运动;抬腿;小腿怎么放松;预防水肿动作</has_keywords>
+        <has_record_id>K016</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Screen"/>
+        <has_answer_summary>科学的屏幕高度应使显示器上边缘与双眼视线保持平齐或略低，视距保持在50-70厘米，这样能最大程度减少颈椎前倾的压力。</has_answer_summary>
+        <has_keywords>屏幕高度;显示器怎么调;视线平齐;电脑多高合适</has_keywords>
+        <has_record_id>K017</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Chair"/>
+        <has_answer_summary>座椅高度应使双脚能平放地面且膝盖呈90度。靠背角度宜在95-105度之间，腰部必须有支撑垫托起，避免腰椎悬空受力。</has_answer_summary>
+        <has_keywords>座椅靠背;腰部支撑;椅子怎么调;正确坐姿</has_keywords>
+        <has_record_id>K018</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K019 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K019">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Light"/>
+        <has_answer_summary>办公环境光线应均匀柔和，避免屏幕亮度与环境光反差过大。建议使用无频闪的护眼台灯补光，并避免阳光直射屏幕产生眩光。</has_answer_summary>
+        <has_keywords>适宜光线;办公室太暗;屏幕太亮;护眼灯</has_keywords>
+        <has_record_id>K019</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K020 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K020">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_WristRest"/>
+        <has_answer_summary>打字和使用鼠标时手腕长期悬空会增加腕管压力。建议配备柔软的键盘与鼠标腕托，使手腕与前臂保持在同一水平线上。</has_answer_summary>
+        <has_keywords>键盘腕托;鼠标垫;手腕悬空;人体工学外设</has_keywords>
+        <has_record_id>K020</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Desk"/>
+        <has_answer_summary>长时间坐姿危害大，建议引入升降桌实现坐站交替。每坐45-60分钟，可站立办公15-20分钟，注意站立时重心应在双脚间均匀分布。</has_answer_summary>
+        <has_keywords>站立办公;升降桌;站多久合适;坐站交替</has_keywords>
+        <has_record_id>K021</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K022 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K022">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Air"/>
+        <has_answer_summary>密闭办公环境易导致二氧化碳浓度升高，引发头晕和疲劳。建议每隔2-3小时开窗通风15分钟，或使用空气循环设备保持空气清新。</has_answer_summary>
+        <has_keywords>定期通风;空气循环;办公室闷;缺氧头晕</has_keywords>
+        <has_record_id>K022</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K023 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K023">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_202020"/>
+        <has_answer_summary>国际公认的护眼法则是：每使用电脑20分钟，就将视线转移到20英尺（约6米）以外的物体上，注视至少20秒钟，让睫状肌得到放松。</has_answer_summary>
+        <has_keywords>20-20-20法则;护眼方法;看电脑多久休息</has_keywords>
+        <has_record_id>K023</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_45min"/>
+        <has_answer_summary>打断久坐是预防亚健康的关键。建议设置闹钟，每连续工作45分钟必须起身离开座位，进行接水、上厕所或简单的全身拉伸。</has_answer_summary>
+        <has_keywords>45分钟拉伸;久坐提醒;多久起来一次;微运动</has_keywords>
+        <has_record_id>K024</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Diet"/>
+        <has_answer_summary>久坐人群肠胃偏弱，饮食应增加粗粮（如燕麦、糙米）和新鲜蔬果的比例，丰富的膳食纤维有助于促进肠道蠕动，预防便秘和脂肪堆积。</has_answer_summary>
+        <has_keywords>纤维膳食;吃什么防便秘;久坐饮食;多吃蔬菜</has_keywords>
+        <has_record_id>K025</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K026 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K026">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Nap"/>
+        <has_answer_summary>高质量的短暂休息能显著提升下午的工作效率。建议午餐后散步10分钟，随后进行15-20分钟的午睡或闭目养神，避免趴在桌上压迫眼球和颈椎。</has_answer_summary>
+        <has_keywords>适当午睡;闭目养神;中午怎么休息;恢复精力</has_keywords>
+        <has_record_id>K026</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Exercise"/>
+        <has_answer_summary>抵消久坐危害的有效方式是规律运动。世卫组织建议成年人每周进行至少150-300分钟的中等强度有氧运动，如快走、游泳或骑自行车。</has_answer_summary>
+        <has_keywords>每周有氧运动;周末锻炼;久坐怎么运动;跑步</has_keywords>
+        <has_record_id>K027</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K028 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K028">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K023"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K089"/>
+        <has_answer_summary>红血丝是眼部疲劳缺氧的表现。除了遵循20-20-20法则，可适当使用人工泪液润滑眼表，但切忌过度依赖含有防腐剂的眼药水。</has_answer_summary>
+        <has_keywords>眼睛红血丝;眼干;眼涩;滴眼药水;眼部护理</has_keywords>
+        <has_record_id>K028</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K029 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K029">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <has_boundary rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical"/>
+        <has_answer_summary>颈椎活动时出现弹响多因肌肉劳损或关节液气泡破裂。若无疼痛感，可通过规范的颈部米字操进行日常拉伸；若伴有疼痛，请停止转动并就医。</has_answer_summary>
+        <has_keywords>脖子咔咔响;转头有声音;颈椎异响;颈部僵硬</has_keywords>
+        <has_record_id>K029</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K030 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K030">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018"/>
+        <has_answer_summary>久坐加上空调冷风直吹极易诱发腰肌劳损。建议在座椅上增加护腰靠垫，注意腰部保暖，并定时进行坐位腰部扭转来促进局部血液循环。</has_answer_summary>
+        <has_keywords>腰肌劳损;后腰疼;坐久了腰酸;腰部保暖;腰冷</has_keywords>
+        <has_record_id>K030</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K031 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K031">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016"/>
+        <has_answer_summary>久坐导致下肢静脉压力增高，水分渗出血管形成水肿。建议穿戴医用弹力袜，并在座位上频繁进行踝泵运动，下班后可平躺抬高双腿。</has_answer_summary>
+        <has_keywords>腿部水肿;一按一个坑;久坐腿粗;静脉曲张预防</has_keywords>
+        <has_record_id>K031</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K032 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K032">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <has_answer_summary>饭后立即久坐会压迫胃部，影响消化液分泌。建议饭后靠墙站立或慢走15分钟后再投入工作，日常配合顺时针揉腹习惯。</has_answer_summary>
+        <has_keywords>消化慢;吃完坐着;胃胀气;久坐胃疼</has_keywords>
+        <has_record_id>K032</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K033 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K033">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K013"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <has_answer_summary>富贵包多由长期低头、探颈等不良体态引起。核心在于调整屏幕高度与视线平齐，日常多做收下巴动作和耸肩绕环，强化颈背部肌肉。</has_answer_summary>
+        <has_keywords>富贵包;脖子后面鼓起;颈胸交界突出;体态矫正</has_keywords>
+        <has_record_id>K033</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K034 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K034">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Wrist_Discomfort"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K015"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K020"/>
+        <has_answer_summary>手指发麻可能是腕管内正中神经受压。除了使用腕托，应减少连续点击鼠标的频率，每小时做一次手腕牵拉与抓握，严重时需佩戴护腕静养。</has_answer_summary>
+        <has_keywords>手指发麻;手腕无力;腱鞘炎;鼠标手怎么治;手指麻</has_keywords>
+        <has_record_id>K034</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K035 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K035">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K022"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <has_answer_summary>下午犯困多与室内二氧化碳浓度高及脑部轻微缺氧有关。建议立即开窗定期通风，起身做几组深呼吸和全身拉伸，促进富氧血液流向大脑。</has_answer_summary>
+        <has_keywords>久坐头昏脑胀;下午犯困;脑缺氧;提神方法</has_keywords>
+        <has_record_id>K035</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K036 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K036">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>久坐不仅增加皮下脂肪，更易囤积内脏脂肪。除了站立办公交替，必须控制高糖高脂饮食，增加纤维膳食摄入，并坚持每周有氧运动。</has_answer_summary>
+        <has_keywords>内脏脂肪;肚子大怎么减;久坐肥胖;新陈代谢慢</has_keywords>
+        <has_record_id>K036</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K037 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K037">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K089"/>
+        <has_answer_summary>畏光流泪是干眼症的典型症状。建议将显示器调至适宜光线（暖色调），开启防蓝光模式，并有意识地增加眨眼频率以分泌泪液。</has_answer_summary>
+        <has_keywords>眼睛畏光;迎风流泪;干眼症;看屏幕刺痛;怕光</has_keywords>
+        <has_record_id>K037</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K038 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K038">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K013"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018"/>
+        <has_answer_summary>长期伏案且双臂缺乏有效支撑会导致斜方肌代偿性紧张肥大。建议调整座椅和桌面高度，使手肘自然呈90度放在桌面上，并多做耸肩绕环放松。</has_answer_summary>
+        <has_keywords>斜方肌大;肩膀厚;溜肩;肩颈紧张</has_keywords>
+        <has_record_id>K038</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K039 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K039">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018"/>
+        <has_answer_summary>坐姿前倾时腰椎间盘承受的压力是站立时的两倍以上。预防关键是保持正确坐姿，让腰背紧贴座椅靠背或腰部支撑垫，分担脊柱压力。</has_answer_summary>
+        <has_keywords>腰椎间盘突出预防;保护腰椎;坐姿不对伤腰</has_keywords>
+        <has_record_id>K039</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K040 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K040">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <has_answer_summary>久坐导致局部代谢废物堆积，易引发肌肉痉挛（抽筋）。建议注意下肢保暖，每45分钟起身拉伸，并多做踝泵运动促进乳酸代谢。</has_answer_summary>
+        <has_keywords>腿抽筋;小腿肚子疼;久坐血液不循环</has_keywords>
+        <has_record_id>K040</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K041 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K041">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025"/>
+        <has_answer_summary>大便干燥主要因水分吸收过多及肠道蠕动无力。建议每日饮水不少于1500ml，多吃芹菜、火龙果等富含纤维膳食的食物，并定时蹲厕培养排便反射。</has_answer_summary>
+        <has_keywords>大便干燥;几天不排便;久坐上火;肠胃蠕动慢</has_keywords>
+        <has_record_id>K041</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K042 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K042">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K026"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K099"/>
+        <has_answer_summary>长期面对电脑及精神高度集中易引发紧张型头痛。建议离开工位，在适宜光线下闭目养神，用双手指腹轻轻按摩太阳穴及风池穴缓解神经紧张。</has_answer_summary>
+        <has_keywords>偏头痛;太阳穴疼;神经紧绷;压力大头疼</has_keywords>
+        <has_record_id>K042</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K043 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K043">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Cervical_Vertigo"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <has_answer_summary>长期低头看屏幕会使颈椎正常的“C”型生理曲度逐渐变直甚至反弓。必须抬高屏幕高度与视线平齐，并坚持每天做颈部米字操进行对抗性训练。</has_answer_summary>
+        <has_keywords>颈椎曲度变直;低头玩手机;脖子酸痛;生理曲度;脖子前倾</has_keywords>
+        <has_record_id>K043</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K044 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K044">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <has_answer_summary>久坐被称为“新型吸烟”，会全面降低机体基础代谢。打破这一状态的最简单方法就是每45分钟起身活动，结合站立办公，增加日常非运动性热量消耗。</has_answer_summary>
+        <has_keywords>基础代谢低;不爱动;久坐危害;怎么提高代谢</has_keywords>
+        <has_record_id>K044</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K045 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K045">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K011"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K023"/>
+        <has_answer_summary>成年人长期近距离用眼同样会导致睫状肌疲劳，出现假性近视或近视加深。严格执行20-20-20法则和规范做眼保健操是预防的核心手段。</has_answer_summary>
+        <has_keywords>视力模糊;假性近视;成年人近视加深;用眼过度</has_keywords>
+        <has_record_id>K045</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K046 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K046">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K013"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018"/>
+        <has_answer_summary>长期含胸驼背打字会拉扯背部筋膜导致无菌性炎症。建议调整座椅靠背角度，保持挺胸收腹，定期做扩胸运动和耸肩绕环来激活背部肌肉群。</has_answer_summary>
+        <has_keywords>背部筋膜炎;肩胛骨疼;后背痛;含胸拔背</has_keywords>
+        <has_record_id>K046</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K047 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K047">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K095"/>
+        <has_answer_summary>长时间坐在硬质椅子上或翘二郎腿易压迫坐骨神经。建议选择软硬适中的坐垫，坚决戒除跷二郎腿习惯，并定期进行坐位腰部扭转和臀部拉伸。</has_answer_summary>
+        <has_keywords>坐骨神经痛预防;屁股疼;大腿后侧痛;久坐压迫</has_keywords>
+        <has_record_id>K047</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K048 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K048">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Wrist_Discomfort"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K015"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K020"/>
+        <has_answer_summary>长时间握鼠标且手腕缺乏活动，会导致手部末梢微循环障碍。建议使用保暖鼠标垫，每隔一段时间搓热双手，并进行手腕牵拉与抓握动作促进血液回流。</has_answer_summary>
+        <has_keywords>手发凉;末梢循环差;鼠标手冰凉;手腕僵硬;手冰</has_keywords>
+        <has_record_id>K048</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K049 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K049">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <has_answer_summary>连续久坐数小时不动是下肢深静脉血栓的高危因素。强烈建议长途办公或乘车时，必须每45分钟起身拉伸，或在座位上高频次进行踝泵运动。</has_answer_summary>
+        <has_keywords>静脉血栓预防;久坐致命;深静脉血栓;腿部剧痛</has_keywords>
+        <has_record_id>K049</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K050 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K050">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>长期缺乏体力活动会导致胃肠道平滑肌张力低下。建议养成每周有氧运动的习惯，全面提升身体机能，同时注意饮食规律，避免暴饮暴食。</has_answer_summary>
+        <has_keywords>胃动力不足;食欲不振;久坐不想吃饭;消化差</has_keywords>
+        <has_record_id>K050</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K051 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K051">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K022"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K026"/>
+        <has_answer_summary>大脑耗氧量极大，久坐及通风不良会显著降低认知功能。建议开启空气循环设备或定期通风，结合适当午睡，能有效恢复大脑敏锐度。</has_answer_summary>
+        <has_keywords>头脑不清醒;反应迟钝;下午工作效率低;缺氧</has_keywords>
+        <has_record_id>K051</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K052 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K052">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Cervical_Vertigo"/>
+        <has_boundary rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical"/>
+        <has_answer_summary>若转动颈部时出现明显眩晕、恶心，极可能是颈源性头晕。此时切忌盲目转动脖子，应保持颈部中立位，调整屏幕高度，并尽快前往骨科或康复科就诊排查。</has_answer_summary>
+        <has_keywords>颈性眩晕;一转头就天旋地转;恶心想吐;颈椎压迫;转头晕</has_keywords>
+        <has_record_id>K052</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K053 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K053">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>腰围超标是心血管疾病的重要危险因素。针对久坐导致的腹部脂肪堆积，单靠局部练腹肌无效，必须通过每周有氧运动制造热量缺口来实现全身减脂。</has_answer_summary>
+        <has_keywords>水桶腰;腰围变大;久坐肚子大;减脂</has_keywords>
+        <has_record_id>K053</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K054 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K054">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K011"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K019"/>
+        <has_answer_summary>长时间在暗环境下看亮屏幕易导致瞳孔散大、眼压升高。必须保证办公环境有适宜光线，避免关灯看电脑/手机，配合眼保健操缓解眼压。</has_answer_summary>
+        <has_keywords>眼压高;眼睛胀痛;看屏幕眼睛疼;青光眼预防;眼胀</has_keywords>
+        <has_record_id>K054</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K055 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K055">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012"/>
+        <has_answer_summary>落枕多因睡眠姿势不良或颈部受凉，加上日常肩颈肌肉紧张所致。急性期应注意保暖和休息，缓解后可通过轻柔的颈部米字操逐步恢复颈椎活动度。</has_answer_summary>
+        <has_keywords>落枕;早上起来脖子疼;颈部受凉;歪脖子</has_keywords>
+        <has_record_id>K055</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K056 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K056">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018"/>
+        <has_answer_summary>长期错误坐姿易导致髂腰肌缩短，引发骨盆前倾和腰部酸痛。建议调整座椅靠背角度与腰部支撑，日常多做大腿前侧拉伸及腹部核心力量训练。</has_answer_summary>
+        <has_keywords>腰椎前凸;骨盆前倾;久坐体态;挺肚子</has_keywords>
+        <has_record_id>K056</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K057 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K057">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Wrist_Discomfort"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K015"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K020"/>
+        <has_answer_summary>频繁滑动手机屏幕或敲击空格键易引发拇指狭窄性腱鞘炎。建议双手交替使用设备，使用键盘腕托减轻肌腱摩擦，并定期做手腕牵拉与抓握放松。</has_answer_summary>
+        <has_keywords>大拇指痛;手机手;腱鞘囊肿;手腕鼓包</has_keywords>
+        <has_record_id>K057</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K058 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K058">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021"/>
+        <has_answer_summary>久坐导致下肢动脉供血不足及静脉回流受阻。建议避免穿过紧的裤子，使用脚踏板垫高双脚，并坚持做踝泵运动与抬腿动作，促进气血运行。</has_answer_summary>
+        <has_keywords>腿脚冰凉;下肢发冷;久坐气血不足;循环差;脚冷</has_keywords>
+        <has_record_id>K058</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K059 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K059">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K026"/>
+        <has_answer_summary>长期高压办公和久坐易导致植物神经功能紊乱，引发肠胃不适。建议通过适当午睡或闭目养神缓解精神压力，保持规律的纤维膳食摄入，稳定肠道菌群。</has_answer_summary>
+        <has_keywords>肠易激综合征;一紧张就拉肚子;久坐肠胃紊乱</has_keywords>
+        <has_record_id>K059</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K060 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K060">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K026"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>白天缺乏体力消耗，大脑却过度疲劳，极易导致夜间失眠和白天头晕。建议增加每周有氧运动，消耗多余的精力激素（如皮质醇），改善整体睡眠节律。</has_answer_summary>
+        <has_keywords>神经衰弱;睡眠质量差;久坐失眠;头晕脑胀</has_keywords>
+        <has_record_id>K060</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K061 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K061">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Cervical_Vertigo"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <has_answer_summary>颈后大包是由于长期探颈看屏幕导致颈胸交界处软组织增生。根本解决之道是使用支架将屏幕高度调至与视线平齐，并坚持做收下巴的颈部拉伸动作。</has_answer_summary>
+        <has_keywords>颈后大包;颈椎变形;脖子前倾;体态纠正;颈后包</has_keywords>
+        <has_record_id>K061</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K062 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K062">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>久坐人群是轻中度脂肪肝的高发群体。除了避免酒精和高糖饮料，最有效的逆转方法是站立办公交替结合每周至少3次、每次45分钟的有氧运动。</has_answer_summary>
+        <has_keywords>脂肪肝预防;久坐体检异常;甘油三酯高</has_keywords>
+        <has_record_id>K062</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K063 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K063">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <has_boundary rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical"/>
+        <has_answer_summary>对于严重的视疲劳和干眼，除了20-20-20法则，可选用不含防腐剂的玻璃酸钠滴眼液。但若症状持续不缓解，系统建议您前往正规医院眼科就诊，不提供处方建议。</has_answer_summary>
+        <has_keywords>干眼症用药;眼睛干滴什么;视疲劳缓解</has_keywords>
+        <has_record_id>K063</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K064 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K064">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K013"/>
+        <has_answer_summary>久坐且缺乏上肢活动易导致肩关节囊粘连。建议日常工作间隙多做耸肩绕环、双手托天等大幅度肩部拉伸动作，保持肩关节的全范围活动度。</has_answer_summary>
+        <has_keywords>肩周炎预防;肩膀抬不起来;五十肩;肩关节僵硬;肩膀僵</has_keywords>
+        <has_record_id>K064</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K065 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K065">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <has_answer_summary>久坐后腰部肌肉处于松弛和缺血状态，突然发力极易“闪腰”。建议起身时动作要缓慢，日常通过坐位腰部扭转等动作保持腰部肌肉的弹性和应激能力。</has_answer_summary>
+        <has_keywords>急性腰扭伤;闪腰;久坐突然站起来腰疼</has_keywords>
+        <has_record_id>K065</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K066 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K066">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Wrist_Discomfort"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K015"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K020"/>
+        <has_answer_summary>手腕弹响多提示腕关节软骨磨损或韧带松弛。建议打字时务必使用键盘与鼠标腕托，避免手腕极度后伸，并进行轻柔的手腕牵拉与抓握，切忌暴力旋转手腕。</has_answer_summary>
+        <has_keywords>手腕弹响;转手腕有声音;腕关节劳损;腕响</has_keywords>
+        <has_record_id>K066</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K067 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K067">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose"/>
+        <has_boundary rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical"/>
+        <has_answer_summary>当小腿出现明显的“蚯蚓状”青筋凸起时，说明静脉瓣膜已受损。此时踝泵运动仅能作为辅助，本系统建议您尽早前往血管外科就诊，评估是否需要专业治疗。</has_answer_summary>
+        <has_keywords>静脉曲张手术;腿部青筋凸起;小腿蚯蚓状血管</has_keywords>
+        <has_record_id>K067</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K068 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K068">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K024"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025"/>
+        <has_answer_summary>久坐会使盆腔血液回流受阻，是诱发痔疮的核心因素。建议每45分钟起身拉伸，多摄入纤维膳食保持大便通畅，并可日常练习提肛运动促进局部血液循环。</has_answer_summary>
+        <has_keywords>痔疮预防;十男九痔;久坐肛肠疾病;便血;肛周不适</has_keywords>
+        <has_record_id>K068</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K069 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K069">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K022"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K077"/>
+        <has_answer_summary>在人员密集的办公室中，二氧化碳浓度升高是引发头晕头痛的常见原因。首要措施是定期通风或开启空气循环设备，并到室外进行几次深呼吸。</has_answer_summary>
+        <has_keywords>缺氧性头痛;办公室空气差;闷得头疼;呼吸不畅;闷头</has_keywords>
+        <has_record_id>K069</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K070 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K070">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Cervical_Vertigo"/>
+        <has_boundary rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical"/>
+        <has_answer_summary>若肩颈酸痛伴随明显的上肢放射性麻木、无力，可能已发展为神经根型颈椎病。超出日常亚健康调理范围，请停止自行拉伸，立即前往骨科进行影像学检查。</has_answer_summary>
+        <has_keywords>颈椎病手麻;脖子疼连着胳膊麻;神经根型颈椎病;臂麻</has_keywords>
+        <has_record_id>K070</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K071 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K071">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K021"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>中心性肥胖（腹部脂肪堆积）与胰岛素抵抗密切相关。建议全面优化生活方式，包括站立办公、控制精制碳水摄入，并严格执行每周有氧运动计划。</has_answer_summary>
+        <has_keywords>中心性肥胖;苹果型身材;肚子大四肢细</has_keywords>
+        <has_record_id>K071</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K072 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K072">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Screen"/>
+        <has_answer_summary>硬件防护能一定程度减轻视疲劳。建议选择高刷新率、无频闪、通过低蓝光认证的显示器，并配合适宜光线的环境，但最根本的仍是执行20-20-20法则。</has_answer_summary>
+        <has_keywords>护眼显示器;防蓝光眼镜;屏幕怎么选;刷新率</has_keywords>
+        <has_record_id>K072</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K073 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K073">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Chair"/>
+        <has_answer_summary>优秀的人体工学椅能显著降低肌肉劳损。选购时应注重座椅靠背角度可调、具备独立且高度合适的腰部支撑，以及能承托头部的颈托，以维持脊柱自然生理曲线。</has_answer_summary>
+        <has_keywords>人体工学椅;椅子怎么选;腰托;颈托</has_keywords>
+        <has_record_id>K073</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K074 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K074">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Light"/>
+        <has_answer_summary>办公桌最好与窗户垂直放置，避免阳光直射屏幕或直射眼睛。室内应采用漫反射的适宜光线，若环境过暗，应在屏幕侧后方补充光源以减少视觉对比度疲劳。</has_answer_summary>
+        <has_keywords>办公室照明;灯光刺眼;屏幕反光;背光</has_keywords>
+        <has_record_id>K074</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K075 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K075">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_WristRest"/>
+        <has_answer_summary>对于已出现手腕不适的人群，可尝试更换垂直鼠标或轨迹球鼠标，这类设备能让手腕保持自然的握手姿态，配合键盘与鼠标腕托，大幅降低腕管内压力。</has_answer_summary>
+        <has_keywords>垂直鼠标;轨迹球;鼠标手外设推荐;手腕疼用什么鼠标</has_keywords>
+        <has_record_id>K075</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K076 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K076">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Desk"/>
+        <has_answer_summary>使用升降桌进行站立办公时，桌面高度应与手肘齐平。建议脚下垫一块抗疲劳站立垫，或单脚轮流踩在矮脚踏上，以减轻腰背和下肢静脉的压力。</has_answer_summary>
+        <has_keywords>电动升降桌;站立办公桌;站立垫;站着办公</has_keywords>
+        <has_record_id>K076</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K077 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K077">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Air"/>
+        <has_answer_summary>不良的空气质量会加剧疲劳和头晕。若无法开窗，建议在工位配置桌面级空气循环设备或净化器，保持微环境的空气流动和清新。</has_answer_summary>
+        <has_keywords>新风系统;桌面净化器;办公室异味;甲醛头晕</has_keywords>
+        <has_record_id>K077</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K078 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K078">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_45min"/>
+        <has_answer_summary>为了确保能落实每45分钟起身拉伸的习惯，建议使用番茄钟软件或智能手表设置久坐提醒，强制打断连续伏案状态，保护脊柱与心血管健康。</has_answer_summary>
+        <has_keywords>番茄工作法;定时休息;久坐怎么提醒自己</has_keywords>
+        <has_record_id>K078</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K079 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K079">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Diet"/>
+        <has_answer_summary>久坐人群的午餐应尽量用燕麦、糙米、玉米等粗粮替代部分白米面。丰富的纤维膳食不仅能增加饱腹感控制体重，还能有效促进肠胃蠕动预防便秘。</has_answer_summary>
+        <has_keywords>燕麦;全麦面包;粗粮;久坐吃什么好</has_keywords>
+        <has_record_id>K079</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K080 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K080">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Nap"/>
+        <has_answer_summary>直接趴在胳膊上睡会压迫眼球导致眼压升高，且极度弯曲颈椎。建议使用带有面部镂空的午休抱枕，或将座椅靠背角度调大半躺着进行适当午睡或闭目养神。</has_answer_summary>
+        <has_keywords>午睡神器;午休枕;趴睡危害;中午怎么睡</has_keywords>
+        <has_record_id>K080</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K081 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K081">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Exercise"/>
+        <has_answer_summary>为了补偿工作日的久坐危害，建议利用下班后或周末时间进行快走、慢跑、游泳等每周有氧运动。运动时心率保持在最大心率的60%-70%燃脂效果最佳。</has_answer_summary>
+        <has_keywords>快走;慢跑;周末运动;久坐补偿</has_keywords>
+        <has_record_id>K081</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K082 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K082">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Nervous_Fatigue"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K019"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K023"/>
+        <has_answer_summary>办公室空调环境干燥，长时间盯屏幕眨眼减少，戴隐形眼镜极易引发严重视疲劳和角膜缺氧。建议在办公室尽量佩戴框架眼镜，并严格遵循20-20-20法则。</has_answer_summary>
+        <has_keywords>隐形眼镜干涩;戴美瞳眼干;办公室戴隐形;美瞳干</has_keywords>
+        <has_record_id>K082</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K083 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K083">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_ShoulderNeck"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K012"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K017"/>
+        <has_answer_summary>对于轻度的肩颈酸痛，热敷或贴敷活血化瘀的膏药可暂时缓解肌肉痉挛。但治本之道仍是调整屏幕高度与视线平齐，并坚持进行颈部米字操等主动拉伸。</has_answer_summary>
+        <has_keywords>颈椎贴;膏药;脖子酸贴什么;理疗;颈贴</has_keywords>
+        <has_record_id>K083</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K084 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K084">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Muscle_LumbarStiff"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K014"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K018"/>
+        <has_answer_summary>不建议久坐人群长期佩戴硬质护腰带，这会导致腰部肌肉产生依赖而萎缩。正确的做法是优化座椅靠背角度与腰部支撑，并通过运动增强自身核心肌群力量。</has_answer_summary>
+        <has_keywords>护腰带;腰封;久坐戴护腰好吗;腰部支撑</has_keywords>
+        <has_record_id>K084</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K085 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K085">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Circul_Varicose"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K016"/>
+        <has_answer_summary>每晚用温水泡脚15-20分钟可有效扩张下肢血管，促进血液回流，缓解久坐带来的下肢静脉曲张早期症状和小腿胀痛，配合踝泵运动效果更佳。</has_answer_summary>
+        <has_keywords>泡脚;下肢水肿怎么消;腿酸痛缓解</has_keywords>
+        <has_record_id>K085</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K086 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K086">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Digest_Constipation"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025"/>
+        <has_answer_summary>对于轻度便秘，可通过补充益生菌和增加纤维膳食摄入来调理肠道菌群。本系统不提供泻药等药物推荐，若长期严重便秘请咨询消化内科医生。</has_answer_summary>
+        <has_keywords>益生菌;酸奶;调理肠胃;便秘吃什么药;肠菌</has_keywords>
+        <has_record_id>K086</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K087 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K087">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Headache"/>
+        <has_boundary rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical"/>
+        <has_answer_summary>如果头晕表现为强烈的视物旋转，且伴有耳鸣或听力下降，可能涉及耳石症或美尼尔氏综合征等耳鼻喉科疾病，超出日常调理范围，建议尽快就医排查。</has_answer_summary>
+        <has_keywords>头晕恶心想吐;天旋地转;美尼尔氏综合征;耳石症</has_keywords>
+        <has_record_id>K087</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K088 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K088">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Abdominal_Fat"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K025"/>
+        <relieved_by rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K027"/>
+        <has_answer_summary>市面上多数减肥茶通过腹泻脱水来减轻体重，无法减去腹部脂肪堆积且伤肠胃。科学减脂没有捷径，唯有控制热量摄入并坚持每周有氧运动。</has_answer_summary>
+        <has_keywords>减肥茶;减肥药;坐着减肥;减肚子捷径</has_keywords>
+        <has_record_id>K088</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K089 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K089">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Eye"/>
+        <has_answer_summary>在中午适当午睡或闭目养神时，配合使用温度适宜（约40度）的蒸汽眼罩热敷15分钟，能有效促进眼周血液循环，改善睑板腺功能，缓解视疲劳。</has_answer_summary>
+        <has_keywords>眼罩;蒸汽眼罩;热敷眼睛;缓解眼干</has_keywords>
+        <has_record_id>K089</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K090 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K090">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Neck"/>
+        <has_answer_summary>使用颈椎按摩仪可放松表层肌肉，但切忌使用筋膜枪直接击打颈部，以免损伤血管和神经。最安全的放松方式是自主进行轻柔的颈部米字操和耸肩绕环。</has_answer_summary>
+        <has_keywords>颈椎按摩仪;筋膜枪打脖子;按摩脖子;按脖子</has_keywords>
+        <has_record_id>K090</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K091 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K091">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Waist"/>
+        <has_answer_summary>饭后靠墙站立15分钟，要求后脑勺、肩胛骨、臀部、小腿肚和脚后跟五点贴墙。这不仅能预防腹部脂肪堆积，还能有效改善含胸驼背，缓解腰背僵硬。</has_answer_summary>
+        <has_keywords>靠墙站;饭后靠墙站;改善驼背;全身拉伸</has_keywords>
+        <has_record_id>K091</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K092 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K092">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Wrist"/>
+        <has_answer_summary>在工作间隙使用轻磅数的握力器或捏握网球，可以增强前臂和手部肌肉力量，提高关节稳定性，是配合手腕牵拉与抓握预防鼠标手的有效微运动。</has_answer_summary>
+        <has_keywords>握力器;捏网球;锻炼手腕;鼠标手康复</has_keywords>
+        <has_record_id>K092</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K093 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K093">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Action_Ankle"/>
+        <has_answer_summary>站立办公或接水时，可顺便做几组踮脚尖（提踵）动作。这能强烈收缩腓肠肌，发挥“肌肉泵”作用，比坐姿下的踝泵运动更能有效预防下肢静脉曲张。</has_answer_summary>
+        <has_keywords>踮脚尖;提踵;小腿抽筋怎么拉伸;促进血液循环</has_keywords>
+        <has_record_id>K093</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K094 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K094">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Screen"/>
+        <has_answer_summary>直接放在桌面上的笔记本电脑是颈椎杀手。强烈建议使用外接键盘和鼠标，并用支架将笔记本屏幕高度抬高至与视线平齐，以保护颈椎。</has_answer_summary>
+        <has_keywords>笔记本电脑支架;低头看笔记本;屏幕太低</has_keywords>
+        <has_record_id>K094</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K095 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K095">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Chair"/>
+        <has_answer_summary>如果办公椅座垫过硬导致尾骨疼痛或大腿发麻，建议增加一个记忆棉或凝胶材质的减压坐垫，配合良好的座椅靠背角度与腰部支撑，分散臀部压力。</has_answer_summary>
+        <has_keywords>坐垫;记忆棉坐垫;尾骨疼;屁股酸</has_keywords>
+        <has_record_id>K095</has_record_id>
+        <has_source_id>S003</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K096 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K096">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Env_Light"/>
+        <has_answer_summary>若办公室顶部光源不足或位置尴尬导致屏幕反光，可考虑使用非对称光源的屏幕挂灯。它只照亮桌面和键盘而不照射屏幕，能提供适宜光线保护视力。</has_answer_summary>
+        <has_keywords>屏幕挂灯;显示器灯;键盘看不清;补光;灯条</has_keywords>
+        <has_record_id>K096</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K097 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K097">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_45min"/>
+        <has_answer_summary>一个实用的健康小技巧是用小容量的水杯喝水。这会迫使你增加去茶水间接水和去洗手间的频率，自然而然地实现了每45分钟起身拉伸的目标。</has_answer_summary>
+        <has_keywords>走动;多喝水;带薪拉屎;强迫自己起来;喝水法</has_keywords>
+        <has_record_id>K097</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K098 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K098">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Diet"/>
+        <has_answer_summary>久坐白领点外卖应尽量避开重油重盐的快餐。建议参考地中海饮食结构，多选白肉（鱼禽）、大量蔬菜和全谷物，保证充足的纤维膳食摄入以维持代谢健康。</has_answer_summary>
+        <has_keywords>地中海饮食;健康餐;轻食;外卖怎么点</has_keywords>
+        <has_record_id>K098</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K099 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K099">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Nap"/>
+        <has_answer_summary>在面对高压工作感到头晕或胸闷时，可闭目养神并进行5分钟的腹式深呼吸：鼻吸口呼，吸气时肚子鼓起，呼气时肚子瘪下。能迅速激活副交感神经，缓解疲劳。</has_answer_summary>
+        <has_keywords>深呼吸;腹式呼吸;缓解压力;放松神经;腹式吸气</has_keywords>
+        <has_record_id>K099</has_record_id>
+        <has_source_id>S002</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K100 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#K100">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#C_Habit_Exercise"/>
+        <has_answer_summary>如果没有大块时间进行每周有氧运动，可利用通勤时间进行碎片化锻炼。例如提前一站下车快走，或用爬楼梯代替坐电梯，积少成多同样能对抗久坐危害。</has_answer_summary>
+        <has_keywords>爬楼梯;通勤运动;没时间锻炼;碎片化运动</has_keywords>
+        <has_record_id>K100</has_record_id>
+        <has_source_id>S001</has_source_id>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#Seek_Medical">
+        <rdf:type rdf:resource="http://www.semanticweb.org/zhuzhu/ontologies/2026/6/untitled-ontology-4#MedicalBoundary"/>
+        <has_answer_summary>如有异常，超出日常调理范围，切莫擅自操作。建议尽快就医排查，寻求专业帮助！</has_answer_summary>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

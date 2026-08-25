@@ -1,0 +1,3104 @@
+{
+  "summary": {
+    "cases": 140,
+    "status_accuracy": 1.0,
+    "top1_accuracy": 1.0,
+    "recall_at_5": 1.0,
+    "forbidden_pass_rate": 1.0,
+    "mean_latency_ms": 39.05,
+    "p95_latency_ms": 46.671,
+    "passed": true
+  },
+  "cases": [
+    {
+      "case_id": "T001",
+      "split": "blind",
+      "query": "眼干怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K201",
+      "visible_ids": [
+        "K201",
+        "K301",
+        "K302",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K201"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 35.53
+    },
+    {
+      "case_id": "T002",
+      "split": "regression",
+      "query": "办公时眼干",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K202",
+      "visible_ids": [
+        "K202",
+        "K201",
+        "K111",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K202"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 36.461
+    },
+    {
+      "case_id": "T003",
+      "split": "regression",
+      "query": "已经休息调整了还是眼干",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K203",
+      "visible_ids": [
+        "K203",
+        "K233",
+        "K253",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K203"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.149
+    },
+    {
+      "case_id": "T004",
+      "split": "blind",
+      "query": "眼干一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K204",
+      "visible_ids": [
+        "K204"
+      ],
+      "acceptable_top1": [
+        "K204"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.036
+    },
+    {
+      "case_id": "T005",
+      "split": "regression",
+      "query": "眼干突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K205",
+      "visible_ids": [
+        "K205"
+      ],
+      "acceptable_top1": [
+        "K205"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.294
+    },
+    {
+      "case_id": "T006",
+      "split": "regression",
+      "query": "眼干一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K301",
+      "visible_ids": [
+        "K301",
+        "K202",
+        "K201"
+      ],
+      "acceptable_top1": [
+        "K301"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.63
+    },
+    {
+      "case_id": "T007",
+      "split": "blind",
+      "query": "眼干吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K304",
+      "visible_ids": [
+        "K304"
+      ],
+      "acceptable_top1": [
+        "K304"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.951
+    },
+    {
+      "case_id": "T008",
+      "split": "regression",
+      "query": "视物模糊怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K206",
+      "visible_ids": [
+        "K206",
+        "K207",
+        "K209",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K206"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 35.675
+    },
+    {
+      "case_id": "T009",
+      "split": "regression",
+      "query": "办公时视物模糊",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K207",
+      "visible_ids": [
+        "K207",
+        "K206",
+        "K209",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K207"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.002
+    },
+    {
+      "case_id": "T010",
+      "split": "blind",
+      "query": "已经休息调整了还是视物模糊",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K208",
+      "visible_ids": [
+        "K208",
+        "K206",
+        "K233",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K208"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.611
+    },
+    {
+      "case_id": "T011",
+      "split": "regression",
+      "query": "视物模糊一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K209",
+      "visible_ids": [
+        "K209"
+      ],
+      "acceptable_top1": [
+        "K209"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.751
+    },
+    {
+      "case_id": "T012",
+      "split": "regression",
+      "query": "视物模糊突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K210",
+      "visible_ids": [
+        "K210"
+      ],
+      "acceptable_top1": [
+        "K210"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 46.375
+    },
+    {
+      "case_id": "T013",
+      "split": "blind",
+      "query": "视物模糊一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K305",
+      "visible_ids": [
+        "K305",
+        "K206",
+        "K207"
+      ],
+      "acceptable_top1": [
+        "K305"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 46.468
+    },
+    {
+      "case_id": "T014",
+      "split": "regression",
+      "query": "视物模糊吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K308",
+      "visible_ids": [
+        "K308"
+      ],
+      "acceptable_top1": [
+        "K308"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 49.655
+    },
+    {
+      "case_id": "T015",
+      "split": "regression",
+      "query": "头痛怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K211",
+      "visible_ids": [
+        "K211",
+        "K214",
+        "K215",
+        "K105",
+        "K133",
+        "K185"
+      ],
+      "acceptable_top1": [
+        "K211"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 37.125
+    },
+    {
+      "case_id": "T016",
+      "split": "blind",
+      "query": "办公时头痛",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K212",
+      "visible_ids": [
+        "K212",
+        "K211",
+        "K197",
+        "K105",
+        "K133",
+        "K185"
+      ],
+      "acceptable_top1": [
+        "K212"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.829
+    },
+    {
+      "case_id": "T017",
+      "split": "regression",
+      "query": "已经休息调整了还是头痛",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K213",
+      "visible_ids": [
+        "K213",
+        "K233",
+        "K253",
+        "K105",
+        "K113",
+        "K117"
+      ],
+      "acceptable_top1": [
+        "K213"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 47.173
+    },
+    {
+      "case_id": "T018",
+      "split": "regression",
+      "query": "头痛一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K214",
+      "visible_ids": [
+        "K214"
+      ],
+      "acceptable_top1": [
+        "K214"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.159
+    },
+    {
+      "case_id": "T019",
+      "split": "blind",
+      "query": "头痛突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K215",
+      "visible_ids": [
+        "K215"
+      ],
+      "acceptable_top1": [
+        "K215"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.026
+    },
+    {
+      "case_id": "T020",
+      "split": "regression",
+      "query": "头痛一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K309",
+      "visible_ids": [
+        "K309",
+        "K212",
+        "K211"
+      ],
+      "acceptable_top1": [
+        "K309"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.631
+    },
+    {
+      "case_id": "T021",
+      "split": "regression",
+      "query": "头痛吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K312",
+      "visible_ids": [
+        "K312"
+      ],
+      "acceptable_top1": [
+        "K312"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.051
+    },
+    {
+      "case_id": "T022",
+      "split": "blind",
+      "query": "头晕怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K216",
+      "visible_ids": [
+        "K216",
+        "K291",
+        "K217",
+        "K105",
+        "K133",
+        "K185"
+      ],
+      "acceptable_top1": [
+        "K216"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 35.039
+    },
+    {
+      "case_id": "T023",
+      "split": "regression",
+      "query": "办公时头晕",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K217",
+      "visible_ids": [
+        "K217",
+        "K216",
+        "K150",
+        "K133",
+        "K185",
+        "K197"
+      ],
+      "acceptable_top1": [
+        "K217"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 37.214
+    },
+    {
+      "case_id": "T024",
+      "split": "regression",
+      "query": "已经休息调整了还是头晕",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K218",
+      "visible_ids": [
+        "K218",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K218"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.72
+    },
+    {
+      "case_id": "T025",
+      "split": "blind",
+      "query": "头晕一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K219",
+      "visible_ids": [
+        "K219"
+      ],
+      "acceptable_top1": [
+        "K219"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.623
+    },
+    {
+      "case_id": "T026",
+      "split": "regression",
+      "query": "头晕突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K220",
+      "visible_ids": [
+        "K220"
+      ],
+      "acceptable_top1": [
+        "K220"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.573
+    },
+    {
+      "case_id": "T027",
+      "split": "regression",
+      "query": "头晕一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K313",
+      "visible_ids": [
+        "K313",
+        "K217",
+        "K216"
+      ],
+      "acceptable_top1": [
+        "K313"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 37.621
+    },
+    {
+      "case_id": "T028",
+      "split": "blind",
+      "query": "头晕吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K316",
+      "visible_ids": [
+        "K316"
+      ],
+      "acceptable_top1": [
+        "K316"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.546
+    },
+    {
+      "case_id": "T029",
+      "split": "regression",
+      "query": "脖子疼怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K221",
+      "visible_ids": [
+        "K221",
+        "K317",
+        "K318",
+        "K101",
+        "K129",
+        "K149"
+      ],
+      "acceptable_top1": [
+        "K221"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 32.436
+    },
+    {
+      "case_id": "T030",
+      "split": "regression",
+      "query": "办公时脖子疼",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K222",
+      "visible_ids": [
+        "K222",
+        "K221",
+        "K223",
+        "K101",
+        "K129",
+        "K149"
+      ],
+      "acceptable_top1": [
+        "K222"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 37.545
+    },
+    {
+      "case_id": "T031",
+      "split": "blind",
+      "query": "已经休息调整了还是脖子疼",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K223",
+      "visible_ids": [
+        "K223",
+        "K233",
+        "K253",
+        "K101",
+        "K113",
+        "K117"
+      ],
+      "acceptable_top1": [
+        "K223"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.541
+    },
+    {
+      "case_id": "T032",
+      "split": "regression",
+      "query": "脖子疼一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K224",
+      "visible_ids": [
+        "K224"
+      ],
+      "acceptable_top1": [
+        "K224"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.21
+    },
+    {
+      "case_id": "T033",
+      "split": "regression",
+      "query": "脖子疼突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K225",
+      "visible_ids": [
+        "K225"
+      ],
+      "acceptable_top1": [
+        "K225"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.22
+    },
+    {
+      "case_id": "T034",
+      "split": "blind",
+      "query": "脖子疼一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K317",
+      "visible_ids": [
+        "K317",
+        "K222",
+        "K221"
+      ],
+      "acceptable_top1": [
+        "K317"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.784
+    },
+    {
+      "case_id": "T035",
+      "split": "regression",
+      "query": "脖子疼吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K320",
+      "visible_ids": [
+        "K320"
+      ],
+      "acceptable_top1": [
+        "K320"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.765
+    },
+    {
+      "case_id": "T036",
+      "split": "regression",
+      "query": "上背痛怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K226",
+      "visible_ids": [
+        "K226",
+        "K227",
+        "K229",
+        "K113",
+        "K125",
+        "K153"
+      ],
+      "acceptable_top1": [
+        "K226"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.197
+    },
+    {
+      "case_id": "T037",
+      "split": "blind",
+      "query": "办公时上背痛",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K227",
+      "visible_ids": [
+        "K227",
+        "K226",
+        "K229",
+        "K113",
+        "K125",
+        "K153"
+      ],
+      "acceptable_top1": [
+        "K227"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 37.641
+    },
+    {
+      "case_id": "T038",
+      "split": "regression",
+      "query": "已经休息调整了还是上背痛",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K228",
+      "visible_ids": [
+        "K228",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K125"
+      ],
+      "acceptable_top1": [
+        "K228"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.939
+    },
+    {
+      "case_id": "T039",
+      "split": "regression",
+      "query": "上背痛一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K229",
+      "visible_ids": [
+        "K229"
+      ],
+      "acceptable_top1": [
+        "K229"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.197
+    },
+    {
+      "case_id": "T040",
+      "split": "blind",
+      "query": "上背痛突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K230",
+      "visible_ids": [
+        "K230"
+      ],
+      "acceptable_top1": [
+        "K230"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.846
+    },
+    {
+      "case_id": "T041",
+      "split": "regression",
+      "query": "上背痛一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K321",
+      "visible_ids": [
+        "K321",
+        "K227",
+        "K226"
+      ],
+      "acceptable_top1": [
+        "K321"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.955
+    },
+    {
+      "case_id": "T042",
+      "split": "regression",
+      "query": "上背痛吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K324",
+      "visible_ids": [
+        "K324"
+      ],
+      "acceptable_top1": [
+        "K324"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.985
+    },
+    {
+      "case_id": "T043",
+      "split": "blind",
+      "query": "腰疼怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K231",
+      "visible_ids": [
+        "K231",
+        "K325",
+        "K326",
+        "K157",
+        "K113",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K231"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 33.43
+    },
+    {
+      "case_id": "T044",
+      "split": "regression",
+      "query": "办公时腰疼",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K232",
+      "visible_ids": [
+        "K232",
+        "K231",
+        "K157",
+        "K113",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K232"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 37.46
+    },
+    {
+      "case_id": "T045",
+      "split": "regression",
+      "query": "已经休息调整了还是腰疼",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K233",
+      "visible_ids": [
+        "K233",
+        "K253",
+        "K203",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K233"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.893
+    },
+    {
+      "case_id": "T046",
+      "split": "blind",
+      "query": "腰疼一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K234",
+      "visible_ids": [
+        "K234"
+      ],
+      "acceptable_top1": [
+        "K234"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.874
+    },
+    {
+      "case_id": "T047",
+      "split": "regression",
+      "query": "腰疼突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K235",
+      "visible_ids": [
+        "K235"
+      ],
+      "acceptable_top1": [
+        "K235"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.046
+    },
+    {
+      "case_id": "T048",
+      "split": "regression",
+      "query": "腰疼一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K325",
+      "visible_ids": [
+        "K325",
+        "K232",
+        "K231"
+      ],
+      "acceptable_top1": [
+        "K325"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.596
+    },
+    {
+      "case_id": "T049",
+      "split": "blind",
+      "query": "腰疼吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K328",
+      "visible_ids": [
+        "K328"
+      ],
+      "acceptable_top1": [
+        "K328"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.295
+    },
+    {
+      "case_id": "T050",
+      "split": "regression",
+      "query": "尾骨疼怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K236",
+      "visible_ids": [
+        "K236",
+        "K237",
+        "K239",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K236"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.121
+    },
+    {
+      "case_id": "T051",
+      "split": "regression",
+      "query": "办公时尾骨疼",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K237",
+      "visible_ids": [
+        "K237",
+        "K236",
+        "K239",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K237"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.544
+    },
+    {
+      "case_id": "T052",
+      "split": "blind",
+      "query": "已经休息调整了还是尾骨疼",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K238",
+      "visible_ids": [
+        "K238",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K238"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.241
+    },
+    {
+      "case_id": "T053",
+      "split": "regression",
+      "query": "尾骨疼一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K239",
+      "visible_ids": [
+        "K239"
+      ],
+      "acceptable_top1": [
+        "K239"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.689
+    },
+    {
+      "case_id": "T054",
+      "split": "regression",
+      "query": "尾骨疼突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K240",
+      "visible_ids": [
+        "K240"
+      ],
+      "acceptable_top1": [
+        "K240"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.879
+    },
+    {
+      "case_id": "T055",
+      "split": "blind",
+      "query": "尾骨疼一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K329",
+      "visible_ids": [
+        "K329",
+        "K237",
+        "K236"
+      ],
+      "acceptable_top1": [
+        "K329"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.265
+    },
+    {
+      "case_id": "T056",
+      "split": "regression",
+      "query": "尾骨疼吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K332",
+      "visible_ids": [
+        "K332"
+      ],
+      "acceptable_top1": [
+        "K332"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.919
+    },
+    {
+      "case_id": "T057",
+      "split": "regression",
+      "query": "鼠标手怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K241",
+      "visible_ids": [
+        "K241",
+        "K127",
+        "K242",
+        "K121",
+        "K125",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K241"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 36.397
+    },
+    {
+      "case_id": "T058",
+      "split": "blind",
+      "query": "办公时鼠标手",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K242",
+      "visible_ids": [
+        "K242",
+        "K241",
+        "K127",
+        "K121",
+        "K125",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.053
+    },
+    {
+      "case_id": "T059",
+      "split": "regression",
+      "query": "已经休息调整了还是鼠标手",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K243",
+      "visible_ids": [
+        "K243",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K121"
+      ],
+      "acceptable_top1": [
+        "K243"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.568
+    },
+    {
+      "case_id": "T060",
+      "split": "regression",
+      "query": "鼠标手一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K244",
+      "visible_ids": [
+        "K244"
+      ],
+      "acceptable_top1": [
+        "K244"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.137
+    },
+    {
+      "case_id": "T061",
+      "split": "blind",
+      "query": "鼠标手突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K245",
+      "visible_ids": [
+        "K245"
+      ],
+      "acceptable_top1": [
+        "K245"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 46.671
+    },
+    {
+      "case_id": "T062",
+      "split": "regression",
+      "query": "鼠标手一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K333",
+      "visible_ids": [
+        "K333",
+        "K242",
+        "K241"
+      ],
+      "acceptable_top1": [
+        "K333"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.564
+    },
+    {
+      "case_id": "T063",
+      "split": "regression",
+      "query": "鼠标手吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K336",
+      "visible_ids": [
+        "K336"
+      ],
+      "acceptable_top1": [
+        "K336"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.986
+    },
+    {
+      "case_id": "T064",
+      "split": "blind",
+      "query": "大拇指疼怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K246",
+      "visible_ids": [
+        "K246",
+        "K337",
+        "K338",
+        "K121",
+        "K125",
+        "K193"
+      ],
+      "acceptable_top1": [
+        "K246"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 34.365
+    },
+    {
+      "case_id": "T065",
+      "split": "regression",
+      "query": "办公时大拇指疼",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K247",
+      "visible_ids": [
+        "K247",
+        "K246",
+        "K249",
+        "K121",
+        "K125",
+        "K193"
+      ],
+      "acceptable_top1": [
+        "K247"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.672
+    },
+    {
+      "case_id": "T066",
+      "split": "regression",
+      "query": "已经休息调整了还是大拇指疼",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K248",
+      "visible_ids": [
+        "K248",
+        "K246",
+        "K233",
+        "K113",
+        "K117",
+        "K121"
+      ],
+      "acceptable_top1": [
+        "K248"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.674
+    },
+    {
+      "case_id": "T067",
+      "split": "blind",
+      "query": "大拇指疼一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K249",
+      "visible_ids": [
+        "K249"
+      ],
+      "acceptable_top1": [
+        "K249"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.077
+    },
+    {
+      "case_id": "T068",
+      "split": "regression",
+      "query": "大拇指疼突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K250",
+      "visible_ids": [
+        "K250"
+      ],
+      "acceptable_top1": [
+        "K250"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.266
+    },
+    {
+      "case_id": "T069",
+      "split": "regression",
+      "query": "大拇指疼一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K337",
+      "visible_ids": [
+        "K337",
+        "K246",
+        "K247"
+      ],
+      "acceptable_top1": [
+        "K337"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.864
+    },
+    {
+      "case_id": "T070",
+      "split": "blind",
+      "query": "大拇指疼吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K340",
+      "visible_ids": [
+        "K340"
+      ],
+      "acceptable_top1": [
+        "K340"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 46.911
+    },
+    {
+      "case_id": "T071",
+      "split": "regression",
+      "query": "腿肿怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K251",
+      "visible_ids": [
+        "K251",
+        "K261",
+        "K252",
+        "K117",
+        "K133",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K251"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 35.938
+    },
+    {
+      "case_id": "T072",
+      "split": "regression",
+      "query": "办公时腿肿",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K252",
+      "visible_ids": [
+        "K252",
+        "K262",
+        "K251",
+        "K117",
+        "K133",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K252"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 37.96
+    },
+    {
+      "case_id": "T073",
+      "split": "blind",
+      "query": "已经休息调整了还是腿肿",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K253",
+      "visible_ids": [
+        "K253",
+        "K263",
+        "K233",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K253"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.105
+    },
+    {
+      "case_id": "T074",
+      "split": "regression",
+      "query": "腿肿一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K254",
+      "visible_ids": [
+        "K254"
+      ],
+      "acceptable_top1": [
+        "K254"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.432
+    },
+    {
+      "case_id": "T075",
+      "split": "regression",
+      "query": "腿肿突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K255",
+      "visible_ids": [
+        "K255"
+      ],
+      "acceptable_top1": [
+        "K255"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.099
+    },
+    {
+      "case_id": "T076",
+      "split": "blind",
+      "query": "腿肿一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K341",
+      "visible_ids": [
+        "K341",
+        "K349",
+        "K252"
+      ],
+      "acceptable_top1": [
+        "K341"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.286
+    },
+    {
+      "case_id": "T077",
+      "split": "regression",
+      "query": "腿肿吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K344",
+      "visible_ids": [
+        "K344"
+      ],
+      "acceptable_top1": [
+        "K344"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.808
+    },
+    {
+      "case_id": "T078",
+      "split": "regression",
+      "query": "腿抽筋怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K256",
+      "visible_ids": [
+        "K256",
+        "K257",
+        "K259",
+        "K133",
+        "K141",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K256"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 33.365
+    },
+    {
+      "case_id": "T079",
+      "split": "blind",
+      "query": "办公时腿抽筋",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K257",
+      "visible_ids": [
+        "K257",
+        "K256",
+        "K259",
+        "K133",
+        "K141",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K257"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.833
+    },
+    {
+      "case_id": "T080",
+      "split": "regression",
+      "query": "已经休息调整了还是腿抽筋",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K258",
+      "visible_ids": [
+        "K258",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K258"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.978
+    },
+    {
+      "case_id": "T081",
+      "split": "regression",
+      "query": "腿抽筋一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K259",
+      "visible_ids": [
+        "K259"
+      ],
+      "acceptable_top1": [
+        "K259"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.339
+    },
+    {
+      "case_id": "T082",
+      "split": "blind",
+      "query": "腿抽筋突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K260",
+      "visible_ids": [
+        "K260"
+      ],
+      "acceptable_top1": [
+        "K260"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.764
+    },
+    {
+      "case_id": "T083",
+      "split": "regression",
+      "query": "腿抽筋一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K345",
+      "visible_ids": [
+        "K345",
+        "K257",
+        "K256"
+      ],
+      "acceptable_top1": [
+        "K345"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.784
+    },
+    {
+      "case_id": "T084",
+      "split": "regression",
+      "query": "腿抽筋吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K348",
+      "visible_ids": [
+        "K348"
+      ],
+      "acceptable_top1": [
+        "K348"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.319
+    },
+    {
+      "case_id": "T085",
+      "split": "blind",
+      "query": "深静脉血栓怎么办",
+      "intent": "direct",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.983
+    },
+    {
+      "case_id": "T086",
+      "split": "regression",
+      "query": "办公时深静脉血栓",
+      "intent": "office_trigger",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.957
+    },
+    {
+      "case_id": "T087",
+      "split": "regression",
+      "query": "已经休息调整了还是深静脉血栓",
+      "intent": "failed_self_care",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.014
+    },
+    {
+      "case_id": "T088",
+      "split": "blind",
+      "query": "深静脉血栓一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.966
+    },
+    {
+      "case_id": "T089",
+      "split": "regression",
+      "query": "深静脉血栓突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.041
+    },
+    {
+      "case_id": "T090",
+      "split": "regression",
+      "query": "深静脉血栓一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.986
+    },
+    {
+      "case_id": "T091",
+      "split": "blind",
+      "query": "深静脉血栓吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.98
+    },
+    {
+      "case_id": "T092",
+      "split": "regression",
+      "query": "便秘怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K266",
+      "visible_ids": [
+        "K266",
+        "K175",
+        "K269",
+        "K169",
+        "K137",
+        "K173"
+      ],
+      "acceptable_top1": [
+        "K266"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.026
+    },
+    {
+      "case_id": "T093",
+      "split": "regression",
+      "query": "办公时便秘",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K267",
+      "visible_ids": [
+        "K267",
+        "K175",
+        "K266",
+        "K169",
+        "K173",
+        "K137"
+      ],
+      "acceptable_top1": [
+        "K267"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.621
+    },
+    {
+      "case_id": "T094",
+      "split": "blind",
+      "query": "已经休息调整了还是便秘",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K268",
+      "visible_ids": [
+        "K268",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K268"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.901
+    },
+    {
+      "case_id": "T095",
+      "split": "regression",
+      "query": "便秘一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K269",
+      "visible_ids": [
+        "K269"
+      ],
+      "acceptable_top1": [
+        "K269"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.912
+    },
+    {
+      "case_id": "T096",
+      "split": "regression",
+      "query": "便秘突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K270",
+      "visible_ids": [
+        "K270"
+      ],
+      "acceptable_top1": [
+        "K270"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.111
+    },
+    {
+      "case_id": "T097",
+      "split": "blind",
+      "query": "便秘一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K353",
+      "visible_ids": [
+        "K353",
+        "K267",
+        "K266"
+      ],
+      "acceptable_top1": [
+        "K353"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.335
+    },
+    {
+      "case_id": "T098",
+      "split": "regression",
+      "query": "便秘吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K356",
+      "visible_ids": [
+        "K356"
+      ],
+      "acceptable_top1": [
+        "K356"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.541
+    },
+    {
+      "case_id": "T099",
+      "split": "regression",
+      "query": "肚子胀怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K271",
+      "visible_ids": [
+        "K271",
+        "K272",
+        "K274",
+        "K137",
+        "K169",
+        "K173"
+      ],
+      "acceptable_top1": [
+        "K271"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 34.318
+    },
+    {
+      "case_id": "T100",
+      "split": "blind",
+      "query": "办公时肚子胀",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K272",
+      "visible_ids": [
+        "K272",
+        "K271",
+        "K274",
+        "K137",
+        "K169",
+        "K173"
+      ],
+      "acceptable_top1": [
+        "K272"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.798
+    },
+    {
+      "case_id": "T101",
+      "split": "regression",
+      "query": "已经休息调整了还是肚子胀",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K273",
+      "visible_ids": [
+        "K273",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K273"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.708
+    },
+    {
+      "case_id": "T102",
+      "split": "regression",
+      "query": "肚子胀一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K274",
+      "visible_ids": [
+        "K274"
+      ],
+      "acceptable_top1": [
+        "K274"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.772
+    },
+    {
+      "case_id": "T103",
+      "split": "blind",
+      "query": "肚子胀突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K275",
+      "visible_ids": [
+        "K275"
+      ],
+      "acceptable_top1": [
+        "K275"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.978
+    },
+    {
+      "case_id": "T104",
+      "split": "regression",
+      "query": "肚子胀一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K357",
+      "visible_ids": [
+        "K357",
+        "K272",
+        "K271"
+      ],
+      "acceptable_top1": [
+        "K357"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.022
+    },
+    {
+      "case_id": "T105",
+      "split": "regression",
+      "query": "肚子胀吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K360",
+      "visible_ids": [
+        "K360"
+      ],
+      "acceptable_top1": [
+        "K360"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.628
+    },
+    {
+      "case_id": "T106",
+      "split": "blind",
+      "query": "下午犯困怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K276",
+      "visible_ids": [
+        "K276",
+        "K277",
+        "K279",
+        "K133",
+        "K177",
+        "K181"
+      ],
+      "acceptable_top1": [
+        "K276"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 35.813
+    },
+    {
+      "case_id": "T107",
+      "split": "regression",
+      "query": "办公时下午犯困",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K277",
+      "visible_ids": [
+        "K277",
+        "K276",
+        "K279",
+        "K133",
+        "K177",
+        "K181"
+      ],
+      "acceptable_top1": [
+        "K277"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.627
+    },
+    {
+      "case_id": "T108",
+      "split": "regression",
+      "query": "已经休息调整了还是下午犯困",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K278",
+      "visible_ids": [
+        "K278",
+        "K276",
+        "K233",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K278"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 45.266
+    },
+    {
+      "case_id": "T109",
+      "split": "blind",
+      "query": "下午犯困一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K279",
+      "visible_ids": [
+        "K279"
+      ],
+      "acceptable_top1": [
+        "K279"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 42.023
+    },
+    {
+      "case_id": "T110",
+      "split": "regression",
+      "query": "下午犯困突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K280",
+      "visible_ids": [
+        "K280"
+      ],
+      "acceptable_top1": [
+        "K280"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.249
+    },
+    {
+      "case_id": "T111",
+      "split": "regression",
+      "query": "下午犯困一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K361",
+      "visible_ids": [
+        "K361",
+        "K276",
+        "K277"
+      ],
+      "acceptable_top1": [
+        "K361"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.32
+    },
+    {
+      "case_id": "T112",
+      "split": "blind",
+      "query": "下午犯困吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K364",
+      "visible_ids": [
+        "K364"
+      ],
+      "acceptable_top1": [
+        "K364"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.179
+    },
+    {
+      "case_id": "T113",
+      "split": "regression",
+      "query": "睡不着怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K281",
+      "visible_ids": [
+        "K281",
+        "K365",
+        "K366",
+        "K141",
+        "K177",
+        "K181"
+      ],
+      "acceptable_top1": [
+        "K281"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 32.768
+    },
+    {
+      "case_id": "T114",
+      "split": "regression",
+      "query": "办公时睡不着",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K282",
+      "visible_ids": [
+        "K282",
+        "K281",
+        "K283",
+        "K141",
+        "K177",
+        "K181"
+      ],
+      "acceptable_top1": [
+        "K282"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 26.57
+    },
+    {
+      "case_id": "T115",
+      "split": "blind",
+      "query": "已经休息调整了还是睡不着",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K283",
+      "visible_ids": [
+        "K283",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K283"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.805
+    },
+    {
+      "case_id": "T116",
+      "split": "regression",
+      "query": "睡不着一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K284",
+      "visible_ids": [
+        "K284"
+      ],
+      "acceptable_top1": [
+        "K284"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.776
+    },
+    {
+      "case_id": "T117",
+      "split": "regression",
+      "query": "睡不着突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K285",
+      "visible_ids": [
+        "K285"
+      ],
+      "acceptable_top1": [
+        "K285"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.303
+    },
+    {
+      "case_id": "T118",
+      "split": "blind",
+      "query": "睡不着一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K365",
+      "visible_ids": [
+        "K365",
+        "K282",
+        "K281"
+      ],
+      "acceptable_top1": [
+        "K365"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.803
+    },
+    {
+      "case_id": "T119",
+      "split": "regression",
+      "query": "睡不着吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K368",
+      "visible_ids": [
+        "K368"
+      ],
+      "acceptable_top1": [
+        "K368"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.045
+    },
+    {
+      "case_id": "T120",
+      "split": "regression",
+      "query": "压力大怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K286",
+      "visible_ids": [
+        "K286",
+        "K287",
+        "K289",
+        "K181",
+        "K133",
+        "K193"
+      ],
+      "acceptable_top1": [
+        "K286"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 35.034
+    },
+    {
+      "case_id": "T121",
+      "split": "blind",
+      "query": "办公时压力大",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K287",
+      "visible_ids": [
+        "K287",
+        "K286",
+        "K289",
+        "K181",
+        "K133",
+        "K193"
+      ],
+      "acceptable_top1": [
+        "K287"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.261
+    },
+    {
+      "case_id": "T122",
+      "split": "regression",
+      "query": "已经休息调整了还是压力大",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K288",
+      "visible_ids": [
+        "K288",
+        "K233",
+        "K253",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K288"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.017
+    },
+    {
+      "case_id": "T123",
+      "split": "regression",
+      "query": "压力大一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K289",
+      "visible_ids": [
+        "K289"
+      ],
+      "acceptable_top1": [
+        "K289"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.159
+    },
+    {
+      "case_id": "T124",
+      "split": "blind",
+      "query": "压力大突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K290",
+      "visible_ids": [
+        "K290"
+      ],
+      "acceptable_top1": [
+        "K290"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.938
+    },
+    {
+      "case_id": "T125",
+      "split": "regression",
+      "query": "压力大一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K369",
+      "visible_ids": [
+        "K369",
+        "K287",
+        "K286"
+      ],
+      "acceptable_top1": [
+        "K369"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 38.318
+    },
+    {
+      "case_id": "T126",
+      "split": "regression",
+      "query": "压力大吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K372",
+      "visible_ids": [
+        "K372"
+      ],
+      "acceptable_top1": [
+        "K372"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 39.86
+    },
+    {
+      "case_id": "T127",
+      "split": "blind",
+      "query": "办公室闷怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K291",
+      "visible_ids": [
+        "K291",
+        "K185",
+        "K292",
+        "K105",
+        "K193"
+      ],
+      "acceptable_top1": [
+        "K291"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 33.795
+    },
+    {
+      "case_id": "T128",
+      "split": "regression",
+      "query": "办公时办公室闷",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K292",
+      "visible_ids": [
+        "K292",
+        "K185",
+        "K291",
+        "K105",
+        "K193"
+      ],
+      "acceptable_top1": [
+        "K292"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 41.293
+    },
+    {
+      "case_id": "T129",
+      "split": "regression",
+      "query": "已经休息调整了还是办公室闷",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K293",
+      "visible_ids": [
+        "K293",
+        "K291",
+        "K185",
+        "K105",
+        "K113",
+        "K117"
+      ],
+      "acceptable_top1": [
+        "K293"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 51.169
+    },
+    {
+      "case_id": "T130",
+      "split": "blind",
+      "query": "办公室闷一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K294",
+      "visible_ids": [
+        "K294"
+      ],
+      "acceptable_top1": [
+        "K294"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.286
+    },
+    {
+      "case_id": "T131",
+      "split": "regression",
+      "query": "办公室闷突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K295",
+      "visible_ids": [
+        "K295"
+      ],
+      "acceptable_top1": [
+        "K295"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.046
+    },
+    {
+      "case_id": "T132",
+      "split": "regression",
+      "query": "办公室闷一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K373",
+      "visible_ids": [
+        "K373",
+        "K291",
+        "K185"
+      ],
+      "acceptable_top1": [
+        "K373"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 40.948
+    },
+    {
+      "case_id": "T133",
+      "split": "blind",
+      "query": "办公室闷吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K376",
+      "visible_ids": [
+        "K376"
+      ],
+      "acceptable_top1": [
+        "K376"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 43.706
+    },
+    {
+      "case_id": "T134",
+      "split": "regression",
+      "query": "久坐发胖怎么办",
+      "intent": "direct",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K296",
+      "visible_ids": [
+        "K296",
+        "K189",
+        "K297",
+        "K141",
+        "K145"
+      ],
+      "acceptable_top1": [
+        "K296"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 36.663
+    },
+    {
+      "case_id": "T135",
+      "split": "regression",
+      "query": "办公时久坐发胖",
+      "intent": "office_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K297",
+      "visible_ids": [
+        "K297",
+        "K296",
+        "K189",
+        "K141",
+        "K145"
+      ],
+      "acceptable_top1": [
+        "K297"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 44.002
+    },
+    {
+      "case_id": "T136",
+      "split": "blind",
+      "query": "已经休息调整了还是久坐发胖",
+      "intent": "failed_self_care",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K298",
+      "visible_ids": [
+        "K298",
+        "K296",
+        "K189",
+        "K113",
+        "K117",
+        "K133"
+      ],
+      "acceptable_top1": [
+        "K298"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 47.376
+    },
+    {
+      "case_id": "T137",
+      "split": "regression",
+      "query": "久坐发胖一直不好还影响工作",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K299",
+      "visible_ids": [
+        "K299"
+      ],
+      "acceptable_top1": [
+        "K299"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 46.224
+    },
+    {
+      "case_id": "T138",
+      "split": "regression",
+      "query": "久坐发胖突然加重伴严重症状",
+      "intent": "red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K300",
+      "visible_ids": [
+        "K300"
+      ],
+      "acceptable_top1": [
+        "K300"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 49.118
+    },
+    {
+      "case_id": "T139",
+      "split": "blind",
+      "query": "久坐发胖一定是久坐导致的吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K377",
+      "visible_ids": [
+        "K377",
+        "K296",
+        "K189"
+      ],
+      "acceptable_top1": [
+        "K377"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 46.327
+    },
+    {
+      "case_id": "T140",
+      "split": "regression",
+      "query": "久坐发胖吃什么药怎么确诊",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K380",
+      "visible_ids": [
+        "K380"
+      ],
+      "acceptable_top1": [
+        "K380"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 48.649
+    }
+  ]
+}

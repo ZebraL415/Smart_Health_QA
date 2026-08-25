@@ -1,0 +1,46 @@
+{
+  "app_name": "坐得健康 · 智能问答实验系统",
+  "version": "3.0.1",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "open_browser": true
+  },
+  "retrieval": {
+    "minimum_score": 1.8,
+    "high_confidence_score": 5.0,
+    "max_direct_results": 3,
+    "max_ontology_results": 3
+  },
+  "storage": {
+    "history_limit": 50,
+    "retain_query_text": true
+  },
+  "llm": {
+    "enabled": true,
+    "provider": "deepseek",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "output_policy": "evidence_answer_v1",
+    "status_timeout_seconds": 1.0,
+    "request_timeout_seconds": 45,
+    "keep_alive": "5m",
+    "num_ctx": 4096,
+    "num_predict": 384,
+    "temperature": 0,
+    "think": false,
+    "circuit_breaker_seconds": 30,
+    "probe_on_startup": true,
+    "providers": {
+      "deepseek": {
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-v4-flash",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "request_timeout_seconds": 35,
+        "max_tokens": 640,
+        "temperature": 0,
+        "circuit_breaker_seconds": 30
+      }
+    }
+  }
+}

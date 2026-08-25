@@ -1,0 +1,5 @@
+boundary_id,level,label,user_message,recommended_action,scope,status,reviewer,review_date
+B_SELF,self_care,可先自我照护,适用于轻度、短暂、无红旗症状的办公室相关不适。,可先自我照护,办公室健康科普,active,safety-audit,2026-08-25
+B_CAUTION,caution,谨慎并观察,症状反复、存在慢性病或动作会加重不适时，应降低强度并考虑专业咨询。,谨慎并观察,办公室健康科普,active,safety-audit,2026-08-25
+B_SEEK,seek_medical,建议就医评估,症状持续、反复加重、明显影响功能，或涉及诊断、处方和用药时应就医。,建议就医评估,办公室健康科普,active,safety-audit,2026-08-25
+B_EMERGENCY,emergency,立即寻求急诊帮助,出现胸痛气促、晕厥、突发神经症状、突然极剧烈头痛等红旗时立即急诊。,立即寻求急诊帮助,办公室健康科普,active,safety-audit,2026-08-25

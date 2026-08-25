@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.command text eol=lf
+*.bat text eol=crlf
+*.csv text eol=lf
+*.owl text eol=lf
+*.json text eol=lf
+*.xlsx binary
+*.png binary

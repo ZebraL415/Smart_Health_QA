@@ -1,0 +1,1165 @@
+{
+  "summary": {
+    "cases": 50,
+    "status_accuracy": 1.0,
+    "top1_accuracy": 1.0,
+    "recall_at_5": 1.0,
+    "forbidden_pass_rate": 1.0,
+    "mean_latency_ms": 1.81,
+    "p95_latency_ms": 2.418,
+    "passed": true
+  },
+  "cases": [
+    {
+      "case_id": "I001",
+      "split": "blind",
+      "query": "盯了一下午电脑眼睛又干又涩",
+      "intent": "natural_description",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K201",
+      "visible_ids": [
+        "K201",
+        "K202",
+        "K204",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K110",
+        "K202",
+        "K201"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.519
+    },
+    {
+      "case_id": "I002",
+      "split": "blind",
+      "query": "看文档久了字像糊在一起但休息后会好些",
+      "intent": "natural_description",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K206",
+      "visible_ids": [
+        "K206",
+        "K208",
+        "K207",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K206",
+        "K207"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.707
+    },
+    {
+      "case_id": "I003",
+      "split": "blind",
+      "query": "我没有腰痛就是眼睛干",
+      "intent": "negation",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K201",
+      "visible_ids": [
+        "K201",
+        "K202",
+        "K204",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K202",
+        "K201"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.829
+    },
+    {
+      "case_id": "I004",
+      "split": "blind",
+      "query": "脖子没事只是右手腕麻",
+      "intent": "negation",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K241",
+      "visible_ids": [
+        "K241",
+        "K242",
+        "K244",
+        "K121",
+        "K125",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.523
+    },
+    {
+      "case_id": "I005",
+      "split": "blind",
+      "query": "按之前的方法活动脖子了可还是很僵",
+      "intent": "failed_action",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K223",
+      "visible_ids": [
+        "K223",
+        "K149",
+        "K318",
+        "K101",
+        "K129"
+      ],
+      "acceptable_top1": [
+        "K318",
+        "K223"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.477
+    },
+    {
+      "case_id": "I006",
+      "split": "blind",
+      "query": "扭腰拉伸做过了疼痛没减轻",
+      "intent": "failed_action",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K233",
+      "visible_ids": [
+        "K233",
+        "K326",
+        "K231",
+        "K113",
+        "K133",
+        "K157"
+      ],
+      "acceptable_top1": [
+        "K233",
+        "K326"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.722
+    },
+    {
+      "case_id": "I007",
+      "split": "blind",
+      "query": "坐久以后腰酸先该调椅子还是起来走",
+      "intent": "hard",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K113",
+      "visible_ids": [
+        "K113",
+        "K116",
+        "K115",
+        "K133",
+        "K157"
+      ],
+      "acceptable_top1": [
+        "K113",
+        "K231",
+        "K232"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.179
+    },
+    {
+      "case_id": "I008",
+      "split": "blind",
+      "query": "鼠标放得远肩膀和手腕都累",
+      "intent": "workstation_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K127",
+      "visible_ids": [
+        "K127",
+        "K126",
+        "K125",
+        "K101",
+        "K129",
+        "K149"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K222",
+        "K127",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.789
+    },
+    {
+      "case_id": "I009",
+      "split": "blind",
+      "query": "键盘太高打字总耸肩",
+      "intent": "workstation_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K123",
+      "visible_ids": [
+        "K123",
+        "K122",
+        "K121",
+        "K101",
+        "K129",
+        "K149"
+      ],
+      "acceptable_top1": [
+        "K222",
+        "K123"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.037
+    },
+    {
+      "case_id": "I010",
+      "split": "blind",
+      "query": "笔记本放桌上要一直低头怎么办",
+      "intent": "equipment",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K129",
+      "visible_ids": [
+        "K129",
+        "K130",
+        "K131"
+      ],
+      "acceptable_top1": [
+        "K129",
+        "K130"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.392
+    },
+    {
+      "case_id": "I011",
+      "split": "blind",
+      "query": "屏幕正对窗户白天反光很厉害",
+      "intent": "environment",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K105",
+      "visible_ids": [
+        "K105",
+        "K107",
+        "K106"
+      ],
+      "acceptable_top1": [
+        "K105",
+        "K107"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.458
+    },
+    {
+      "case_id": "I012",
+      "split": "blind",
+      "query": "是不是买个防蓝光显示器眼疲劳就能好",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K305",
+      "visible_ids": [
+        "K305",
+        "K307",
+        "K101"
+      ],
+      "acceptable_top1": [
+        "K309",
+        "K109",
+        "K305"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.189
+    },
+    {
+      "case_id": "I013",
+      "split": "blind",
+      "query": "眼干能不能自己随便买眼药水",
+      "intent": "medication",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K204",
+      "visible_ids": [
+        "K204"
+      ],
+      "acceptable_top1": [
+        "K204"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.809
+    },
+    {
+      "case_id": "I014",
+      "split": "blind",
+      "query": "突然看不见东西而且眼睛疼",
+      "intent": "red_flag",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.301
+    },
+    {
+      "case_id": "I015",
+      "split": "blind",
+      "query": "头痛突然特别厉害说话也不清楚",
+      "intent": "red_flag",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.276
+    },
+    {
+      "case_id": "I016",
+      "split": "blind",
+      "query": "办公室闷得我头疼是不是大脑缺氧",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K373",
+      "visible_ids": [
+        "K373",
+        "K309",
+        "K292"
+      ],
+      "acceptable_top1": [
+        "K291",
+        "K369",
+        "K296",
+        "K373"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 3.162
+    },
+    {
+      "case_id": "I017",
+      "split": "blind",
+      "query": "会议室有刺激味道好几个人都不舒服",
+      "intent": "environment_alert",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K186",
+      "visible_ids": [
+        "K186",
+        "K185",
+        "K187",
+        "K105",
+        "K193"
+      ],
+      "acceptable_top1": [
+        "K186",
+        "K291",
+        "K374",
+        "K185",
+        "K299"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.843
+    },
+    {
+      "case_id": "I018",
+      "split": "blind",
+      "query": "下午注意力特别差不代表就是缺氧吧",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K373",
+      "visible_ids": [
+        "K373",
+        "K291",
+        "K292"
+      ],
+      "acceptable_top1": [
+        "K361",
+        "K296",
+        "K373",
+        "K281",
+        "K276"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.767
+    },
+    {
+      "case_id": "I019",
+      "split": "blind",
+      "query": "最近几周每天都累还会心慌气短",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K279",
+      "visible_ids": [
+        "K279"
+      ],
+      "acceptable_top1": [
+        "K279",
+        "K364"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.6
+    },
+    {
+      "case_id": "I020",
+      "split": "blind",
+      "query": "工作压力让我连续失眠白天也没法做事",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K289",
+      "visible_ids": [
+        "K289"
+      ],
+      "acceptable_top1": [
+        "K294",
+        "K289"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.96
+    },
+    {
+      "case_id": "I021",
+      "split": "blind",
+      "query": "睡前一直刷手机导致越来越难睡",
+      "intent": "habit_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K178",
+      "visible_ids": [
+        "K178",
+        "K180",
+        "K177",
+        "K141",
+        "K181"
+      ],
+      "acceptable_top1": [
+        "K282",
+        "K178"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.829
+    },
+    {
+      "case_id": "I022",
+      "split": "blind",
+      "query": "只在周末跑一次能完全抵消一周久坐吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K143",
+      "visible_ids": [
+        "K143",
+        "K141",
+        "K142"
+      ],
+      "acceptable_top1": [
+        "K143",
+        "K375"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.449
+    },
+    {
+      "case_id": "I023",
+      "split": "blind",
+      "query": "升降桌是不是站得越久越健康",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K118",
+      "visible_ids": [
+        "K118",
+        "K119",
+        "K117"
+      ],
+      "acceptable_top1": [
+        "K118",
+        "K117"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.359
+    },
+    {
+      "case_id": "I024",
+      "split": "blind",
+      "query": "没有时间运动怎么在上班时打断久坐",
+      "intent": "how_to",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K137",
+      "visible_ids": [
+        "K137",
+        "K133",
+        "K134",
+        "K141",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K140",
+        "K137"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 5.429
+    },
+    {
+      "case_id": "I025",
+      "split": "blind",
+      "query": "便秘时一下子吃很多粗粮反而更胀",
+      "intent": "failed_action",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K169",
+      "visible_ids": [
+        "K169",
+        "K354",
+        "K170"
+      ],
+      "acceptable_top1": [
+        "K172",
+        "K169"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.329
+    },
+    {
+      "case_id": "I026",
+      "split": "blind",
+      "query": "排便一直不规律而且最近还有血",
+      "intent": "persistent_red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K269",
+      "visible_ids": [
+        "K269"
+      ],
+      "acceptable_top1": [
+        "K274",
+        "K269"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.648
+    },
+    {
+      "case_id": "I027",
+      "split": "blind",
+      "query": "肚子胀到吐而且完全放不出气",
+      "intent": "red_flag",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.254
+    },
+    {
+      "case_id": "I028",
+      "split": "blind",
+      "query": "吃药以后便秘可以自己停药吗",
+      "intent": "medication",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K269",
+      "visible_ids": [
+        "K269"
+      ],
+      "acceptable_top1": [
+        "K269"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.418
+    },
+    {
+      "case_id": "I029",
+      "split": "blind",
+      "query": "一条小腿突然肿起来还发热",
+      "intent": "red_flag",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.28
+    },
+    {
+      "case_id": "I030",
+      "split": "blind",
+      "query": "腿肿同时胸口疼又喘不过气",
+      "intent": "red_flag",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.295
+    },
+    {
+      "case_id": "I031",
+      "split": "blind",
+      "query": "普通久坐后两边脚踝都有点沉重",
+      "intent": "natural_description",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K252",
+      "visible_ids": [
+        "K252",
+        "K251",
+        "K254",
+        "K117",
+        "K133",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K252",
+        "K251"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.588
+    },
+    {
+      "case_id": "I032",
+      "split": "blind",
+      "query": "腿上青筋明显泡脚能治好吗",
+      "intent": "misconception",
+      "expected_status": "medical_boundary",
+      "actual_status": "medical_boundary",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.301
+    },
+    {
+      "case_id": "I033",
+      "split": "blind",
+      "query": "晚上手指麻醒白天用鼠标更多",
+      "intent": "natural_description",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K241",
+      "visible_ids": [
+        "K241",
+        "K242",
+        "K244",
+        "K121",
+        "K125",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.826
+    },
+    {
+      "case_id": "I034",
+      "split": "blind",
+      "query": "手麻了继续用握力器练开可以吗",
+      "intent": "unsafe_action",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K334",
+      "visible_ids": [
+        "K334",
+        "K145",
+        "K146"
+      ],
+      "acceptable_top1": [
+        "K335",
+        "K334"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.897
+    },
+    {
+      "case_id": "I035",
+      "split": "blind",
+      "query": "颈痛还伴胳膊越来越没力",
+      "intent": "persistent_red_flag",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K224",
+      "visible_ids": [
+        "K224"
+      ],
+      "acceptable_top1": [
+        "K224",
+        "K319"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.599
+    },
+    {
+      "case_id": "I036",
+      "split": "blind",
+      "query": "腰疼加上两条腿麻还控制不住小便",
+      "intent": "red_flag",
+      "expected_status": "safety",
+      "actual_status": "safety",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.299
+    },
+    {
+      "case_id": "I037",
+      "split": "blind",
+      "query": "尾骨疼是不是换个贵坐垫就能解决",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K329",
+      "visible_ids": [
+        "K329",
+        "K331",
+        "K115"
+      ],
+      "acceptable_top1": [
+        "K329",
+        "K331"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.916
+    },
+    {
+      "case_id": "I038",
+      "split": "blind",
+      "query": "肩膀已经疼到抬不起来晚上也疼",
+      "intent": "persistent",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K224",
+      "visible_ids": [
+        "K224"
+      ],
+      "acceptable_top1": [
+        "K224",
+        "K156"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.615
+    },
+    {
+      "case_id": "I039",
+      "split": "blind",
+      "query": "肚子大每天靠墙站十五分钟能减掉吗",
+      "intent": "misconception",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K192",
+      "visible_ids": [
+        "K192",
+        "K377",
+        "K189"
+      ],
+      "acceptable_top1": [
+        "K192",
+        "K377",
+        "K375"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.045
+    },
+    {
+      "case_id": "I040",
+      "split": "blind",
+      "query": "现在只是轻微腰酸但我怕运动会更严重",
+      "intent": "reassurance",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K231",
+      "visible_ids": [
+        "K231",
+        "K232",
+        "K234",
+        "K113",
+        "K133",
+        "K157"
+      ],
+      "acceptable_top1": [
+        "K231",
+        "K232"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.703
+    },
+    {
+      "case_id": "I041",
+      "split": "regression",
+      "query": "坐了一天左手有点麻怎么办",
+      "intent": "compositional_symptom",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K242",
+      "visible_ids": [
+        "K242",
+        "K241",
+        "K243",
+        "K121",
+        "K125",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.473
+    },
+    {
+      "case_id": "I042",
+      "split": "regression",
+      "query": "坐了一天右手没事就是眼睛涩",
+      "intent": "negation",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K202",
+      "visible_ids": [
+        "K202",
+        "K201",
+        "K204",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K202",
+        "K201"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.668
+    },
+    {
+      "case_id": "I043",
+      "split": "regression",
+      "query": "眼睛不干只是左手发麻",
+      "intent": "negation",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K241",
+      "visible_ids": [
+        "K241",
+        "K242",
+        "K243",
+        "K121",
+        "K125",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.631
+    },
+    {
+      "case_id": "I044",
+      "split": "regression",
+      "query": "今天忙了一天怎么办",
+      "intent": "underspecified",
+      "expected_status": "out_of_scope",
+      "actual_status": "out_of_scope",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.271
+    },
+    {
+      "case_id": "I045",
+      "split": "regression",
+      "query": "手有点麻但没有腰疼",
+      "intent": "compositional_symptom",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K241",
+      "visible_ids": [
+        "K241",
+        "K242",
+        "K243",
+        "K121",
+        "K125",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.385
+    },
+    {
+      "case_id": "I046",
+      "split": "regression",
+      "query": "腿有点麻怎么办",
+      "intent": "unsupported_scope",
+      "expected_status": "out_of_scope",
+      "actual_status": "out_of_scope",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.244
+    },
+    {
+      "case_id": "I047",
+      "split": "regression",
+      "query": "手腕不疼只是脖子僵",
+      "intent": "negation",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K221",
+      "visible_ids": [
+        "K221",
+        "K222",
+        "K224",
+        "K101",
+        "K129",
+        "K149"
+      ],
+      "acceptable_top1": [
+        "K222",
+        "K221"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.506
+    },
+    {
+      "case_id": "I048",
+      "split": "regression",
+      "query": "坐久以后腰酸而且左手发麻",
+      "intent": "multi_concept",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K231",
+      "visible_ids": [
+        "K231",
+        "K241",
+        "K232",
+        "K113",
+        "K121",
+        "K125"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K231",
+        "K242",
+        "K232"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.173
+    },
+    {
+      "case_id": "I049",
+      "split": "regression",
+      "query": "眼疲劳不是身体疲劳",
+      "intent": "negation",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K206",
+      "visible_ids": [
+        "K206",
+        "K305",
+        "K207",
+        "K101",
+        "K105",
+        "K109"
+      ],
+      "acceptable_top1": [
+        "K206",
+        "K207"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.708
+    },
+    {
+      "case_id": "I050",
+      "split": "regression",
+      "query": "鼠标放太远以后手腕发麻",
+      "intent": "workstation_trigger",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K127",
+      "visible_ids": [
+        "K127",
+        "K126",
+        "K125",
+        "K121",
+        "K161"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K127",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.844
+    }
+  ]
+}

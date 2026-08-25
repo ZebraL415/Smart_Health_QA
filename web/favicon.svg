@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="坐得健康">
+  <rect width="64" height="64" rx="16" fill="#152d3a"/>
+  <rect x="13" y="31" width="9" height="20" rx="4.5" fill="#dff2ee"/>
+  <rect x="27.5" y="18" width="9" height="33" rx="4.5" fill="#ffffff"/>
+  <rect x="42" y="25" width="9" height="26" rx="4.5" fill="#e8a23a"/>
+</svg>
