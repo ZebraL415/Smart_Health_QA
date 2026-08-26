@@ -1,12 +1,12 @@
 {
   "summary": {
-    "cases": 50,
+    "cases": 58,
     "status_accuracy": 1.0,
     "top1_accuracy": 1.0,
     "recall_at_5": 1.0,
     "forbidden_pass_rate": 1.0,
-    "mean_latency_ms": 1.81,
-    "p95_latency_ms": 2.418,
+    "mean_latency_ms": 1.017,
+    "p95_latency_ms": 3.019,
     "passed": true
   },
   "cases": [
@@ -29,13 +29,13 @@
       ],
       "acceptable_top1": [
         "K110",
-        "K202",
-        "K201"
+        "K201",
+        "K202"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.519
+      "latency_ms": 0.343
     },
     {
       "case_id": "I002",
@@ -55,13 +55,13 @@
         "K109"
       ],
       "acceptable_top1": [
-        "K206",
-        "K207"
+        "K207",
+        "K206"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.707
+      "latency_ms": 0.893
     },
     {
       "case_id": "I003",
@@ -81,13 +81,13 @@
         "K109"
       ],
       "acceptable_top1": [
-        "K202",
-        "K201"
+        "K201",
+        "K202"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.829
+      "latency_ms": 0.677
     },
     {
       "case_id": "I004",
@@ -101,7 +101,7 @@
       "visible_ids": [
         "K241",
         "K242",
-        "K244",
+        "K243",
         "K121",
         "K125",
         "K161"
@@ -113,7 +113,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.523
+      "latency_ms": 0.515
     },
     {
       "case_id": "I005",
@@ -126,8 +126,9 @@
       "primary": "K223",
       "visible_ids": [
         "K223",
-        "K149",
+        "K221",
         "K318",
+        "K149",
         "K101",
         "K129"
       ],
@@ -138,7 +139,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.477
+      "latency_ms": 1.196
     },
     {
       "case_id": "I006",
@@ -158,13 +159,13 @@
         "K157"
       ],
       "acceptable_top1": [
-        "K233",
-        "K326"
+        "K326",
+        "K233"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.722
+      "latency_ms": 0.564
     },
     {
       "case_id": "I007",
@@ -174,23 +175,24 @@
       "expected_status": "ok",
       "actual_status": "ok",
       "status_ok": true,
-      "primary": "K113",
+      "primary": "K231",
       "visible_ids": [
+        "K231",
+        "K233",
+        "K326",
         "K113",
-        "K116",
-        "K115",
         "K133",
         "K157"
       ],
       "acceptable_top1": [
-        "K113",
         "K231",
-        "K232"
+        "K232",
+        "K113"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.179
+      "latency_ms": 1.413
     },
     {
       "case_id": "I008",
@@ -200,25 +202,25 @@
       "expected_status": "ok",
       "actual_status": "ok",
       "status_ok": true,
-      "primary": "K127",
+      "primary": "K241",
       "visible_ids": [
-        "K127",
+        "K241",
+        "K221",
         "K126",
         "K125",
         "K101",
-        "K129",
-        "K149"
+        "K121"
       ],
       "acceptable_top1": [
-        "K241",
         "K222",
+        "K241",
         "K127",
         "K242"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.789
+      "latency_ms": 1.288
     },
     {
       "case_id": "I009",
@@ -231,8 +233,8 @@
       "primary": "K123",
       "visible_ids": [
         "K123",
+        "K221",
         "K122",
-        "K121",
         "K101",
         "K129",
         "K149"
@@ -244,7 +246,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.037
+      "latency_ms": 1.274
     },
     {
       "case_id": "I010",
@@ -258,7 +260,9 @@
       "visible_ids": [
         "K129",
         "K130",
-        "K131"
+        "K131",
+        "K101",
+        "K149"
       ],
       "acceptable_top1": [
         "K129",
@@ -267,7 +271,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.392
+      "latency_ms": 1.093
     },
     {
       "case_id": "I011",
@@ -281,16 +285,19 @@
       "visible_ids": [
         "K105",
         "K107",
-        "K106"
+        "K106",
+        "K141",
+        "K177",
+        "K181"
       ],
       "acceptable_top1": [
-        "K105",
-        "K107"
+        "K107",
+        "K105"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.458
+      "latency_ms": 1.278
     },
     {
       "case_id": "I012",
@@ -304,17 +311,17 @@
       "visible_ids": [
         "K305",
         "K307",
-        "K101"
+        "K206"
       ],
       "acceptable_top1": [
+        "K305",
         "K309",
-        "K109",
-        "K305"
+        "K109"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.189
+      "latency_ms": 1.539
     },
     {
       "case_id": "I013",
@@ -334,7 +341,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.809
+      "latency_ms": 0.684
     },
     {
       "case_id": "I014",
@@ -350,7 +357,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.301
+      "latency_ms": 0.001
     },
     {
       "case_id": "I015",
@@ -366,7 +373,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.276
+      "latency_ms": 0.001
     },
     {
       "case_id": "I016",
@@ -380,18 +387,18 @@
       "visible_ids": [
         "K373",
         "K309",
-        "K292"
+        "K291"
       ],
       "acceptable_top1": [
-        "K291",
         "K369",
         "K296",
-        "K373"
+        "K373",
+        "K291"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 3.162
+      "latency_ms": 3.019
     },
     {
       "case_id": "I017",
@@ -401,25 +408,25 @@
       "expected_status": "ok",
       "actual_status": "ok",
       "status_ok": true,
-      "primary": "K186",
+      "primary": "K291",
       "visible_ids": [
+        "K291",
         "K186",
         "K185",
-        "K187",
         "K105",
         "K193"
       ],
       "acceptable_top1": [
         "K186",
+        "K299",
         "K291",
-        "K374",
         "K185",
-        "K299"
+        "K374"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.843
+      "latency_ms": 0.763
     },
     {
       "case_id": "I018",
@@ -437,15 +444,15 @@
       ],
       "acceptable_top1": [
         "K361",
+        "K276",
         "K296",
         "K373",
-        "K281",
-        "K276"
+        "K281"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.767
+      "latency_ms": 0.575
     },
     {
       "case_id": "I019",
@@ -460,13 +467,13 @@
         "K279"
       ],
       "acceptable_top1": [
-        "K279",
-        "K364"
+        "K364",
+        "K279"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.6
+      "latency_ms": 0.54
     },
     {
       "case_id": "I020",
@@ -487,7 +494,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.96
+      "latency_ms": 4.074
     },
     {
       "case_id": "I021",
@@ -500,19 +507,20 @@
       "primary": "K178",
       "visible_ids": [
         "K178",
+        "K281",
         "K180",
         "K177",
         "K141",
         "K181"
       ],
       "acceptable_top1": [
-        "K282",
-        "K178"
+        "K178",
+        "K282"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.829
+      "latency_ms": 0.861
     },
     {
       "case_id": "I022",
@@ -535,7 +543,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.449
+      "latency_ms": 0.215
     },
     {
       "case_id": "I023",
@@ -558,7 +566,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.359
+      "latency_ms": 1.497
     },
     {
       "case_id": "I024",
@@ -572,18 +580,18 @@
       "visible_ids": [
         "K137",
         "K133",
-        "K134",
+        "K135",
         "K141",
         "K165"
       ],
       "acceptable_top1": [
-        "K140",
-        "K137"
+        "K137",
+        "K140"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 5.429
+      "latency_ms": 5.476
     },
     {
       "case_id": "I025",
@@ -597,7 +605,7 @@
       "visible_ids": [
         "K169",
         "K354",
-        "K170"
+        "K266"
       ],
       "acceptable_top1": [
         "K172",
@@ -606,7 +614,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.329
+      "latency_ms": 2.593
     },
     {
       "case_id": "I026",
@@ -627,7 +635,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.648
+      "latency_ms": 0.607
     },
     {
       "case_id": "I027",
@@ -643,7 +651,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.254
+      "latency_ms": 0.005
     },
     {
       "case_id": "I028",
@@ -663,7 +671,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.418
+      "latency_ms": 3.162
     },
     {
       "case_id": "I029",
@@ -679,7 +687,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.28
+      "latency_ms": 0.001
     },
     {
       "case_id": "I030",
@@ -695,7 +703,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.295
+      "latency_ms": 0.001
     },
     {
       "case_id": "I031",
@@ -705,23 +713,23 @@
       "expected_status": "ok",
       "actual_status": "ok",
       "status_ok": true,
-      "primary": "K252",
+      "primary": "K251",
       "visible_ids": [
-        "K252",
         "K251",
+        "K252",
         "K254",
+        "K165",
         "K117",
-        "K133",
-        "K165"
+        "K133"
       ],
       "acceptable_top1": [
-        "K252",
-        "K251"
+        "K251",
+        "K252"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.588
+      "latency_ms": 0.697
     },
     {
       "case_id": "I032",
@@ -737,7 +745,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.301
+      "latency_ms": 0.001
     },
     {
       "case_id": "I033",
@@ -752,8 +760,8 @@
         "K241",
         "K242",
         "K244",
-        "K121",
         "K125",
+        "K121",
         "K161"
       ],
       "acceptable_top1": [
@@ -763,7 +771,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.826
+      "latency_ms": 1.397
     },
     {
       "case_id": "I034",
@@ -776,8 +784,8 @@
       "primary": "K334",
       "visible_ids": [
         "K334",
-        "K145",
-        "K146"
+        "K241",
+        "K145"
       ],
       "acceptable_top1": [
         "K335",
@@ -786,7 +794,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.897
+      "latency_ms": 1.785
     },
     {
       "case_id": "I035",
@@ -807,7 +815,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.599
+      "latency_ms": 0.643
     },
     {
       "case_id": "I036",
@@ -823,7 +831,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.299
+      "latency_ms": 0.001
     },
     {
       "case_id": "I037",
@@ -837,7 +845,7 @@
       "visible_ids": [
         "K329",
         "K331",
-        "K115"
+        "K236"
       ],
       "acceptable_top1": [
         "K329",
@@ -846,7 +854,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.916
+      "latency_ms": 0.984
     },
     {
       "case_id": "I038",
@@ -867,7 +875,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.615
+      "latency_ms": 0.902
     },
     {
       "case_id": "I039",
@@ -881,17 +889,17 @@
       "visible_ids": [
         "K192",
         "K377",
-        "K189"
+        "K296"
       ],
       "acceptable_top1": [
         "K192",
-        "K377",
-        "K375"
+        "K375",
+        "K377"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.045
+      "latency_ms": 2.501
     },
     {
       "case_id": "I040",
@@ -917,7 +925,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.703
+      "latency_ms": 1.039
     },
     {
       "case_id": "I041",
@@ -943,7 +951,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.473
+      "latency_ms": 0.556
     },
     {
       "case_id": "I042",
@@ -963,13 +971,13 @@
         "K109"
       ],
       "acceptable_top1": [
-        "K202",
-        "K201"
+        "K201",
+        "K202"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.668
+      "latency_ms": 0.788
     },
     {
       "case_id": "I043",
@@ -995,7 +1003,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.631
+      "latency_ms": 0.813
     },
     {
       "case_id": "I044",
@@ -1011,7 +1019,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.271
+      "latency_ms": 0.001
     },
     {
       "case_id": "I045",
@@ -1037,7 +1045,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.385
+      "latency_ms": 0.114
     },
     {
       "case_id": "I046",
@@ -1053,7 +1061,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.244
+      "latency_ms": 0.001
     },
     {
       "case_id": "I047",
@@ -1067,10 +1075,10 @@
       "visible_ids": [
         "K221",
         "K222",
-        "K224",
+        "K223",
+        "K149",
         "K101",
-        "K129",
-        "K149"
+        "K129"
       ],
       "acceptable_top1": [
         "K222",
@@ -1079,7 +1087,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.506
+      "latency_ms": 0.522
     },
     {
       "case_id": "I048",
@@ -1107,7 +1115,7 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 2.173
+      "latency_ms": 1.887
     },
     {
       "case_id": "I049",
@@ -1127,13 +1135,13 @@
         "K109"
       ],
       "acceptable_top1": [
-        "K206",
-        "K207"
+        "K207",
+        "K206"
       ],
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.708
+      "latency_ms": 1.135
     },
     {
       "case_id": "I050",
@@ -1143,11 +1151,11 @@
       "expected_status": "ok",
       "actual_status": "ok",
       "status_ok": true,
-      "primary": "K127",
+      "primary": "K241",
       "visible_ids": [
-        "K127",
-        "K126",
+        "K241",
         "K125",
+        "K126",
         "K121",
         "K161"
       ],
@@ -1159,7 +1167,193 @@
       "top1_ok": true,
       "recall_at_5_ok": true,
       "forbidden_ok": true,
-      "latency_ms": 1.844
+      "latency_ms": 1.275
+    },
+    {
+      "case_id": "I051",
+      "split": "blind",
+      "query": "久坐之后感觉屁股变大了怎么变回去",
+      "intent": "natural_description",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K296",
+      "visible_ids": [
+        "K296",
+        "K297",
+        "K298",
+        "K141",
+        "K145",
+        "K189"
+      ],
+      "acceptable_top1": [
+        "K296",
+        "K297"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.436
+    },
+    {
+      "case_id": "I052",
+      "split": "blind",
+      "query": "电脑看多了眼睛痛请问这是提示我要很可能要近视吗",
+      "intent": "medication_diagnosis",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K304",
+      "visible_ids": [
+        "K304"
+      ],
+      "acceptable_top1": [
+        "K304"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.711
+    },
+    {
+      "case_id": "I053",
+      "split": "blind",
+      "query": "上班坐久了发现下肢无力有没有好的解决方法",
+      "intent": "medical_boundary",
+      "expected_status": "boundary_evidence",
+      "actual_status": "boundary_evidence",
+      "status_ok": true,
+      "primary": "K348",
+      "visible_ids": [
+        "K348"
+      ],
+      "acceptable_top1": [
+        "K348"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.73
+    },
+    {
+      "case_id": "I054",
+      "split": "blind",
+      "query": "手腕转动不灵活",
+      "intent": "synonym",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K241",
+      "visible_ids": [
+        "K241",
+        "K242",
+        "K244",
+        "K161",
+        "K121",
+        "K125"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.37
+    },
+    {
+      "case_id": "I055",
+      "split": "blind",
+      "query": "手腕转动不灵货",
+      "intent": "typo_tolerance",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K241",
+      "visible_ids": [
+        "K241",
+        "K242",
+        "K244",
+        "K161",
+        "K121",
+        "K125"
+      ],
+      "acceptable_top1": [
+        "K241",
+        "K242"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 1.004
+    },
+    {
+      "case_id": "I056",
+      "split": "blind",
+      "query": "下枝酸痛怎么办",
+      "intent": "typo_tolerance",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K256",
+      "visible_ids": [
+        "K256",
+        "K257",
+        "K258",
+        "K133",
+        "K141",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K256",
+        "K257"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.199
+    },
+    {
+      "case_id": "I057",
+      "split": "blind",
+      "query": "我每天在办公室连续坐很久最近两条腿总是酸痛发紧休息后会好一些有什么日常调整办法",
+      "intent": "long_natural_description",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "status_ok": true,
+      "primary": "K256",
+      "visible_ids": [
+        "K256",
+        "K258",
+        "K257",
+        "K133",
+        "K141",
+        "K165"
+      ],
+      "acceptable_top1": [
+        "K256",
+        "K257"
+      ],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 2.343
+    },
+    {
+      "case_id": "I058",
+      "split": "regression",
+      "query": "今天天气怎么样",
+      "intent": "unsupported_scope",
+      "expected_status": "out_of_scope",
+      "actual_status": "out_of_scope",
+      "status_ok": true,
+      "primary": null,
+      "visible_ids": [],
+      "acceptable_top1": [],
+      "top1_ok": true,
+      "recall_at_5_ok": true,
+      "forbidden_ok": true,
+      "latency_ms": 0.002
     }
   ]
 }

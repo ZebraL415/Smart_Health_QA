@@ -49,6 +49,7 @@ class OntologyIndividual:
     keywords: tuple[str, ...]
     answer_summary: str
     source_id: str
+    title: str = ""
 
 
 @dataclass
@@ -140,6 +141,45 @@ class LLMIntentResult:
             "intent": self.intent,
             "use_previous_topic": self.use_previous_topic,
             "tried_record_ids": list(self.tried_record_ids),
+            "latency_ms": self.latency_ms,
+            "note": self.note,
+        }
+
+
+@dataclass(frozen=True)
+class LLMQueryConcept:
+    """模型可选择的本体概念白名单；不包含回答正文。"""
+
+    concept_id: str
+    label: str
+    examples: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class LLMQueryUnderstandingResult:
+    """零召回时的受约束语义解析结果；不能直接生成回答。"""
+
+    used: bool
+    provider: str = "disabled"
+    model: str = ""
+    status: str = "not_invoked"
+    concept_ids: tuple[str, ...] = ()
+    intent: str = "direct"
+    confidence: str = "low"
+    needs_clarification: bool = True
+    latency_ms: int | None = None
+    note: str = "未调用模型查询理解"
+
+    def to_payload(self) -> dict[str, Any]:
+        return {
+            "used": self.used,
+            "provider": self.provider,
+            "model": self.model,
+            "status": self.status,
+            "concept_ids": list(self.concept_ids),
+            "intent": self.intent,
+            "confidence": self.confidence,
+            "needs_clarification": self.needs_clarification,
             "latency_ms": self.latency_ms,
             "note": self.note,
         }

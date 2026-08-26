@@ -116,6 +116,69 @@ class CoreV3AcceptanceTest(unittest.TestCase):
         self.assertEqual(payload["status"], "out_of_scope")
         self.assertIsNone(payload["primary"])
 
+    def test_natural_discomfort_and_clarification_work_without_llm(self) -> None:
+        resolved = (
+            ("手腕不舒服", "C_Wrist"),
+            ("长时间使用鼠标后手腕不舒服怎么办", "C_Wrist"),
+            ("好困啊", "C_Fatigue"),
+        )
+        for query, concept_id in resolved:
+            with self.subTest(query=query):
+                payload = self.app.answer_service.answer(query, enable_llm=False)
+                self.assertEqual(payload["status"], "ok")
+                self.assertEqual(payload["primary"]["concept_id"], concept_id)
+                self.assertFalse(payload["llm"]["used"])
+
+        for query in ("手腕", "腿不舒服", "眼睛不舒服", "不舒服"):
+            with self.subTest(query=query):
+                payload = self.app.answer_service.answer(query, enable_llm=False)
+                self.assertEqual(payload["status"], "needs_clarification")
+                self.assertTrue(payload["analysis"]["in_domain_hint"])
+                self.assertTrue(payload["clarification"]["options"])
+                self.assertFalse(payload["llm"]["used"])
+
+        outside = self.app.answer_service.answer("今天天气怎么样", enable_llm=False)
+        self.assertEqual(outside["status"], "out_of_scope")
+        self.assertFalse(outside["analysis"]["in_domain_hint"])
+
+        conversation = self.app.create_conversation()
+        first = self.app.ask("手腕", conversation["conversation_id"])
+        follow_up = self.app.ask("发麻", conversation["conversation_id"])
+        self.assertEqual(first["status"], "needs_clarification")
+        self.assertEqual(follow_up["status"], "ok")
+        self.assertEqual(follow_up["primary"]["concept_id"], "C_Wrist")
+        self.assertTrue(follow_up["context"]["used_for_retrieval"])
+        self.assertFalse(follow_up["llm"]["used"])
+
+    def test_semantic_synonyms_long_queries_and_typos_are_recalled(self) -> None:
+        cases = (
+            ("久坐之后感觉屁股变大了怎么变回去", "ok", "C_Sedentary_Weight"),
+            ("手腕转动不灵活", "ok", "C_Wrist"),
+            ("手腕转动不灵货", "ok", "C_Wrist"),
+            ("下枝酸痛怎么办", "ok", "C_Leg_Cramp"),
+            (
+                "我每天在办公室连续坐很久最近两条腿总是酸痛发紧休息后会好一些有什么日常调整办法",
+                "ok",
+                "C_Leg_Cramp",
+            ),
+        )
+        for query, status, concept_id in cases:
+            with self.subTest(query=query):
+                payload = self.app.answer_service.answer(query, enable_llm=False)
+                self.assertEqual(payload["status"], status)
+                self.assertEqual(payload["primary"]["concept_id"], concept_id)
+
+    def test_medically_sensitive_synonyms_route_to_evidence_boundary(self) -> None:
+        cases = (
+            ("电脑看多了眼睛痛这是提示我要近视吗", "K304"),
+            ("上班坐久了发现下肢无力有没有好的解决方法", "K348"),
+        )
+        for query, record_id in cases:
+            with self.subTest(query=query):
+                payload = self.app.answer_service.answer(query, enable_llm=False)
+                self.assertEqual(payload["status"], "boundary_evidence")
+                self.assertEqual(payload["primary"]["record_id"], record_id)
+
 
 if __name__ == "__main__":
     unittest.main()

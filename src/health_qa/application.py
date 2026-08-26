@@ -26,6 +26,7 @@ class HealthQAApplication:
         self.sources = load_json(self.project_root / "config" / "sources.json")
         self.aliases = load_json(self.project_root / "config" / "aliases.json")
         self.concept_labels = load_json(self.project_root / "config" / "concepts.json")
+        self.query_lexicon = load_json(self.project_root / "config" / "query_lexicon.json")
         semantic_routes_path = self.project_root / "config" / "semantic_routes.json"
         self.semantic_routes = load_json(semantic_routes_path) if semantic_routes_path.exists() else {}
         self.data_manifest = load_json(self.project_root / "data" / "manifest.json")
@@ -55,6 +56,7 @@ class HealthQAApplication:
             ontology=self.ontology,
             aliases=self.aliases,
             settings=self.settings["retrieval"],
+            query_lexicon=self.query_lexicon,
             safety_rules=self.safety_rules,
             semantic_routes=self.semantic_routes,
         )
@@ -374,7 +376,7 @@ class HealthQAApplication:
 
     def ontology_overview(self) -> dict[str, Any]:
         if not self.ontology:
-            return {"available": False, "nodes": [], "relations": []}
+            return {"available": False, "nodes": [], "relations": [], "boundaries": []}
         child_counts: dict[str, int] = {}
         for parent in self.ontology.class_hierarchy.values():
             if parent:
@@ -403,8 +405,37 @@ class HealthQAApplication:
             individual_counts[individual.concept_id] = individual_counts.get(individual.concept_id, 0) + 1
         for node in nodes:
             node["individuals"] = individual_counts.get(node["id"], 0)
+        boundary_record_counts: dict[str, int] = {}
+        for targets in self.ontology.has_boundary.values():
+            for boundary_id in targets:
+                boundary_record_counts[boundary_id] = boundary_record_counts.get(boundary_id, 0) + 1
+        boundary_rule_order = {"B_SELF": 0, "B_CAUTION": 1, "B_SEEK": 2, "B_EMERGENCY": 3}
+        boundaries = []
+        for boundary_id, message in self.ontology.boundary_messages.items():
+            individual = self.ontology.individuals[boundary_id]
+            rules = [
+                {
+                    "rule_id": rule["rule_id"],
+                    "rule_type": rule["rule_type"],
+                    "terms": [term.strip() for term in rule["pattern"].split("|") if term.strip()],
+                    "source_id": rule["source_id"],
+                }
+                for rule in self.safety_rules
+                if rule.get("boundary_id") == boundary_id
+            ]
+            boundaries.append(
+                {
+                    "id": boundary_id,
+                    "label": individual.title or boundary_id,
+                    "message": message,
+                    "linked_records": boundary_record_counts.get(boundary_id, 0),
+                    "rules": rules,
+                    "trigger_mode": "direct_rule" if rules else "record_classification",
+                }
+            )
+        boundaries.sort(key=lambda item: (boundary_rule_order.get(item["id"], 99), item["id"]))
         return {
-            "available": True, "nodes": nodes, "relations": relations,
+            "available": True, "nodes": nodes, "relations": relations, "boundaries": boundaries,
             "summary": {
                 "classes": len(nodes), "individuals": len(self.ontology.individuals),
                 "relief_relations": sum(1 for item in relations if item["type"] == "relieved_by"),

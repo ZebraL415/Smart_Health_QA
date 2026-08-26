@@ -10,7 +10,9 @@
 {"query": "鼠标手怎么缓解", "conversation_id": "c_xxxxxxxxxxxxxxxx"}
 ```
 
-返回状态：`ok`、`invalid`、`out_of_scope`、`medical_boundary`、`safety`。正常回答包含 analysis、confidence、concepts、primary、related、sources、safety、dialogue_understanding、generated_answer 与 llm；每个原始答案项均有 record_id 和 source_id。
+返回状态：`ok`、`invalid`、`needs_clarification`、`out_of_scope`、`medical_boundary`、`boundary_evidence`、`safety`。正常回答包含 analysis、confidence、concepts、primary、related、sources、safety、dialogue_understanding、generated_answer 与 llm；每个原始答案项均有 record_id 和 source_id。
+
+`needs_clarification` 表示已识别到领域内部位或不适，但信息不足以安全选定知识记录。此时 `clarification` 包含 reason、recognized_terms、concept_ids、question 和可点击的 `options[{label, query}]`；该状态由本地规则生成，不调用 LLM。`out_of_scope` 只用于没有可信领域锚点的请求。
 
 模型通过校验时，`generated_answer.summary` 和每个 `generated_answer.points[]` 均包含 text 与 evidence_ids。`llm` 提供 used、provider、model、status、latency_ms、fallback_reason、evidence_verified、cited_record_ids 和引用对应的展示顺序。`context` 标识可用历史轮数、是否用于补全检索以及是否传给模型。模型关闭或输出被拒绝时，`generated_answer=null`，primary/related/sources 仍完整返回。
 

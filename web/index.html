@@ -54,9 +54,14 @@
         <section class="side-section scope-section">
           <p class="eyebrow">当前覆盖范围</p>
           <h2>办公室久坐相关科普</h2>
-          <div class="scope-grid">
-            <span>肩颈腰背</span><span>眼部疲劳</span><span>手腕不适</span>
-            <span>下肢循环</span><span>消化代谢</span><span>疲劳情绪</span>
+          <p class="scope-action-hint" id="scope-action-hint"><strong>选择一个主题快速开始</strong><span>点击后将新建对话并自动提问 ↗</span></p>
+          <div class="scope-grid" aria-describedby="scope-action-hint">
+            <button type="button" data-preset-question="久坐后肩颈和腰背不舒服，应该怎么调整？">肩颈腰背</button>
+            <button type="button" data-preset-question="长时间看屏幕后眼睛干涩疲劳怎么办？">眼部疲劳</button>
+            <button type="button" data-preset-question="长时间使用鼠标后手腕不舒服怎么办？">手腕不适</button>
+            <button type="button" data-preset-question="久坐后小腿发沉发胀，应该怎么活动？">下肢循环</button>
+            <button type="button" data-preset-question="久坐后容易腹胀，日常应该怎么调整？">消化代谢</button>
+            <button type="button" data-preset-question="工作久坐后很疲劳、压力大，应该怎么缓解？">疲劳情绪</button>
           </div>
           <p class="boundary-note">不进行诊断，不提供处方和药物剂量。紧急或持续症状请及时就医。</p>
         </section>
@@ -88,7 +93,7 @@
         <div class="intro-block" id="intro-block">
           <p class="eyebrow">本地知识 + 领域本体</p>
           <h1>把久坐带来的不舒服，<br><em>问得更明白一点。</em></h1>
-          <p class="intro-copy">系统先定位原始知识记录，再沿本体中的明确关系补充方案。所有建议逐条绑定来源，不让算法自由编造医学内容。</p>
+          <p class="intro-copy">系统先定位原始知识记录，再沿本体中的明确关系补充方案。所有建议逐条绑定来源，不让算法自由编造医学内容。也可以点击左侧任一覆盖主题，一步新建对应问答。</p>
           <div class="example-row" aria-label="示例问题">
             <button class="example-chip" type="button">久坐腰疼直不起来怎么办？</button>
             <button class="example-chip" type="button">鼠标手怎么缓解？</button>

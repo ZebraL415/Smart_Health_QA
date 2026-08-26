@@ -17,9 +17,17 @@ from ..models import (
     LLMGenerationResult,
     LLMIntentCandidate,
     LLMIntentResult,
+    LLMQueryConcept,
+    LLMQueryUnderstandingResult,
 )
 from ..text import character_bigrams
 from .intent import IntentValidationError, intent_prompt, intent_schema, validate_intent_payload
+from .query import (
+    QueryUnderstandingValidationError,
+    query_understanding_prompt,
+    query_understanding_schema,
+    validate_query_understanding_payload,
+)
 
 
 MAX_RESPONSE_BYTES = 64 * 1024
@@ -312,6 +320,18 @@ class OllamaLLMProvider:
             note="模型意图解析不可用，继续使用本地对话规则",
         )
 
+    def _query_fallback(
+        self, status: str, *, latency_ms: int | None = None
+    ) -> LLMQueryUnderstandingResult:
+        return LLMQueryUnderstandingResult(
+            used=False,
+            provider=self.name,
+            model=self.model,
+            status=status,
+            latency_ms=latency_ms,
+            note="本地模型查询解析不可用，保持确定性检索结果",
+        )
+
     def interpret(
         self,
         query: str,
@@ -382,6 +402,79 @@ class OllamaLLMProvider:
         except OllamaRequestError as exc:
             self._mark_failure(exc.code)
             return self._intent_fallback(
+                exc.code, latency_ms=int((time.perf_counter() - started) * 1000)
+            )
+        self._mark_success()
+        return result
+
+    def understand_query(
+        self,
+        query: str,
+        concepts: tuple[LLMQueryConcept, ...],
+    ) -> LLMQueryUnderstandingResult:
+        if not concepts:
+            return self._query_fallback("skipped_no_concepts")
+        with self._lock:
+            circuit_open = time.monotonic() < self._circuit_open_until
+            state = self._state
+        if circuit_open:
+            return self._query_fallback("circuit_open")
+        if state != "ready" and not self.probe():
+            return self._query_fallback(str(self.runtime_status()["state"]))
+        request_payload = {
+            "model": self.model,
+            "stream": False,
+            "think": False,
+            "format": query_understanding_schema(concepts),
+            "keep_alive": self.keep_alive,
+            "options": {
+                "temperature": 0,
+                "seed": 0,
+                "num_ctx": min(self.num_ctx, 4096),
+                "num_predict": min(self.num_predict, 200),
+            },
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "你是白名单查询分类器，只输出 JSON，不回答健康问题。",
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        query_understanding_prompt(query, concepts),
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                    ),
+                },
+            ],
+        }
+        started = time.perf_counter()
+        try:
+            response = self._post_json(
+                f"{self.base_url}/api/chat", request_payload, self.request_timeout
+            )
+            message = response.get("message")
+            content = message.get("content") if isinstance(message, dict) else None
+            if not isinstance(content, str) or not content.strip():
+                raise OllamaRequestError("empty_output", "Ollama 查询理解响应为空")
+            value = json.loads(content)
+            latency = int((time.perf_counter() - started) * 1000)
+            result = validate_query_understanding_payload(
+                value,
+                concepts,
+                provider=self.name,
+                model=self.model,
+                latency_ms=latency,
+            )
+        except (json.JSONDecodeError, TypeError, QueryUnderstandingValidationError):
+            self._mark_failure("invalid_query_understanding")
+            return self._query_fallback(
+                "invalid_query_understanding",
+                latency_ms=int((time.perf_counter() - started) * 1000),
+            )
+        except OllamaRequestError as exc:
+            self._mark_failure(exc.code)
+            return self._query_fallback(
                 exc.code, latency_ms=int((time.perf_counter() - started) * 1000)
             )
         self._mark_success()

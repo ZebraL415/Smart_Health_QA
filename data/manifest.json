@@ -1,7 +1,7 @@
 {
   "build_timestamp": "2026-08-25T00:00:00+08:00",
-  "data_version": "3.0.0",
-  "generator_version": "1.0.0",
+  "data_version": "3.1.1",
+  "generator_version": "1.1.0",
   "inputs": [
     {
       "bytes": 907,
@@ -22,6 +22,11 @@
       "bytes": 118990,
       "path": "database/master/keywords.csv",
       "sha256": "33352406eea33897ea6323e43f89c333c9355e27f8e04913c9b52fae49bad919"
+    },
+    {
+      "bytes": 6289,
+      "path": "database/master/query_lexicon.csv",
+      "sha256": "7fdfa50f794770a16cddb48e111cf5621a4fcf10395d50a454a49bb765282a47"
     },
     {
       "bytes": 107640,
@@ -96,6 +101,11 @@
       "bytes": 2342,
       "path": "config/concepts.json",
       "sha256": "3e5aef5b1683e5427e2f639163117db73ac7f75256af7f461726be2e45c7463d"
+    },
+    {
+      "bytes": 15669,
+      "path": "config/query_lexicon.json",
+      "sha256": "ea0d4bc8e3f5b2d9fe6ae755f351ea261f81b39cedfce2cdefb53b13c5cc0f2c"
     }
   ],
   "review_disclosure": "全部 active 记录已完成来源与逻辑审计，但尚未由持证临床人员逐条医学审核。",
@@ -112,6 +122,7 @@
     "issues": 180,
     "keywords": 1137,
     "overdue_sources": 1,
+    "query_lexicon_concepts": 37,
     "relief_relations": 180,
     "retired_records": 100,
     "solutions": 100,

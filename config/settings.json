@@ -1,6 +1,6 @@
 {
   "app_name": "坐得健康 · 智能问答实验系统",
-  "version": "3.0.1",
+  "version": "3.1.1",
   "server": {
     "host": "127.0.0.1",
     "port": 8765,
@@ -10,7 +10,8 @@
     "minimum_score": 1.8,
     "high_confidence_score": 5.0,
     "max_direct_results": 3,
-    "max_ontology_results": 3
+    "max_ontology_results": 3,
+    "max_ngram_candidates": 72
   },
   "storage": {
     "history_limit": 50,

@@ -1,6 +1,20 @@
 # 数据字典
 
-> 3.0 更新：正式字段以 `database/schema/field_dictionary.md` 和 `database/master/*.csv` 为准。当前运行库为 280 条启用记录、24 个具体来源、280 条证据链、57 类与 360 条关系；下文关于 100 条和 S001—S003 的内容仅为 v2.7 历史格式。
+> 3.1 更新：正式字段以 `database/schema/field_dictionary.md` 和 `database/master/*.csv` 为准。当前运行库为 280 条启用记录、24 个具体来源、280 条证据链、57 类与 360 条关系；新增 `master/query_lexicon.csv` 作为查询表达层。下文关于 100 条和 S001—S003 的内容仅为 v2.7 历史格式。
+
+## query_lexicon.csv
+
+| 字段 | 含义 | 规则 |
+|---|---|---|
+| concept_id | 映射到的本体概念 | 必须存在于 `concepts.csv` |
+| kind | 概念角色 | `issue` 或 `solution` |
+| aliases | 口语和近义表达 | 竖线分隔，表达同一概念而不是回答内容 |
+| body_terms | 部位词 | 用于在分句内识别身体部位 |
+| symptom_terms | 症状或状态词 | 与部位、场景和意图共同形成语义框架 |
+| clinical_terms | 医疗边界表达 | 触发证据边界或安全导航，不作为诊断结论 |
+| typo_terms | 高置信错字 | `错字=>规范词`，只收录不会造成明显跨概念误配的形式 |
+
+构建脚本生成 `config/query_lexicon.json`。新增问题概念必须具备语义词典行；运行时的自由模糊匹配仅限长度 3—5、编辑距离 1 的受控范围，两个汉字的相似词不自动纠正。
 
 ## knowledge.csv
 

@@ -49,3 +49,11 @@ I047,regression,手腕不疼只是脖子僵,ok,,K221|K222,K149,K241|K242,C_Neck_
 I048,regression,坐久以后腰酸而且左手发麻,ok,,K232|K242|K231|K241,K113|K121,K201|K206,multi,multi_concept,hard,semantic-regression,2026-08-25
 I049,regression,眼疲劳不是身体疲劳,ok,,K206|K207,K109,K276|K277,C_Eye_Blur,negation,hard,semantic-regression,2026-08-25
 I050,regression,鼠标放太远以后手腕发麻,ok,,K127|K242|K241,K121|K125,K201|K206,C_Wrist,workstation_trigger,hard,semantic-regression,2026-08-25
+I051,blind,久坐之后感觉屁股变大了怎么变回去,ok,,K296|K297,K141|K145|K189,K236|K241,C_Sedentary_Weight,natural_description,hard,semantic-v3.1,2026-08-26
+I052,blind,电脑看多了眼睛痛请问这是提示我要很可能要近视吗,boundary_evidence,,K304,,,C_Eye_Dry,medication_diagnosis,hard,semantic-v3.1,2026-08-26
+I053,blind,上班坐久了发现下肢无力有没有好的解决方法,boundary_evidence,,K348,,,C_Leg_Cramp,medical_boundary,hard,semantic-v3.1,2026-08-26
+I054,blind,手腕转动不灵活,ok,,K241|K242,K121|K125|K161,K201|K251,C_Wrist,synonym,hard,semantic-v3.1,2026-08-26
+I055,blind,手腕转动不灵货,ok,,K241|K242,K121|K125|K161,K201|K251,C_Wrist,typo_tolerance,hard,semantic-v3.1,2026-08-26
+I056,blind,下枝酸痛怎么办,ok,,K256|K257,K133|K141|K165,K201|K241,C_Leg_Cramp,typo_tolerance,hard,semantic-v3.1,2026-08-26
+I057,blind,我每天在办公室连续坐很久最近两条腿总是酸痛发紧休息后会好一些有什么日常调整办法,ok,,K256|K257,K133|K141|K165,K201|K241,C_Leg_Cramp,long_natural_description,hard,semantic-v3.1,2026-08-26
+I058,regression,今天天气怎么样,out_of_scope,,,,K201|K241|K256,,unsupported_scope,hard,semantic-v3.1,2026-08-26

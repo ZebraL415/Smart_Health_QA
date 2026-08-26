@@ -32,6 +32,22 @@ class PortabilityTest(unittest.TestCase):
             self.assertNotIn("https://", text)
             self.assertNotIn("http://", text)
 
+    def test_scope_topics_are_keyboard_accessible_shortcuts(self) -> None:
+        html = (PROJECT_ROOT / "web" / "index.html").read_text(encoding="utf-8")
+        javascript = (PROJECT_ROOT / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertEqual(html.count('data-preset-question="'), 6)
+        self.assertIn("startPresetConversation", javascript)
+        self.assertIn("await createConversation()", javascript)
+        self.assertIn("await submitQuery(query)", javascript)
+
+    def test_clarification_choices_are_interactive(self) -> None:
+        javascript = (PROJECT_ROOT / "web" / "app.js").read_text(encoding="utf-8")
+        styles = (PROJECT_ROOT / "web" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('data.status === "needs_clarification"', javascript)
+        self.assertIn("clarification.options", javascript)
+        self.assertIn("submitQuery(option.query)", javascript)
+        self.assertIn(".clarification-choice", styles)
+
 
 if __name__ == "__main__":
     unittest.main()

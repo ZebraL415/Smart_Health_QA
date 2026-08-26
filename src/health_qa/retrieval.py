@@ -3,19 +3,19 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import lru_cache
 from typing import Any
 
 from .data_loader import is_descendant
 from .models import KnowledgeRecord, OntologyData, SearchHit
 from .query_understanding import (
-    SOLUTION_PATTERNS,
-    detect_concepts,
+    SemanticLexicon,
     detect_intents,
-    detect_solution_concepts,
+    detect_semantics,
     phrase_is_negated,
 )
-from .text import character_bigrams, dice_similarity, normalize_text, register_domain_words, tokenize
+from .text import character_ngrams, dice_similarity, normalize_text, register_domain_words, tokenize
 
 
 @dataclass(frozen=True)
@@ -31,10 +31,22 @@ class QueryAnalysis:
     concept_candidates: tuple[str, ...]
     solution_candidates: tuple[str, ...]
     negated_concepts: tuple[str, ...]
+    partial_concepts: tuple[str, ...]
     body_terms: tuple[str, ...]
     symptom_terms: tuple[str, ...]
+    domain_terms: tuple[str, ...]
+    ambiguous_terms: tuple[str, ...]
+    normalized_terms: tuple[str, ...]
+    fuzzy_matches: tuple[str, ...]
+    clinical_matches: tuple[str, ...]
+    clauses: tuple[str, ...]
+    query_ngrams: frozenset[str]
     detected_intents: tuple[str, ...]
     semantic_anchor: bool
+    in_domain_hint: bool
+    needs_clarification: bool
+    clarification_reason: str
+    understanding_source: str = "deterministic"
 
 
 RED_FLAG_PHRASES = (
@@ -47,45 +59,8 @@ MEDICATION_PHRASES = (
 )
 CLINICAL_BOUNDARY_PHRASES = (
     "做手术", "需要手术", "怎么诊断", "是什么病", "确诊", "处方", "根治", "治好",
-    "针灸治疗", "理疗处方",
+    "针灸治疗", "理疗处方", "是不是近视", "会不会近视", "可能近视", "近视吗",
 )
-
-DOMAIN_CUES: dict[str, tuple[str, ...]] = {
-    "C_Eye_Dry": ("眼干", "眼睛干", "干涩", "眼涩", "流泪"),
-    "C_Eye_Blur": ("视物模糊", "字糊", "字像糊", "糊在一起", "看不清", "眼花", "视疲劳", "眼疲劳"),
-    "C_Headache": ("头痛", "头疼", "太阳穴"),
-    "C_Dizziness": ("头晕", "眩晕", "天旋地转"),
-    "C_Neck_Shoulder": ("脖子", "颈部", "颈肩", "肩颈"),
-    "C_Upper_Back": ("上背", "后背", "肩胛"),
-    "C_Low_Back": ("腰疼", "腰痛", "腰酸", "腰背", "扭腰"),
-    "C_Tailbone_Hip": ("尾骨", "屁股", "臀部"),
-    "C_Wrist": ("手腕", "手指麻", "鼠标手", "夜里手麻"),
-    "C_Thumb_Hand": ("大拇指", "拇指", "手机手"),
-    "C_Leg_Swelling": ("腿肿", "脚踝肿", "小腿肿", "腿沉", "小腿胀"),
-    "C_Leg_Cramp": ("抽筋", "小腿酸", "小腿紧", "脚冷"),
-    "C_DVT_Concern": ("血栓", "一条腿肿", "单侧腿"),
-    "C_Constipation": ("便秘", "排便", "大便", "拉不出"),
-    "C_Bloating": ("肚子胀", "腹胀", "不能排气", "放不出气"),
-    "C_Fatigue": ("工作疲劳", "身体疲劳", "犯困", "没精神", "注意力", "每天都累"),
-    "C_Sleep": ("失眠", "睡不着", "难睡", "睡眠", "熬夜"),
-    "C_Stress": ("压力", "焦虑", "烦躁", "紧张"),
-    "C_Indoor_Air": ("办公室闷", "空气差", "异味", "会议室", "缺氧"),
-    "C_Sedentary_Weight": ("发胖", "肚子大", "腰围", "减肥", "减脂", "体重", "抵消久坐"),
-}
-
-SOLUTION_CUES: dict[str, tuple[str, ...]] = {
-    "C_Sol_Screen": ("屏幕高度", "显示器", "多屏"),
-    "C_Sol_Lighting": ("反光", "眩光", "窗户", "灯光"),
-    "C_Sol_Laptop": ("笔记本", "支架", "低头"),
-    "C_Sol_Keyboard": ("键盘", "打字"),
-    "C_Sol_Mouse": ("鼠标放", "鼠标太远", "握鼠标"),
-    "C_Sol_Chair": ("椅子", "座椅", "脚悬空", "腰靠"),
-    "C_Sol_Desk": ("升降桌", "站着办公", "坐站"),
-    "C_Sol_Fiber": ("粗粮", "纤维", "全谷物"),
-    "C_Sol_Sleep": ("睡前", "刷手机", "卧室"),
-    "C_Sol_Air": ("通风", "异味", "刺激味道", "通风口"),
-}
-
 
 class HybridRetriever:
     """可解释的字段加权检索 + OWL 单跳关系扩展。"""
@@ -96,6 +71,7 @@ class HybridRetriever:
         ontology: OntologyData | None,
         aliases: dict[str, list[str]],
         settings: dict[str, Any],
+        query_lexicon: dict[str, Any],
         safety_rules: list[dict[str, str]] | None = None,
         semantic_routes: dict[str, Any] | None = None,
     ) -> None:
@@ -106,6 +82,8 @@ class HybridRetriever:
         self.high_confidence_score = float(settings.get("high_confidence_score", 5.0))
         self.max_direct = int(settings.get("max_direct_results", 3))
         self.max_ontology = int(settings.get("max_ontology_results", 3))
+        self.max_ngram_candidates = int(settings.get("max_ngram_candidates", 72))
+        self.query_lexicon = SemanticLexicon(query_lexicon)
         self.safety_rules = safety_rules or []
         self.semantic_routes = {
             record_id: tuple(tuple(normalize_text(term) for term in group) for group in groups)
@@ -130,7 +108,18 @@ class HybridRetriever:
             record_id: tuple(normalize_text(item) for item in record.keywords)
             for record_id, record in records.items()
         }
-        register_domain_words(aliases, (phrase for record in records.values() for phrase in record.keywords))
+        register_domain_words(
+            aliases,
+            (
+                phrase
+                for phrases in (
+                    (record.keywords for record in records.values()),
+                    (self.query_lexicon.domain_terms,),
+                )
+                for group in phrases
+                for phrase in group
+            ),
+        )
         self.keyword_tokens = {
             record_id: frozenset(tokenize(" ".join(record.keywords)))
             for record_id, record in records.items()
@@ -141,15 +130,46 @@ class HybridRetriever:
         }
         self.concept_index: dict[str, set[str]] = defaultdict(set)
         self.token_index: dict[str, set[str]] = defaultdict(set)
-        self.bigram_index: dict[str, set[str]] = defaultdict(set)
+        self.ngram_index: dict[str, set[str]] = defaultdict(set)
+        self.record_ngrams: dict[str, frozenset[str]] = {}
+        self.alias_terms_by_first: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        self.alias_term_records: dict[str, set[str]] = defaultdict(set)
+        title_to_record = {
+            normalize_text(record.title): record_id for record_id, record in records.items()
+        }
+        for canonical, alias_terms in aliases.items():
+            canonical_normalized = normalize_text(canonical)
+            record_id = title_to_record.get(canonical_normalized)
+            for raw_term in (canonical, *alias_terms):
+                term = normalize_text(raw_term)
+                if not term:
+                    continue
+                self.alias_terms_by_first[term[0]].append((term, canonical_normalized))
+                if record_id:
+                    self.alias_term_records[term].add(record_id)
         for record_id, record in records.items():
             self.concept_index[record.concept_id].add(record_id)
             for token in self.keyword_tokens[record_id]:
                 self.token_index[token].add(record_id)
+            record_grams: set[str] = set()
             for phrase in self.phrases[record_id]:
-                for bigram in character_bigrams(phrase):
-                    self.bigram_index[bigram].add(record_id)
+                record_grams.update(character_ngrams(phrase))
+            self.record_ngrams[record_id] = frozenset(record_grams)
+            for ngram in record_grams:
+                self.ngram_index[ngram].add(record_id)
+        for values in self.alias_terms_by_first.values():
+            values.sort(key=lambda item: (-len(item[0]), item[0]))
         self.document_frequency = self._document_frequency()
+        self.ngram_document_frequency = Counter(
+            ngram for values in self.record_ngrams.values() for ngram in values
+        )
+        total_records = max(len(self.records), 1)
+        self.ngram_idf = {
+            ngram: math.log(
+                1.0 + (total_records - frequency + 0.5) / (frequency + 0.5)
+            )
+            for ngram, frequency in self.ngram_document_frequency.items()
+        }
 
     def _document_frequency(self) -> Counter[str]:
         frequency: Counter[str] = Counter()
@@ -163,29 +183,43 @@ class HybridRetriever:
         frequency = self.document_frequency.get(token, 0)
         return math.log(1.0 + (total - frequency + 0.5) / (frequency + 0.5))
 
+    def _ngram_idf(self, ngram: str) -> float:
+        return self.ngram_idf.get(ngram, 0.0)
+
+    @lru_cache(maxsize=512)
     def analyze(self, query: str) -> QueryAnalysis:
         normalized = normalize_text(query)
         tokens = tokenize(query)
-        concepts, negated_concepts, body_terms, symptom_terms = detect_concepts(query)
-        solution_candidates = detect_solution_concepts(query)
-        detected_intents = detect_intents(query)
-        expanded: list[str] = []
+        semantics = detect_semantics(query, self.query_lexicon)
+        detected_intents = tuple(dict.fromkeys([
+            *detect_intents(query),
+            *(("medication_diagnosis",) if semantics.clinical_matches else ()),
+        ]))
+        expanded: list[str] = list(semantics.normalized_terms)
         matched_aliases: list[str] = []
         negated: list[str] = []
-        for canonical, aliases in self.aliases.items():
-            terms = [canonical, *aliases]
-            present = [term for term in terms if normalize_text(term) in normalized]
-            negated_present = [term for term in present if phrase_is_negated(normalized, term)]
-            if negated_present:
-                negated.extend(negated_present)
-                present = [term for term in present if term not in negated_present]
-            if present:
-                matched_aliases.extend(present)
-                expanded.append(normalize_text(canonical))
+        seen_alias_pairs: set[tuple[str, str]] = set()
+        for first_character in set(normalized):
+            for term, canonical in self.alias_terms_by_first.get(first_character, ()):
+                pair = (term, canonical)
+                if pair in seen_alias_pairs or term not in normalized:
+                    continue
+                seen_alias_pairs.add(pair)
+                if phrase_is_negated(normalized, term):
+                    negated.append(term)
+                    continue
+                matched_aliases.append(term)
+                expanded.append(canonical)
         for token in tokens:
             if not any(normalize_text(token) in normalize_text(term) for term in negated):
                 expanded.append(normalize_text(token))
         expanded = [item for item in dict.fromkeys(expanded) if len(item) > 1]
+        query_ngrams = frozenset(
+            ngram
+            for term in expanded
+            if 2 <= len(term) <= 12
+            for ngram in character_ngrams(term)
+        )
         red_flags = list(
             phrase for phrase in dict.fromkeys([*RED_FLAG_PHRASES, *self.dynamic_red_flags])
             if normalize_text(phrase) in normalized
@@ -196,13 +230,40 @@ class HybridRetriever:
             red_flags.append("单侧腿突发肿痛发热")
         if any(cue in normalized for cue in ("胸痛", "胸口疼", "胸疼")) and any(cue in normalized for cue in ("喘不过气", "气短", "呼吸困难")):
             red_flags.append("胸痛伴呼吸异常")
+        if any(cue in normalized for cue in ("突然", "突发")) and any(
+            cue in normalized for cue in ("下肢无力", "腿无力", "双腿无力", "走不了")
+        ):
+            red_flags.append("突发下肢无力")
         medication = any(
             normalize_text(phrase) in normalized
             for phrase in (*MEDICATION_PHRASES, *self.dynamic_boundary_phrases)
         )
-        clinical_intents = tuple(
-            phrase for phrase in CLINICAL_BOUNDARY_PHRASES if normalize_text(phrase) in normalized
+        clinical_intents = tuple(dict.fromkeys([
+            *(phrase for phrase in CLINICAL_BOUNDARY_PHRASES if normalize_text(phrase) in normalized),
+            *semantics.clinical_matches,
+        ]))
+        semantic_anchor = bool(
+            semantics.concepts
+            or semantics.solution_concepts
+            or matched_aliases
+            or semantics.fuzzy_matches
         )
+        in_domain_hint = bool(
+            semantic_anchor
+            or semantics.partial_concepts
+            or semantics.domain_terms
+            or semantics.ambiguous_terms
+        )
+        clarification_reason = ""
+        if in_domain_hint and not semantic_anchor:
+            if semantics.body_terms and semantics.ambiguous_terms:
+                clarification_reason = "known_body_generic_discomfort"
+            elif semantics.body_terms:
+                clarification_reason = "known_body_missing_symptom"
+            elif semantics.ambiguous_terms:
+                clarification_reason = "missing_body_and_symptom"
+            else:
+                clarification_reason = "partial_domain_expression"
         return QueryAnalysis(
             normalized=normalized,
             tokens=tuple(tokens),
@@ -212,13 +273,24 @@ class HybridRetriever:
             medication_intent=medication,
             clinical_intents=clinical_intents,
             red_flags=tuple(dict.fromkeys(red_flags)),
-            concept_candidates=concepts,
-            solution_candidates=solution_candidates,
-            negated_concepts=negated_concepts,
-            body_terms=body_terms,
-            symptom_terms=symptom_terms,
+            concept_candidates=semantics.concepts,
+            solution_candidates=semantics.solution_concepts,
+            negated_concepts=semantics.negated_concepts,
+            partial_concepts=semantics.partial_concepts,
+            body_terms=semantics.body_terms,
+            symptom_terms=semantics.symptom_terms,
+            domain_terms=semantics.domain_terms,
+            ambiguous_terms=semantics.ambiguous_terms,
+            normalized_terms=semantics.normalized_terms,
+            fuzzy_matches=semantics.fuzzy_matches,
+            clinical_matches=semantics.clinical_matches,
+            clauses=semantics.clauses,
+            query_ngrams=query_ngrams,
             detected_intents=detected_intents,
-            semantic_anchor=bool(concepts or solution_candidates or matched_aliases or tokens),
+            semantic_anchor=semantic_anchor,
+            in_domain_hint=in_domain_hint,
+            needs_clarification=bool(in_domain_hint and not semantic_anchor),
+            clarification_reason=clarification_reason,
         )
 
     def _score_record(self, analysis: QueryAnalysis, record_id: str) -> SearchHit | None:
@@ -234,7 +306,8 @@ class HybridRetriever:
         if issue_concepts and record.record_kind == "issue" and record.concept_id not in issue_concepts:
             return None
         if record.record_kind == "issue" and record.concept_id in issue_concepts:
-            phrase_score += 34.0
+            # 明确识别出的“部位 + 症状”应先回答问题本身，再把工位方案放到补充区。
+            phrase_score += 60.0
         if record.record_kind == "solution" and record.concept_id in solution_concepts:
             phrase_score += 52.0
 
@@ -250,9 +323,8 @@ class HybridRetriever:
 
         intent = record.intent_id
         query = analysis.normalized
-        if record.concept_id in SOLUTION_PATTERNS and any(
-            normalize_text(cue) in query for cue in SOLUTION_PATTERNS[record.concept_id]
-        ):
+        solution_pattern = self.query_lexicon.solution_patterns.get(record.concept_id)
+        if solution_pattern and any(cue in query for cue in solution_pattern.direct):
             phrase_score += 12.0
         residual = re.sub(
             r"已经|休息|调整|还是|仍然|仍旧|依旧|做了|动作|一直|不好|影响工作|怎么办|一定是|久坐|导致的|导致|吗|办公时|工作后|吃什么药|怎么确诊|了",
@@ -300,7 +372,11 @@ class HybridRetriever:
         query_tokens = set(analysis.tokens)
         keyword_overlap = sum(self._idf(token) for token in query_tokens & self.keyword_tokens[record_id])
         answer_overlap = sum(self._idf(token) for token in query_tokens & self.answer_tokens[record_id])
-        score = phrase_score + 0.8 * keyword_overlap + 0.12 * answer_overlap
+        ngram_overlap = sum(
+            self._ngram_idf(ngram)
+            for ngram in analysis.query_ngrams & self.record_ngrams[record_id]
+        )
+        score = phrase_score + 0.8 * keyword_overlap + 0.12 * answer_overlap + 0.08 * ngram_overlap
         if score < self.minimum_score:
             return None
         channels = ["字段相关性排序"]
@@ -312,6 +388,12 @@ class HybridRetriever:
             channels.append("知识语义路由")
         if analysis.alias_matches:
             channels.append("口语别名归一")
+        if analysis.normalized_terms:
+            channels.append("语义框架归一")
+        if analysis.fuzzy_matches:
+            channels.append("单字容错")
+        if analysis.understanding_source == "llm":
+            channels.append("LLM 低置信度语义解析")
         if answer_overlap:
             channels.append("摘要语义补充")
         return SearchHit(
@@ -322,19 +404,25 @@ class HybridRetriever:
         )
 
     def _candidate_ids(self, analysis: QueryAnalysis) -> set[str]:
+        if not analysis.semantic_anchor:
+            return set()
         candidates: set[str] = set()
         for concept_id in (*analysis.concept_candidates, *analysis.solution_candidates):
             candidates.update(self.concept_index.get(concept_id, ()))
         for token in analysis.tokens:
             candidates.update(self.token_index.get(token, ()))
-        if analysis.expanded_terms:
-            counts: Counter[str] = Counter()
-            for term in analysis.expanded_terms:
-                for bigram in character_bigrams(term):
-                    counts.update(self.bigram_index.get(bigram, ()))
-            candidates.update(record_id for record_id, count in counts.items() if count >= 2)
-        # 没有任何症状/部位/方案/有效词时，不能让“怎么办”一类通用意图生成候选。
-        return candidates if analysis.semantic_anchor else set()
+        for alias in analysis.alias_matches:
+            candidates.update(self.alias_term_records.get(normalize_text(alias), ()))
+        ngram_scores: Counter[str] = Counter()
+        for ngram in analysis.query_ngrams:
+            weight = self._ngram_idf(ngram)
+            for record_id in self.ngram_index.get(ngram, ()):
+                ngram_scores[record_id] += weight
+        candidates.update(
+            record_id
+            for record_id, _score in ngram_scores.most_common(self.max_ngram_candidates)
+        )
+        return candidates
 
     def _direct_hits(self, analysis: QueryAnalysis, limit: int = 12) -> list[SearchHit]:
         candidate_ids = self._candidate_ids(analysis)
@@ -422,11 +510,47 @@ class HybridRetriever:
         query: str,
         *,
         enable_ontology: bool = True,
+        supplemental_concept_ids: tuple[str, ...] = (),
+        supplemental_intents: tuple[str, ...] = (),
+        understanding_source: str = "",
         candidate_record_ids: tuple[str, ...] = (),
         excluded_record_ids: tuple[str, ...] = (),
         preferred_record_ids: tuple[str, ...] = (),
     ) -> dict[str, Any]:
         analysis = self.analyze(query)
+        allowed_concepts = tuple(
+            concept_id
+            for concept_id in supplemental_concept_ids
+            if concept_id in self.query_lexicon.issue_patterns
+            and concept_id in self.concept_index
+        )
+        allowed_intents = tuple(
+            intent
+            for intent in supplemental_intents
+            if intent in {
+                "direct", "office_trigger", "failed_self_care", "persistent",
+                "misconception", "device_expectation", "medication_diagnosis",
+            }
+        )
+        if allowed_concepts or allowed_intents:
+            analysis = replace(
+                analysis,
+                concept_candidates=tuple(dict.fromkeys([
+                    *analysis.concept_candidates, *allowed_concepts
+                ])),
+                detected_intents=tuple(dict.fromkeys([
+                    *analysis.detected_intents, *allowed_intents
+                ])),
+                clinical_intents=tuple(dict.fromkeys([
+                    *analysis.clinical_intents,
+                    *(("llm_medication_diagnosis",) if "medication_diagnosis" in allowed_intents else ()),
+                ])),
+                semantic_anchor=True,
+                in_domain_hint=True,
+                needs_clarification=False,
+                clarification_reason="",
+                understanding_source=understanding_source or analysis.understanding_source,
+            )
         if not analysis.normalized:
             return {"status": "invalid", "analysis": analysis, "direct": [], "related": [], "concepts": []}
         if analysis.red_flags:
@@ -501,7 +625,8 @@ class HybridRetriever:
             direct_map.values(), key=lambda hit: (-hit.score, hit.record.record_id)
         )
         if not direct_all:
-            return {"status": "out_of_scope", "analysis": analysis, "direct": [], "related": [], "concepts": []}
+            status = "needs_clarification" if analysis.in_domain_hint else "out_of_scope"
+            return {"status": status, "analysis": analysis, "direct": [], "related": [], "concepts": []}
 
         ontology_hits, concepts = self._ontology_hits(analysis, direct_all) if enable_ontology else ([], [])
         ontology_hits = [
@@ -522,6 +647,13 @@ class HybridRetriever:
             "related": related,
             "concepts": concepts,
         }
+
+    def query_concept_ids(self) -> tuple[str, ...]:
+        return tuple(
+            concept_id
+            for concept_id in self.query_lexicon.issue_patterns
+            if concept_id in self.concept_index
+        )
 
     def confidence(self, score: float) -> dict[str, str]:
         if score >= self.high_confidence_score:

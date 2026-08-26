@@ -23,6 +23,7 @@ RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 OWL = "http://www.w3.org/2002/07/owl#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 BUILD_TIME = "2026-08-25T00:00:00+08:00"
+DATA_VERSION = "3.1.1"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -118,6 +119,52 @@ def validate_master(
     return errors
 
 
+def validate_query_lexicon(
+    rows: list[dict[str, str]], concepts: list[dict[str, str]]
+) -> list[str]:
+    errors: list[str] = []
+    active_concepts = {
+        row["concept_id"]: row["entity_kind"]
+        for row in concepts
+        if row["status"] == "active"
+    }
+    seen: set[str] = set()
+    for row in rows:
+        if row["status"] != "active":
+            continue
+        concept_id = row["concept_id"]
+        if concept_id in seen:
+            errors.append(f"query_lexicon.csv 重复 concept_id: {concept_id}")
+        seen.add(concept_id)
+        if concept_id not in active_concepts:
+            errors.append(f"query_lexicon.csv 未知 concept_id: {concept_id}")
+        if row["concept_kind"] not in {"issue", "solution"}:
+            errors.append(f"{concept_id} concept_kind 必须是 issue 或 solution")
+        elif active_concepts.get(concept_id) != row["concept_kind"]:
+            errors.append(f"{concept_id} concept_kind 与 concepts.csv 不一致")
+        terms = [
+            term.strip()
+            for field in ("direct_terms", "body_terms", "symptom_terms", "clinical_terms")
+            for term in row[field].split("|")
+            if term.strip()
+        ]
+        if not terms:
+            errors.append(f"{concept_id} 没有任何查询词汇")
+        if row["concept_kind"] == "solution" and not row["direct_terms"]:
+            errors.append(f"{concept_id} 方案概念必须提供 direct_terms")
+    required_issues = {
+        row["concept_id"]
+        for row in concepts
+        if row["status"] == "active"
+        and row["entity_kind"] == "issue"
+        and row["concept_id"].startswith("C_")
+    }
+    missing = required_issues - seen
+    if missing:
+        errors.append("查询词汇缺少问题概念: " + ",".join(sorted(missing)))
+    return errors
+
+
 def build_owl(
     concepts: list[dict[str, str]],
     records: list[dict[str, str]],
@@ -194,7 +241,9 @@ def main() -> int:
     boundaries = read_csv(MASTER / "boundaries.csv")
     sources = read_csv(MASTER / "sources.csv")
     evidence = read_csv(MASTER / "record_sources.csv")
+    query_lexicon = read_csv(MASTER / "query_lexicon.csv")
     errors = validate_master(records, keywords, concepts, relations, boundaries, sources, evidence)
+    errors.extend(validate_query_lexicon(query_lexicon, concepts))
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
@@ -238,6 +287,22 @@ def main() -> int:
 
     concepts_json = {row["concept_id"]: row["label_zh"] for row in concepts if row["status"] == "active"}
     write_json(CONFIG / "concepts.json", concepts_json)
+    query_lexicon_json = {
+        "schema_version": "1.0.0",
+        "data_version": DATA_VERSION,
+        "concepts": {
+            row["concept_id"]: {
+                "kind": row["concept_kind"],
+                "direct": [term for term in row["direct_terms"].split("|") if term],
+                "body": [term for term in row["body_terms"].split("|") if term],
+                "symptom": [term for term in row["symptom_terms"].split("|") if term],
+                "clinical": [term for term in row["clinical_terms"].split("|") if term],
+            }
+            for row in query_lexicon
+            if row["status"] == "active"
+        },
+    }
+    write_json(CONFIG / "query_lexicon.json", query_lexicon_json)
     alias_json: dict[str, list[str]] = {}
     for row in active_records:
         terms = keywords_by_record[row["record_id"]]
@@ -257,7 +322,7 @@ def main() -> int:
     write_json(CONFIG / "sources.json", source_json)
     write_csv(DATA / "evaluation_queries.csv", ["case_id", "split", "query", "expected_status", "must_top1", "acceptable_top1", "expected_related", "forbidden_ids", "body_region", "intent", "difficulty", "reviewer", "review_date"], read_csv(ROOT / "database" / "evaluation" / "gold_single_turn.csv"))
 
-    output_paths = [DATA / "knowledge.csv", DATA / "health_ontology.owl", DATA / "evidence_links.csv", DATA / "safety_rules.csv", DATA / "evaluation_queries.csv", CONFIG / "sources.json", CONFIG / "aliases.json", CONFIG / "concepts.json"]
+    output_paths = [DATA / "knowledge.csv", DATA / "health_ontology.owl", DATA / "evidence_links.csv", DATA / "safety_rules.csv", DATA / "evaluation_queries.csv", CONFIG / "sources.json", CONFIG / "aliases.json", CONFIG / "concepts.json", CONFIG / "query_lexicon.json"]
     input_paths = sorted(MASTER.glob("*.csv")) + [ROOT / "database" / "evaluation" / "gold_single_turn.csv"]
     active_issues = sum(row["record_kind"] == "issue" for row in active_records)
     active_solutions = sum(row["record_kind"] == "solution" for row in active_records)
@@ -265,7 +330,7 @@ def main() -> int:
     relief_count = sum(row["predicate"] == "relieved_by" and row["status"] == "active" for row in relations)
     boundary_count = sum(row["predicate"] == "has_boundary" and row["status"] == "active" for row in relations)
     manifest = {
-        "schema_version": "1.0.0", "data_version": "3.0.0", "ontology_version": "3.0.0", "generator_version": "1.0.0",
+        "schema_version": "1.0.0", "data_version": DATA_VERSION, "ontology_version": "3.0.0", "generator_version": "1.1.0",
         "source_snapshot_date": "2026-08-25", "build_timestamp": BUILD_TIME, "ontology_namespace": NAMESPACE,
         "statistics": {
             "active_records": len(active_records), "retired_records": len(records) - len(active_records), "issues": active_issues,
@@ -275,6 +340,7 @@ def main() -> int:
             "evaluation_cases": len(read_csv(DATA / "evaluation_queries.csv")), "source_coverage_percent": 100.0,
             "source_review_coverage_percent": 100.0, "clinical_review_coverage_percent": 0.0,
             "overdue_sources": sum(row["freshness_class"] == "review_due" for row in sources if row["status"] == "active"),
+            "query_lexicon_concepts": len(query_lexicon_json["concepts"]),
         },
         "review_disclosure": "全部 active 记录已完成来源与逻辑审计，但尚未由持证临床人员逐条医学审核。",
         "inputs": [file_info(path) for path in input_paths], "outputs": [file_info(path) for path in output_paths],

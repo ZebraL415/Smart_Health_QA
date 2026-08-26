@@ -115,6 +115,11 @@ class ApiAndUiTest(unittest.TestCase):
         self.assertEqual(
             sum(item["type"] == "has_boundary" for item in ontology["relations"]), 180
         )
+        self.assertEqual([item["id"] for item in ontology["boundaries"]], ["B_SELF", "B_CAUTION", "B_SEEK", "B_EMERGENCY"])
+        self.assertEqual(sum(item["linked_records"] for item in ontology["boundaries"]), 180)
+        self.assertEqual(ontology["boundaries"][0]["label"], "可先自我照护")
+        emergency = ontology["boundaries"][-1]
+        self.assertTrue(any("胸痛" in rule["terms"] for rule in emergency["rules"]))
         sources = self.get_json("/api/sources")
         self.assertEqual(sum(item["record_count"] for item in sources["items"]), 280)
 

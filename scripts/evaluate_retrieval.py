@@ -49,6 +49,7 @@ def main() -> int:
     retriever = HybridRetriever(
         records, ontology, load_json(ROOT / "config" / "aliases.json"),
         load_json(ROOT / "config" / "settings.json")["retrieval"],
+        load_json(ROOT / "config" / "query_lexicon.json"),
         safety_rules=load_safety_rules(ROOT / "data" / "safety_rules.csv"),
         semantic_routes=load_json(ROOT / "config" / "semantic_routes.json"),
     )

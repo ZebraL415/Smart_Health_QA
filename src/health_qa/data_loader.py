@@ -173,6 +173,7 @@ def load_ontology(path: Path) -> OntologyData:
             ),
             answer_summary=text(element, "has_answer_summary"),
             source_id=text(element, "has_source_id"),
+            title=text(element, "has_title"),
         )
         targets = tuple(
             _fragment(relation.get(rdf_resource))

@@ -8,6 +8,8 @@ from ..models import (
     LLMGenerationResult,
     LLMIntentCandidate,
     LLMIntentResult,
+    LLMQueryConcept,
+    LLMQueryUnderstandingResult,
 )
 from .base import LLMProvider
 
@@ -87,6 +89,25 @@ class SwitchableLLMProvider:
             related_record_ids,
             conversation_context,
         )
+
+    def understand_query(
+        self,
+        query: str,
+        concepts: tuple[LLMQueryConcept, ...],
+    ) -> LLMQueryUnderstandingResult:
+        with self._lock:
+            provider = self._providers[self._selected]
+        resolver = getattr(provider, "understand_query", None)
+        if resolver is None:
+            status = provider.runtime_status()
+            return LLMQueryUnderstandingResult(
+                used=False,
+                provider=provider.name,
+                model=str(status.get("model", "")),
+                status="unsupported",
+                note="当前 Provider 不支持低置信度查询解析",
+            )
+        return resolver(query, concepts)
 
     def interpret(
         self,

@@ -68,6 +68,17 @@ def character_bigrams(text: str) -> set[str]:
     return {normalized[index : index + 2] for index in range(len(normalized) - 1)}
 
 
+def character_ngrams(text: str, sizes: tuple[int, ...] = (2, 3)) -> set[str]:
+    """用于中文容错召回；二元组保召回，三元组抑制长句噪声。"""
+    normalized = normalize_text(text)
+    return {
+        normalized[index : index + size]
+        for size in sizes
+        if len(normalized) >= size
+        for index in range(len(normalized) - size + 1)
+    }
+
+
 def dice_similarity(left: str, right: str) -> float:
     left_parts = character_bigrams(left)
     right_parts = character_bigrams(right)

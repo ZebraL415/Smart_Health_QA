@@ -17,6 +17,8 @@ from health_qa.models import (  # noqa: E402
     LLMGenerationResult,
     LLMIntentCandidate,
     LLMIntentResult,
+    LLMQueryConcept,
+    LLMQueryUnderstandingResult,
 )
 
 
@@ -101,6 +103,23 @@ class IntentPost:
         return {"message": {"role": "assistant", "content": json.dumps(content, ensure_ascii=False)}}
 
 
+class QueryUnderstandingPost:
+    def __init__(self, concept_ids: list[str] | None = None) -> None:
+        self.concept_ids = concept_ids or ["C_Wrist"]
+        self.calls: list[tuple[str, dict, float]] = []
+
+    def __call__(self, url: str, payload: dict, timeout: float) -> dict:
+        self.calls.append((url, payload, timeout))
+        content = {
+            "schema_version": "query_understanding_v1",
+            "concept_ids": self.concept_ids,
+            "intent": "direct",
+            "confidence": "high",
+            "needs_clarification": False,
+        }
+        return {"message": {"role": "assistant", "content": json.dumps(content, ensure_ascii=False)}}
+
+
 class IntentAwareStubProvider:
     name = "intent-stub"
 
@@ -154,6 +173,61 @@ class IntentAwareStubProvider:
             "state": "ready",
             "available": True,
             "display_name": "intent test",
+            "note": "test",
+        }
+
+
+class QueryAwareStubProvider:
+    name = "query-stub"
+
+    def __init__(self) -> None:
+        self.query_calls = 0
+
+    def understand_query(
+        self,
+        query: str,
+        concepts: tuple[LLMQueryConcept, ...],
+    ) -> LLMQueryUnderstandingResult:
+        del query
+        self.query_calls += 1
+        self.allowed_ids = tuple(item.concept_id for item in concepts)
+        return LLMQueryUnderstandingResult(
+            used=True,
+            provider=self.name,
+            model="query-test",
+            status="applied",
+            concept_ids=("C_Wrist",),
+            intent="direct",
+            confidence="high",
+            needs_clarification=False,
+        )
+
+    def generate(
+        self,
+        query: str,
+        evidence: tuple[LLMEvidence, ...],
+        primary_record_id: str,
+        related_record_ids: tuple[str, ...],
+        conversation_context: tuple[str, ...] = (),
+    ) -> LLMGenerationResult:
+        del query, primary_record_id, related_record_ids, conversation_context
+        return LLMGenerationResult(
+            used=False,
+            provider=self.name,
+            model="query-test",
+            status="generation_skipped_for_test",
+            evidence_record_ids=tuple(item.record_id for item in evidence),
+        )
+
+    def runtime_status(self) -> dict:
+        return {
+            "configured": True,
+            "enabled": True,
+            "provider": self.name,
+            "model": "query-test",
+            "state": "ready",
+            "available": True,
+            "display_name": "query test",
             "note": "test",
         }
 
@@ -239,6 +313,37 @@ class OllamaProviderTest(unittest.TestCase):
             prompt["previous_answer_candidates"][1]["candidate_kind"],
             "exercise_action",
         )
+
+    def test_zero_recall_query_parser_only_returns_whitelisted_concepts(self) -> None:
+        post = QueryUnderstandingPost()
+        provider = OllamaLLMProvider(settings(), post_json=post, get_json=ReadyGet())
+        concepts = (
+            LLMQueryConcept("C_Wrist", "手腕与手部不适", ("手腕痛", "鼠标手")),
+            LLMQueryConcept("C_Leg_Cramp", "小腿抽筋与疲劳", ("腿酸", "腿抽筋")),
+        )
+        result = provider.understand_query("掌根活动起来发轴", concepts)
+        self.assertTrue(result.used)
+        self.assertEqual(result.concept_ids, ("C_Wrist",))
+        request = post.calls[0][1]
+        self.assertEqual(
+            request["format"]["properties"]["concept_ids"]["items"]["enum"],
+            ["C_Wrist", "C_Leg_Cramp"],
+        )
+        prompt = json.loads(request["messages"][1]["content"])
+        self.assertIn("不生成医学建议", "".join(prompt["rules"]))
+
+    def test_zero_recall_query_parser_rejects_unknown_concept(self) -> None:
+        provider = OllamaLLMProvider(
+            settings(),
+            post_json=QueryUnderstandingPost(["C_Unknown"]),
+            get_json=ReadyGet(),
+        )
+        result = provider.understand_query(
+            "掌根活动起来发轴",
+            (LLMQueryConcept("C_Wrist", "手腕与手部不适"),),
+        )
+        self.assertFalse(result.used)
+        self.assertEqual(result.status, "invalid_query_understanding")
 
     def test_intent_parser_rejects_primary_or_unknown_record_ids(self) -> None:
         for invalid_id in ("K003", "K999"):
@@ -431,6 +536,17 @@ class ApplicationLLMFlowTest(unittest.TestCase):
             self.assertEqual(follow_up["status"], "medical_boundary")
             self.assertEqual(provider.intent_calls, 0)
             self.assertEqual(follow_up["dialogue_understanding"]["llm"]["status"], "not_invoked")
+
+    def test_zero_recall_uses_llm_only_for_whitelist_query_classification(self) -> None:
+        provider = QueryAwareStubProvider()
+        app = HealthQAApplication(PROJECT_ROOT, llm_provider=provider)
+        payload = app.answer_service.answer("掌根活动起来发轴")
+        self.assertEqual(provider.query_calls, 1)
+        self.assertIn("C_Wrist", provider.allowed_ids)
+        self.assertEqual(payload["status"], "ok")
+        self.assertEqual(payload["primary"]["concept_id"], "C_Wrist")
+        self.assertEqual(payload["analysis"]["understanding_source"], "llm")
+        self.assertTrue(payload["query_understanding"]["used"])
 
 
 if __name__ == "__main__":

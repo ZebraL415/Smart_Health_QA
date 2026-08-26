@@ -7,6 +7,8 @@ from ..models import (
     LLMGenerationResult,
     LLMIntentCandidate,
     LLMIntentResult,
+    LLMQueryConcept,
+    LLMQueryUnderstandingResult,
 )
 
 
@@ -14,6 +16,13 @@ class LLMProvider(Protocol):
     """本地/云端模型证据约束生成协议；模型不接触可修改的回答对象。"""
 
     name: str
+
+    def understand_query(
+        self,
+        query: str,
+        concepts: tuple[LLMQueryConcept, ...],
+    ) -> LLMQueryUnderstandingResult:
+        ...
 
     def interpret(
         self,

@@ -12,6 +12,8 @@ from .models import (
     LLMGenerationResult,
     LLMIntentCandidate,
     LLMIntentResult,
+    LLMQueryConcept,
+    LLMQueryUnderstandingResult,
 )
 from .retrieval import HybridRetriever, QueryAnalysis
 
@@ -80,10 +82,92 @@ class AnswerService:
             "concept_candidates": list(analysis.concept_candidates),
             "solution_candidates": list(analysis.solution_candidates),
             "negated_concepts": list(analysis.negated_concepts),
+            "partial_concepts": list(analysis.partial_concepts),
             "body_terms": list(analysis.body_terms),
             "symptom_terms": list(analysis.symptom_terms),
+            "domain_terms": list(analysis.domain_terms),
+            "ambiguous_terms": list(analysis.ambiguous_terms),
+            "normalized_terms": list(analysis.normalized_terms),
+            "fuzzy_matches": list(analysis.fuzzy_matches),
+            "clinical_matches": list(analysis.clinical_matches),
+            "clauses": list(analysis.clauses),
             "detected_intents": list(analysis.detected_intents),
             "semantic_anchor": analysis.semantic_anchor,
+            "in_domain_hint": analysis.in_domain_hint,
+            "needs_clarification": analysis.needs_clarification,
+            "clarification_reason": analysis.clarification_reason,
+            "understanding_source": analysis.understanding_source,
+        }
+
+    @staticmethod
+    def _compact_terms(terms: tuple[str, ...]) -> list[str]:
+        compact: list[str] = []
+        for term in sorted(dict.fromkeys(terms), key=lambda value: (-len(value), value)):
+            if any(term in existing for existing in compact):
+                continue
+            compact.append(term)
+        return compact[:3]
+
+    def _clarification_payload(self, analysis: QueryAnalysis) -> dict[str, Any]:
+        concept_ids = set(analysis.partial_concepts)
+        body_terms = self._compact_terms(analysis.body_terms)
+        recognized = body_terms or self._compact_terms(analysis.domain_terms)
+
+        if concept_ids & {"C_Wrist", "C_Thumb_Hand"}:
+            options = [
+                ("疼痛或酸痛", "手腕疼痛或酸痛怎么办"),
+                ("发麻或刺痛", "手腕发麻或刺痛怎么办"),
+                ("僵硬、转动不灵活", "手腕僵硬或转动不灵活怎么办"),
+                ("明显无力、影响抓握", "手腕明显无力或影响抓握"),
+            ]
+        elif concept_ids & {"C_Leg_Swelling", "C_Leg_Cramp", "C_DVT_Concern"}:
+            options = [
+                ("酸痛、发紧或抽筋", "腿酸痛发紧或抽筋怎么办"),
+                ("肿胀或沉重", "腿肿胀沉重怎么办"),
+                ("突然一侧肿、热、痛", "一条腿突然肿热痛"),
+                ("无力或走不稳", "下肢无力或走不稳怎么办"),
+            ]
+        elif concept_ids & {"C_Eye_Dry", "C_Eye_Blur"}:
+            options = [
+                ("干涩、刺痛或流泪", "眼睛干涩刺痛或流泪怎么办"),
+                ("看不清或视物模糊", "看屏幕后视物模糊怎么办"),
+                ("突然视力下降", "视力突然下降"),
+            ]
+        elif concept_ids & {"C_Headache", "C_Dizziness"}:
+            options = [
+                ("头痛或发紧", "久坐工作后头痛发紧怎么办"),
+                ("头晕或站不稳", "工作时头晕或站不稳怎么办"),
+                ("突然剧烈头痛", "突然剧烈头痛"),
+            ]
+        else:
+            options = [
+                ("肩颈或腰背", "肩颈或腰背疼痛僵硬怎么办"),
+                ("眼睛", "眼睛干涩或看不清怎么办"),
+                ("手腕或手部", "手腕疼痛或发麻怎么办"),
+                ("腿或脚", "腿酸痛、抽筋或肿胀怎么办"),
+                ("疲劳、犯困", "工作时经常犯困没精神怎么办"),
+            ]
+
+        if recognized:
+            target = "、".join(recognized)
+            option_text = "、".join(f"“{label}”" for label, _query in options)
+            question = (
+                f"我识别到你在说“{target}”，但现在还不能确定具体是哪种不适。"
+                f"请补充更接近{option_text}中的哪一种。"
+            )
+        else:
+            question = (
+                "我知道你在描述身体不舒服，但还不知道具体部位和感觉。"
+                "请补充哪里不舒服，以及更接近疼、麻、酸胀、僵硬、无力还是其他感觉。"
+            )
+        return {
+            "reason": analysis.clarification_reason or "insufficient_domain_detail",
+            "recognized_terms": recognized,
+            "concept_ids": list(analysis.partial_concepts),
+            "question": question,
+            "options": [
+                {"label": label, "query": query} for label, query in options
+            ],
         }
 
     def _base_payload(
@@ -126,6 +210,19 @@ class AnswerService:
             },
             "generated_answer": None,
             "boundary": None,
+            "clarification": None,
+            "query_understanding": {
+                "used": False,
+                "provider": self.llm_provider.name,
+                "model": provider_status.get("model", ""),
+                "status": "not_invoked",
+                "concept_ids": [],
+                "intent": "direct",
+                "confidence": "low",
+                "needs_clarification": False,
+                "latency_ms": None,
+                "note": "本地语义框架已先行处理，本轮无需模型补充解析",
+            },
             "llm": {
                 "used": False,
                 "provider": self.llm_provider.name,
@@ -356,6 +453,30 @@ class AnswerService:
                 preferred_record_ids=list(dialogue_plan["preferred_record_ids"]),
             )
         if (
+            result["status"] in {"needs_clarification", "out_of_scope"}
+            and conversation_turns
+            and conversation_turns[-1].get("status") == "needs_clarification"
+        ):
+            previous_query = str(
+                conversation_turns[-1].get("query")
+                or (conversation_context[-1] if conversation_context else "")
+            ).strip()
+            if previous_query:
+                clarified_result = self.retriever.search(
+                    f"{previous_query}主要是{query}",
+                    enable_ontology=ontology_active,
+                )
+                if clarified_result["status"] not in {
+                    "needs_clarification", "out_of_scope", "invalid"
+                }:
+                    result = clarified_result
+                    payload["context"]["used_for_retrieval"] = True
+                    payload["dialogue_understanding"].update(
+                        intent="clarification_follow_up",
+                        source="deterministic",
+                        used_previous_topic=True,
+                    )
+        if (
             result["status"] == "out_of_scope"
             and self._should_use_context(query, conversation_context)
         ):
@@ -367,6 +488,42 @@ class AnswerService:
             if contextual_result["status"] == "ok":
                 result = contextual_result
                 payload["context"]["used_for_retrieval"] = True
+        if result["status"] == "out_of_scope" and enable_llm:
+            resolver = getattr(self.llm_provider, "understand_query", None)
+            if resolver is None:
+                query_understanding = LLMQueryUnderstandingResult(
+                    used=False,
+                    provider=self.llm_provider.name,
+                    model=str(self.llm_provider.runtime_status().get("model", "")),
+                    status="unsupported",
+                    note="当前 Provider 不支持低置信度查询解析",
+                )
+            else:
+                query_concepts = tuple(
+                    LLMQueryConcept(
+                        concept_id=concept_id,
+                        label=self.concept_labels.get(concept_id, concept_id),
+                        examples=self.retriever.query_lexicon.issue_patterns[concept_id].direct[:4],
+                    )
+                    for concept_id in self.retriever.query_concept_ids()
+                )
+                query_understanding = resolver(query, query_concepts)
+            payload["query_understanding"] = query_understanding.to_payload()
+            if (
+                query_understanding.used
+                and query_understanding.confidence == "high"
+                and not query_understanding.needs_clarification
+                and query_understanding.concept_ids
+            ):
+                llm_result = self.retriever.search(
+                    query,
+                    enable_ontology=ontology_active,
+                    supplemental_concept_ids=query_understanding.concept_ids,
+                    supplemental_intents=(query_understanding.intent,),
+                    understanding_source="llm",
+                )
+                if llm_result["status"] != "out_of_scope":
+                    result = llm_result
         analysis: QueryAnalysis = result["analysis"]
         payload["analysis"] = self._analysis_dict(analysis)
 
@@ -390,6 +547,29 @@ class AnswerService:
                     "你的描述包含需要谨慎处理的信号。本系统不能判断严重程度；如症状突然出现、明显加重，"
                     "或伴随意识、呼吸、活动能力异常，请立即联系当地急救服务或尽快就医。"
                 ),
+                primary=None,
+                related=[],
+                sources=[],
+                safety=[GENERAL_DISCLAIMER],
+            )
+            return payload
+
+        if result["status"] == "needs_clarification":
+            clarification = self._clarification_payload(analysis)
+            payload["query_understanding"].update(
+                status="deterministic_clarification",
+                needs_clarification=True,
+                note="本地规则识别到领域内表达，但信息不足；本轮未调用 LLM",
+            )
+            payload["llm"].update(
+                status="not_invoked_clarification",
+                note="本地已决定先追问补充信息，本轮未调用大模型",
+            )
+            payload.update(
+                status="needs_clarification",
+                title="先确认一下你的具体感觉",
+                message=clarification["question"],
+                clarification=clarification,
                 primary=None,
                 related=[],
                 sources=[],

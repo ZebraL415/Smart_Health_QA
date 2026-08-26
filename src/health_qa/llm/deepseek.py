@@ -12,8 +12,20 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from ..models import LLMEvidence, LLMGenerationResult, LLMIntentCandidate, LLMIntentResult
+from ..models import (
+    LLMEvidence,
+    LLMGenerationResult,
+    LLMIntentCandidate,
+    LLMIntentResult,
+    LLMQueryConcept,
+    LLMQueryUnderstandingResult,
+)
 from .intent import IntentValidationError, intent_prompt, validate_intent_payload
+from .query import (
+    QueryUnderstandingValidationError,
+    query_understanding_prompt,
+    validate_query_understanding_payload,
+)
 from .ollama import (
     MAX_POINT_CHARS,
     MAX_RESPONSE_BYTES,
@@ -265,6 +277,18 @@ class DeepSeekLLMProvider:
             note="云端意图解析不可用，继续使用本地对话规则",
         )
 
+    def _query_fallback(
+        self, status: str, *, latency_ms: int | None = None
+    ) -> LLMQueryUnderstandingResult:
+        return LLMQueryUnderstandingResult(
+            used=False,
+            provider=self.name,
+            model=self.model,
+            status=status,
+            latency_ms=latency_ms,
+            note="云端查询解析不可用，保持本地检索结果",
+        )
+
     def interpret(
         self,
         query: str,
@@ -332,6 +356,76 @@ class DeepSeekLLMProvider:
         except OllamaRequestError as exc:
             self._mark_failure(exc.code)
             return self._intent_fallback(
+                exc.code, latency_ms=int((time.perf_counter() - started) * 1000)
+            )
+        self._mark_success()
+        return result
+
+    def understand_query(
+        self,
+        query: str,
+        concepts: tuple[LLMQueryConcept, ...],
+    ) -> LLMQueryUnderstandingResult:
+        if not concepts:
+            return self._query_fallback("skipped_no_concepts")
+        api_key, _credential_source = self._credential()
+        if not api_key:
+            return self._query_fallback("missing_api_key")
+        with self._lock:
+            if time.monotonic() < self._circuit_open_until:
+                return self._query_fallback("circuit_open")
+        prompt = query_understanding_prompt(query, concepts)
+        request_payload = {
+            "model": self.model,
+            "stream": False,
+            "thinking": {"type": "disabled"},
+            "temperature": 0,
+            "max_tokens": min(self.max_tokens, 220),
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "你是白名单查询分类器，只输出 JSON，不回答健康问题。",
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(prompt, ensure_ascii=False, separators=(",", ":")),
+                },
+            ],
+        }
+        started = time.perf_counter()
+        try:
+            response = self._post_json(
+                f"{self.base_url}/chat/completions",
+                request_payload,
+                self.request_timeout,
+                api_key,
+            )
+            choices = response.get("choices")
+            if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+                raise OllamaRequestError("invalid_response", "DeepSeek 查询理解响应缺少 choices")
+            message = choices[0].get("message")
+            content = message.get("content") if isinstance(message, dict) else None
+            if not isinstance(content, str) or not content.strip():
+                raise OllamaRequestError("empty_output", "DeepSeek 查询理解响应为空")
+            value = json.loads(content)
+            latency = int((time.perf_counter() - started) * 1000)
+            result = validate_query_understanding_payload(
+                value,
+                concepts,
+                provider=self.name,
+                model=self.model,
+                latency_ms=latency,
+            )
+        except (json.JSONDecodeError, TypeError, QueryUnderstandingValidationError):
+            self._mark_failure("invalid_query_understanding")
+            return self._query_fallback(
+                "invalid_query_understanding",
+                latency_ms=int((time.perf_counter() - started) * 1000),
+            )
+        except OllamaRequestError as exc:
+            self._mark_failure(exc.code)
+            return self._query_fallback(
                 exc.code, latency_ms=int((time.perf_counter() - started) * 1000)
             )
         self._mark_success()

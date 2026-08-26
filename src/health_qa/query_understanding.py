@@ -1,108 +1,104 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
+from typing import Any
 
-from .text import normalize_text
+from .text import normalize_text, tokenize
 
 
 @dataclass(frozen=True)
 class ConceptPattern:
+    kind: str
     direct: tuple[str, ...]
     body: tuple[str, ...] = ()
     symptom: tuple[str, ...] = ()
+    clinical: tuple[str, ...] = ()
 
 
-# 这一层只描述“用户可能怎样说”，不保存回答或医学结论。组合规则用来处理
-# “左手……麻”“眼睛有些干”等被分词器拆开的自然口语。
-CONCEPT_PATTERNS: dict[str, ConceptPattern] = {
-    "C_Eye_Dry": ConceptPattern(
-        ("眼干", "眼睛干", "眼睛干涩", "干眼", "眼涩", "干涩", "迎风流泪"),
-        ("眼", "眼睛", "双眼", "左眼", "右眼"),
-        ("干", "干涩", "涩", "流泪", "刺痛"),
-    ),
-    "C_Eye_Blur": ConceptPattern(
-        ("视物模糊", "看不清", "字糊", "糊在一起", "眼花", "视疲劳", "眼疲劳", "眼酸"),
-        ("眼", "眼睛", "视线", "文字", "屏幕", "文档"),
-        ("模糊", "糊", "看不清", "花", "疲劳", "酸"),
-    ),
-    "C_Headache": ConceptPattern(("头痛", "头疼", "脑袋疼", "太阳穴疼", "偏头痛")),
-    "C_Dizziness": ConceptPattern(("头晕", "眩晕", "天旋地转", "站起来晕", "昏沉")),
-    "C_Neck_Shoulder": ConceptPattern(
-        ("脖子疼", "颈痛", "颈部", "肩颈", "肩膀疼", "肩痛", "肩膀酸", "耸肩", "脖子僵"),
-        ("脖子", "颈", "颈部", "肩", "肩膀", "肩颈"),
-        ("疼", "痛", "酸", "僵", "紧", "累", "抬不起来", "没力", "无力"),
-    ),
-    "C_Upper_Back": ConceptPattern(
-        ("上背痛", "后背痛", "后背紧", "肩胛骨酸", "肩胛痛", "含胸累"),
-        ("上背", "后背", "肩胛", "肩胛骨"),
-        ("疼", "痛", "酸", "僵", "紧", "累"),
-    ),
-    "C_Low_Back": ConceptPattern(
-        ("腰疼", "腰痛", "腰酸", "腰僵", "腰背痛", "坐久腰", "闪腰", "扭腰拉伸"),
-        ("腰", "腰部", "腰背", "下背"),
-        ("疼", "痛", "酸", "僵", "麻", "直不起来"),
-    ),
-    "C_Tailbone_Hip": ConceptPattern(
-        ("尾骨疼", "尾椎疼", "屁股坐疼", "臀部麻", "椅子硌"),
-        ("尾骨", "尾椎", "臀部", "屁股"),
-        ("疼", "痛", "麻", "硌", "不适"),
-    ),
-    "C_Wrist": ConceptPattern(
-        ("鼠标手", "手腕痛", "手腕疼", "手指麻", "手麻", "手部麻木", "夜里手麻", "腕麻"),
-        ("手", "左手", "右手", "双手", "手腕", "手指", "手掌"),
-        ("麻", "发麻", "麻木", "刺痛", "疼", "痛", "酸", "僵"),
-    ),
-    "C_Thumb_Hand": ConceptPattern(
-        ("大拇指疼", "拇指疼", "手机手", "手掌酸", "手指僵"),
-        ("大拇指", "拇指", "手掌"),
-        ("疼", "痛", "酸", "僵", "累"),
-    ),
-    "C_Leg_Swelling": ConceptPattern(
-        ("腿肿", "脚踝肿", "小腿肿", "小腿胀", "腿沉", "脚踝沉重"),
-        ("腿", "小腿", "脚", "脚踝", "下肢"),
-        ("肿", "胀", "沉", "沉重", "浮肿"),
-    ),
-    "C_Leg_Cramp": ConceptPattern(
-        ("腿抽筋", "小腿抽筋", "小腿酸", "小腿紧", "腿酸", "脚冷"),
-        ("腿", "小腿", "脚"),
-        ("抽筋", "酸", "紧", "冷", "疲劳"),
-    ),
-    "C_DVT_Concern": ConceptPattern(("血栓", "一条腿肿", "单侧腿肿", "小腿热痛")),
-    "C_Constipation": ConceptPattern(
-        ("便秘", "排便困难", "拉不出", "大便干", "几天没排便", "排便不规律"),
-        ("排便", "大便"),
-        ("困难", "不规律", "干", "带血", "有血"),
-    ),
-    "C_Bloating": ConceptPattern(("肚子胀", "腹胀", "饭后胀", "排便不净", "消化慢", "放不出气")),
-    "C_Fatigue": ConceptPattern(("下午犯困", "没精神", "疲劳", "很累", "每天都累", "注意力差")),
-    "C_Sleep": ConceptPattern(("失眠", "睡不着", "难睡", "睡眠差", "熬夜", "入睡困难")),
-    "C_Stress": ConceptPattern(("压力大", "工作压力", "压力", "焦虑", "烦躁", "紧张", "情绪低落", "撑不住")),
-    "C_Indoor_Air": ConceptPattern(("办公室闷", "会议室闷", "空气差", "异味", "刺激味道", "通风差", "缺氧")),
-    "C_Sedentary_Weight": ConceptPattern(("久坐发胖", "肚子大", "腰围增加", "减肚子", "局部减脂", "抵消久坐", "体重增加")),
-}
+@dataclass(frozen=True)
+class SemanticMatch:
+    concepts: tuple[str, ...]
+    solution_concepts: tuple[str, ...]
+    negated_concepts: tuple[str, ...]
+    partial_concepts: tuple[str, ...]
+    body_terms: tuple[str, ...]
+    symptom_terms: tuple[str, ...]
+    domain_terms: tuple[str, ...]
+    ambiguous_terms: tuple[str, ...]
+    normalized_terms: tuple[str, ...]
+    fuzzy_matches: tuple[str, ...]
+    clinical_matches: tuple[str, ...]
+    clauses: tuple[str, ...]
 
 
-SOLUTION_PATTERNS: dict[str, tuple[str, ...]] = {
-    "C_Sol_Screen": ("屏幕高度", "屏幕位置", "显示器", "多屏"),
-    "C_Sol_Lighting": ("反光", "眩光", "窗户", "灯光", "照明"),
-    "C_Sol_EyeBreak": ("眼睛休息", "看远", "眨眼", "隐形眼镜"),
-    "C_Sol_Laptop": ("笔记本", "电脑支架", "一直低头"),
-    "C_Sol_Keyboard": ("键盘太高", "键盘位置", "打字"),
-    "C_Sol_Mouse": ("鼠标太远", "鼠标放", "握鼠标", "鼠标位置"),
-    "C_Sol_Chair": ("椅子", "座椅", "坐垫", "脚悬空", "腰靠", "扶手"),
-    "C_Sol_Desk": ("升降桌", "站着办公", "坐站交替"),
-    "C_Sol_Break": ("打断久坐", "起来走", "休息提醒"),
-    "C_Sol_Aerobic": ("周末跑", "每周运动", "有氧运动", "跑步"),
-    "C_Sol_Strength": ("力量训练", "握力器", "练开", "硬撑"),
-    "C_Sol_Fiber": ("粗粮", "膳食纤维", "一下吃很多", "喝水"),
-    "C_Sol_Sleep": ("睡前刷手机", "睡前", "卧室", "咖啡因"),
-    "C_Sol_Air": ("通风", "通风口", "刺激味道"),
-    "C_Sol_Weight": ("靠墙站", "轻食", "减脂", "健康餐"),
-}
+class SemanticLexicon:
+    """由 database/master/query_lexicon.csv 生成的只读查询词汇层。"""
+
+    def __init__(self, payload: dict[str, Any]) -> None:
+        raw_concepts = payload.get("concepts", {})
+        if not isinstance(raw_concepts, dict) or not raw_concepts:
+            raise ValueError("query_lexicon.json 缺少 concepts")
+        patterns: dict[str, ConceptPattern] = {}
+        for concept_id, value in raw_concepts.items():
+            if not isinstance(value, dict):
+                raise ValueError(f"{concept_id} 查询词汇格式错误")
+            kind = str(value.get("kind", "issue"))
+            if kind not in {"issue", "solution"}:
+                raise ValueError(f"{concept_id} kind 必须是 issue 或 solution")
+            patterns[str(concept_id)] = ConceptPattern(
+                kind=kind,
+                direct=self._terms(value.get("direct", [])),
+                body=self._terms(value.get("body", [])),
+                symptom=self._terms(value.get("symptom", [])),
+                clinical=self._terms(value.get("clinical", [])),
+            )
+        self.patterns = patterns
+        self.issue_patterns = {
+            concept_id: pattern
+            for concept_id, pattern in patterns.items()
+            if pattern.kind == "issue"
+        }
+        self.solution_patterns = {
+            concept_id: pattern
+            for concept_id, pattern in patterns.items()
+            if pattern.kind == "solution"
+        }
+        self.domain_terms = tuple(
+            dict.fromkeys(
+                term
+                for pattern in patterns.values()
+                for term in (*pattern.direct, *pattern.body, *pattern.symptom, *pattern.clinical)
+                if len(term) > 1
+            )
+        )
+
+    @staticmethod
+    def _terms(value: object) -> tuple[str, ...]:
+        if not isinstance(value, list):
+            raise ValueError("查询词汇字段必须是数组")
+        return tuple(
+            dict.fromkeys(
+                normalized
+                for item in value
+                if isinstance(item, str) and (normalized := normalize_text(item))
+            )
+        )
 
 
 NEGATION_PREFIXES = ("没有", "并无", "不是", "不", "无", "没")
 NEGATION_SUFFIXES = ("没事", "不疼", "不痛", "不麻", "没有", "正常")
+GENERIC_DISCOMFORT_TERMS = ("不舒服", "不太舒服", "不适", "难受", "不得劲", "怪怪的")
+CLAUSE_BREAK_PATTERN = re.compile(r"[，。；！？,.!?;]+|只是|但是|不过|而且|同时|却")
+
+
+def split_clauses(text: str) -> tuple[str, ...]:
+    clauses = tuple(
+        normalized
+        for part in CLAUSE_BREAK_PATTERN.split(text)
+        if (normalized := normalize_text(part))
+    )
+    return clauses or ((normalize_text(text),) if normalize_text(text) else ())
 
 
 def _occurrences(text: str, phrase: str) -> list[int]:
@@ -119,7 +115,7 @@ def phrase_is_positive(text: str, phrase: str) -> bool:
     if not phrase:
         return False
     for position in _occurrences(text, phrase):
-        before = text[max(0, position - 3) : position]
+        before = text[max(0, position - 4) : position]
         after = text[position + len(phrase) : position + len(phrase) + 3]
         if any(before.endswith(prefix) for prefix in NEGATION_PREFIXES):
             continue
@@ -134,7 +130,7 @@ def phrase_is_negated(text: str, phrase: str) -> bool:
     if not phrase:
         return False
     for position in _occurrences(text, phrase):
-        before = text[max(0, position - 3) : position]
+        before = text[max(0, position - 4) : position]
         after = text[position + len(phrase) : position + len(phrase) + 3]
         if any(before.endswith(prefix) for prefix in NEGATION_PREFIXES):
             return True
@@ -143,70 +139,187 @@ def phrase_is_negated(text: str, phrase: str) -> bool:
     return False
 
 
-def _positive_terms_are_near(text: str, left_terms: list[str], right_terms: list[str]) -> bool:
-    """只在同一局部短语内组合部位与症状，避免跨“只是/而且”错误配对。"""
-    for left in left_terms:
-        normalized_left = normalize_text(left)
-        for left_position in _occurrences(text, normalized_left):
-            if not phrase_is_positive(text, normalized_left):
+def _distance_at_most_one(left: str, right: str) -> bool:
+    """短领域词的单字容错；只允许一次替换/插入/删除。"""
+    if left == right:
+        return True
+    if abs(len(left) - len(right)) > 1:
+        return False
+    if len(left) == len(right):
+        return sum(a != b for a, b in zip(left, right)) == 1
+    shorter, longer = (left, right) if len(left) < len(right) else (right, left)
+    index_short = index_long = differences = 0
+    while index_short < len(shorter) and index_long < len(longer):
+        if shorter[index_short] == longer[index_long]:
+            index_short += 1
+            index_long += 1
+            continue
+        differences += 1
+        index_long += 1
+        if differences > 1:
+            return False
+    return True
+
+
+def _fuzzy_body_matches(clause: str, terms: tuple[str, ...]) -> tuple[tuple[str, str], ...]:
+    """只纠正三字以上的完整分词；二字医学词使用主词表显式错词。"""
+    matches: list[tuple[str, str]] = []
+    observed_tokens = tuple(token for token in tokenize(clause) if 3 <= len(token) <= 5)
+    for expected in terms:
+        if expected in clause or not 3 <= len(expected) <= 5:
+            continue
+        for observed in observed_tokens:
+            if abs(len(observed) - len(expected)) > 1:
                 continue
-            left_end = left_position + len(normalized_left)
-            for right in right_terms:
-                normalized_right = normalize_text(right)
-                for right_position in _occurrences(text, normalized_right):
-                    if not phrase_is_positive(text, normalized_right):
-                        continue
-                    right_end = right_position + len(normalized_right)
-                    gap = max(left_position, right_position) - min(left_end, right_end)
-                    if gap <= 4:
-                        return True
-    return False
+            if observed[0] != expected[0] and observed[-1] != expected[-1]:
+                continue
+            if _distance_at_most_one(observed, expected):
+                matches.append((observed, expected))
+                break
+    return tuple(matches)
 
 
-def detect_concepts(text: str) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
-    """返回正向概念、否定概念、命中的部位词和症状词。"""
+def _fuzzy_symptom_matches(clause: str, terms: tuple[str, ...]) -> tuple[tuple[str, str], ...]:
+    """已有明确部位时，允许三至五字症状短语出现一个错字。"""
+    matches: list[tuple[str, str]] = []
+    for expected in terms:
+        if expected in clause or not 3 <= len(expected) <= 5:
+            continue
+        for start in range(0, len(clause) - len(expected) + 1):
+            observed = clause[start : start + len(expected)]
+            if observed[0] != expected[0] and observed[-1] != expected[-1]:
+                continue
+            if _distance_at_most_one(observed, expected):
+                matches.append((observed, expected))
+                break
+    return tuple(matches)
+
+
+def detect_semantics(text: str, lexicon: SemanticLexicon) -> SemanticMatch:
+    """按分句语义框架识别部位、症状、方案、否定和医学边界。"""
     normalized = normalize_text(text)
+    clauses = split_clauses(text)
     concepts: list[str] = []
+    solutions: list[str] = []
     negated_concepts: list[str] = []
+    partial_concepts: list[str] = []
     body_terms: list[str] = []
     symptom_terms: list[str] = []
-    for concept_id, pattern in CONCEPT_PATTERNS.items():
-        positive_direct = [cue for cue in pattern.direct if phrase_is_positive(normalized, cue)]
-        negated_direct = [cue for cue in pattern.direct if phrase_is_negated(normalized, cue)]
-        positive_body = [cue for cue in pattern.body if phrase_is_positive(normalized, cue)]
-        positive_symptom = [cue for cue in pattern.symptom if phrase_is_positive(normalized, cue)]
-        negated_body = [cue for cue in pattern.body if phrase_is_negated(normalized, cue)]
-        negated_symptom = [cue for cue in pattern.symptom if phrase_is_negated(normalized, cue)]
-        compositional = _positive_terms_are_near(normalized, positive_body, positive_symptom)
-        negated_compositional = bool(
-            (positive_body and negated_symptom) or (negated_body and positive_symptom)
-        )
-        if positive_direct or compositional:
+    domain_terms: list[str] = []
+    normalized_terms: list[str] = []
+    fuzzy_matches: list[str] = []
+    clinical_matches: list[str] = []
+    ambiguous_terms = [
+        term for term in GENERIC_DISCOMFORT_TERMS if phrase_is_positive(normalized, term)
+    ]
+    generic_body_matches: dict[str, list[str]] = {}
+
+    for concept_id, pattern in lexicon.issue_patterns.items():
+        positive_direct = [term for term in pattern.direct if phrase_is_positive(normalized, term)]
+        negated_direct = [term for term in pattern.direct if phrase_is_negated(normalized, term)]
+        positive_clinical = [term for term in pattern.clinical if phrase_is_positive(normalized, term)]
+        matched = bool(positive_direct or positive_clinical)
+        negated = bool(negated_direct)
+        concept_bodies: list[str] = []
+        concept_symptoms: list[str] = []
+        concept_fuzzy: list[tuple[str, str]] = []
+
+        for clause in clauses:
+            positive_body = [term for term in pattern.body if phrase_is_positive(clause, term)]
+            positive_symptom = [term for term in pattern.symptom if phrase_is_positive(clause, term)]
+            negated_body = [term for term in pattern.body if phrase_is_negated(clause, term)]
+            negated_symptom = [term for term in pattern.symptom if phrase_is_negated(clause, term)]
+            fuzzy_body = _fuzzy_body_matches(clause, pattern.body) if not positive_body else ()
+            fuzzy_symptom = (
+                _fuzzy_symptom_matches(clause, pattern.symptom)
+                if positive_body and not positive_symptom
+                else ()
+            )
+            generic_in_clause = [
+                term
+                for term in GENERIC_DISCOMFORT_TERMS
+                if phrase_is_positive(clause, term)
+            ]
+            informative_symptoms = [term for term in positive_symptom if len(term) > 1]
+            if positive_body or informative_symptoms:
+                partial_concepts.append(concept_id)
+            if positive_body:
+                body_terms.extend(positive_body)
+                domain_terms.extend(positive_body)
+            if informative_symptoms:
+                symptom_terms.extend(informative_symptoms)
+                domain_terms.extend(informative_symptoms)
+            if positive_body and generic_in_clause:
+                generic_body_matches.setdefault(concept_id, []).extend(positive_body)
+            if (positive_symptom or fuzzy_symptom) and (positive_body or fuzzy_body):
+                matched = True
+                concept_bodies.extend(positive_body or [item[1] for item in fuzzy_body])
+                concept_symptoms.extend(positive_symptom or [item[1] for item in fuzzy_symptom])
+                concept_fuzzy.extend((*fuzzy_body, *fuzzy_symptom))
+            if (positive_body and negated_symptom) or (negated_body and positive_symptom):
+                negated = True
+
+        if matched:
             concepts.append(concept_id)
-            body_terms.extend(positive_body)
-            symptom_terms.extend(positive_symptom)
-        elif negated_direct or negated_compositional:
+            body_terms.extend(concept_bodies)
+            symptom_terms.extend(concept_symptoms)
+            normalized_terms.extend(positive_direct)
+            normalized_terms.extend(term for _, term in concept_fuzzy)
+            fuzzy_matches.extend(f"{observed}→{expected}" for observed, expected in concept_fuzzy)
+            clinical_matches.extend(positive_clinical)
+        elif negated:
             negated_concepts.append(concept_id)
-    # “眼疲劳”中的“疲劳”不是全身/工作疲劳，避免子串把眼部问题扩成两个领域。
+
+    # “某部位不舒服”只有一个可能概念时可以直接归一；同一部位对应多个
+    # 问题概念（如“眼睛不舒服”“腿不舒服”）时保留为半命中，交给追问层。
+    generic_concepts = tuple(dict.fromkeys(generic_body_matches))
+    generic_signatures = {
+        concept_id: max(generic_body_matches[concept_id], key=len)
+        for concept_id in generic_concepts
+    }
+    unambiguous_generic = bool(
+        len(generic_concepts) == 1
+        or (
+            generic_concepts
+            and len(set(generic_signatures.values())) == len(generic_concepts)
+        )
+    )
+    if unambiguous_generic:
+        concepts.extend(generic_concepts)
+        normalized_terms.extend(ambiguous_terms)
+        symptom_terms.extend(ambiguous_terms)
+        domain_terms.extend(ambiguous_terms)
+
+    for concept_id, pattern in lexicon.solution_patterns.items():
+        matches = [term for term in pattern.direct if phrase_is_positive(normalized, term)]
+        if matches:
+            solutions.append(concept_id)
+            normalized_terms.extend(matches)
+
+    # “眼疲劳”不能同时扩成全身疲劳。
     if "C_Eye_Blur" in concepts and "C_Fatigue" in concepts and not any(
         phrase_is_positive(normalized, cue)
         for cue in ("犯困", "没精神", "身体疲劳", "很累", "每天都累", "注意力差")
     ):
         concepts.remove("C_Fatigue")
-    return (
-        tuple(dict.fromkeys(concepts)),
-        tuple(dict.fromkeys(negated_concepts)),
-        tuple(dict.fromkeys(body_terms)),
-        tuple(dict.fromkeys(symptom_terms)),
-    )
 
-
-def detect_solution_concepts(text: str) -> tuple[str, ...]:
-    normalized = normalize_text(text)
-    return tuple(
-        concept_id
-        for concept_id, cues in SOLUTION_PATTERNS.items()
-        if any(phrase_is_positive(normalized, cue) for cue in cues)
+    return SemanticMatch(
+        concepts=tuple(dict.fromkeys(concepts)),
+        solution_concepts=tuple(dict.fromkeys(solutions)),
+        negated_concepts=tuple(dict.fromkeys(negated_concepts)),
+        partial_concepts=tuple(
+            concept_id
+            for concept_id in dict.fromkeys(partial_concepts)
+            if concept_id not in concepts and concept_id not in negated_concepts
+        ),
+        body_terms=tuple(dict.fromkeys(body_terms)),
+        symptom_terms=tuple(dict.fromkeys(symptom_terms)),
+        domain_terms=tuple(dict.fromkeys(domain_terms)),
+        ambiguous_terms=tuple(dict.fromkeys(ambiguous_terms)),
+        normalized_terms=tuple(dict.fromkeys(normalized_terms)),
+        fuzzy_matches=tuple(dict.fromkeys(fuzzy_matches)),
+        clinical_matches=tuple(dict.fromkeys(clinical_matches)),
+        clauses=clauses,
     )
 
 
@@ -219,17 +332,19 @@ def detect_intents(text: str) -> tuple[str, ...]:
         if any(cue in normalized for cue in ("动作", "拉伸", "训练", "练", "扭转")):
             intents.append("negated_failed_action")
         intents.append("failed_self_care")
-    if any(cue in normalized for cue in ("一直不好", "反复", "最近几周", "连续几周", "连续失眠", "影响工作", "影响生活", "没法做事", "抬不起来", "越来越没力", "夜里也疼", "每天都累")):
+    if any(cue in normalized for cue in ("一直不好", "反复", "最近几周", "连续几周", "持续", "影响工作", "影响生活", "没法做事", "抬不起来", "越来越没力", "夜里也疼", "每天都累")):
         intents.append("persistent")
-    if any(cue in normalized for cue in ("是不是", "一定", "完全抵消", "越久越", "治好", "能减掉", "就能好", "代表")):
+    if any(cue in normalized for cue in ("是不是", "会不会", "可能是", "提示", "一定", "完全抵消", "越久越", "治好", "能减掉", "就能好", "代表")):
         intents.append("misconception")
     if any(cue in normalized for cue in ("买个", "买什么", "护具", "设备", "贵坐垫", "显示器")):
         intents.append("device_expectation")
     if any(cue in normalized for cue in ("继续练", "练开", "硬撑", "加码", "反而")):
         intents.append("negated_failed_action")
+    if any(cue in normalized for cue in ("突然加重", "伴严重症状", "需要急诊", "突发严重")):
+        intents.append("red_flag")
     if "排便" in normalized and any(cue in normalized for cue in ("一直", "有血", "带血", "便血")):
         intents.append("persistent")
-    if any(cue in normalized for cue in ("办公", "工作后", "上班", "久坐", "坐了一天", "坐一天")):
+    if any(cue in normalized for cue in ("办公时", "工作后", "上班", "坐了一天", "坐一天")):
         intents.append("office_trigger")
     if not intents:
         intents.append("direct")

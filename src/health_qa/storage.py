@@ -215,6 +215,7 @@ class InteractionStore:
             turns.append(
                 {
                     "query": row["query_text"],
+                    "status": str(response.get("status", "")) if isinstance(response, dict) else "",
                     "primary": primary if isinstance(primary, dict) else None,
                     "related": [item for item in related if isinstance(item, dict)],
                 }

@@ -7,6 +7,7 @@ const conversationList = document.querySelector("#conversation-list");
 const activeConversationTitle = document.querySelector("#active-conversation-title");
 const contextStatus = document.querySelector("#context-status");
 const newConversationButton = document.querySelector("#new-conversation");
+const scopePresetButtons = [...document.querySelectorAll("[data-preset-question]")];
 let currentRequestId = null;
 let activeConversationId = "";
 let conversationBusy = false;
@@ -107,6 +108,11 @@ function shortTime(value) {
   return new Intl.DateTimeFormat("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(date);
 }
 
+function titleFromQuery(query) {
+  const compact = query.trim().replace(/\s+/g, " ");
+  return compact.length > 24 ? `${compact.slice(0, 24)}…` : compact || "新对话";
+}
+
 function renderConversationList(items) {
   conversationList.replaceChildren();
   if (!items.length) {
@@ -174,6 +180,20 @@ async function createConversation() {
   } finally {
     conversationBusy = false;
     newConversationButton.disabled = false;
+  }
+}
+
+async function startPresetConversation(button) {
+  const query = button.dataset.presetQuestion?.trim();
+  if (!query || conversationBusy) return;
+  button.classList.add("launching");
+  button.setAttribute("aria-busy", "true");
+  try {
+    const created = await createConversation();
+    if (created) await submitQuery(query);
+  } finally {
+    button.classList.remove("launching");
+    button.removeAttribute("aria-busy");
   }
 }
 
@@ -284,10 +304,13 @@ function traceGrid(data) {
   const grid = element("div", "trace-grid");
   const context = data.context || {};
   const dialogue = data.dialogue_understanding || {};
+  const queryUnderstanding = data.query_understanding || {};
   const conceptLabels = new Map((data.concepts || []).map((item) => [item.concept_id, item.label]));
   const conceptLabel = (id) => conceptLabels.get(id) || id;
   const dialogueIntent = dialogue.intent === "alternative_after_failed_intervention"
     ? "已尝试方案无效，转为替代方案"
+    : dialogue.intent === "clarification_follow_up"
+    ? "承接上一轮追问补充"
     : dialogue.intent === "follow_up" ? "承接上一轮" : "独立问题";
   const rows = [
     ["识别到的部位", data.analysis?.body_terms?.join("、") || "无"],
@@ -296,6 +319,8 @@ function traceGrid(data) {
     ["候选健康概念", (data.analysis?.concept_candidates || []).map(conceptLabel).join("、") || "无可靠候选"],
     ["候选方案概念", (data.analysis?.solution_candidates || []).map(conceptLabel).join("、") || "无"],
     ["辅助检索词", data.analysis?.expanded_terms?.join("、") || "无"],
+    ["语义归一", data.analysis?.normalized_terms?.join("、") || "无需替换"],
+    ["错字容错", data.analysis?.fuzzy_matches?.join("、") || "未触发"],
     ["口语别名命中", data.analysis?.alias_matches?.join("、") || "无"],
     ["否定项排除", [...(data.analysis?.negated_terms || []), ...(data.analysis?.negated_concepts || [])].join("、") || "无"],
     ["最终扩展概念", (data.concepts || []).map((item) => item.label).join("、") || "未触发"],
@@ -305,6 +330,9 @@ function traceGrid(data) {
     ["对话意图", `${dialogueIntent}·${dialogue.source === "llm" ? "LLM 歧义解析" : "本地规则"}`],
     ["已尝试/排除", (dialogue.excluded_record_ids || []).join("、") || "无"],
     ["意图模型", dialogue.llm?.used ? `${dialogue.llm.model} · ${dialogue.llm.note}` : dialogue.llm?.note || "未调用"],
+    ["零召回第三路", queryUnderstanding.used
+      ? `${queryUnderstanding.model} · ${queryUnderstanding.concept_ids?.map(conceptLabel).join("、") || "要求澄清"}`
+      : queryUnderstanding.note || "未调用"],
     ["大模型", data.llm?.note || "未调用"],
     ["生成引用", (data.llm?.cited_record_ids || []).join("、") || "未使用生成回答"],
   ];
@@ -465,11 +493,32 @@ function renderOk(data) {
 }
 
 function renderState(data) {
-  const className = data.status === "safety" ? "safety" : ["out_of_scope", "medical_boundary"].includes(data.status) ? "out-of-scope" : "";
+  const className = data.status === "safety"
+    ? "safety"
+    : data.status === "needs_clarification"
+    ? "clarification"
+    : ["out_of_scope", "medical_boundary"].includes(data.status)
+    ? "out-of-scope"
+    : "";
   const card = element("article", `state-card ${className}`);
-  card.append(element("p", "eyebrow", data.status === "safety" ? "SAFETY FIRST" : "SYSTEM NOTICE"));
+  const eyebrow = data.status === "safety"
+    ? "SAFETY FIRST"
+    : data.status === "needs_clarification"
+    ? "NEED A LITTLE MORE DETAIL"
+    : "SYSTEM NOTICE";
+  card.append(element("p", "eyebrow", eyebrow));
   card.append(element("h2", "", data.title));
   card.append(element("p", "", data.message));
+  if (data.status === "needs_clarification" && data.clarification?.options?.length) {
+    const choices = element("div", "clarification-choices");
+    data.clarification.options.forEach((option) => {
+      const button = element("button", "clarification-choice", option.label);
+      button.type = "button";
+      button.addEventListener("click", () => submitQuery(option.query));
+      choices.append(button);
+    });
+    card.append(choices, element("p", "clarification-hint", "也可以直接在下方输入框补充你的具体情况。"));
+  }
   if (data.safety?.length) {
     const safety = element("div", "safety-list");
     data.safety.forEach((note) => safety.append(element("div", "safety-item", note)));
@@ -482,6 +531,7 @@ async function submitQuery(query) {
   const cleanQuery = query.trim();
   if (!cleanQuery || conversationBusy) return;
   if (!activeConversationId && !(await createConversation())) return;
+  if (activeConversationTitle.textContent === "新对话") activeConversationTitle.textContent = titleFromQuery(cleanQuery);
   intro.hidden = true;
   addQueryBubble(cleanQuery);
   showLoading();
@@ -495,12 +545,16 @@ async function submitQuery(query) {
     conversation.append(["ok", "boundary_evidence"].includes(data.status) ? renderOk(data) : renderState(data));
     const context = data.context || {};
     const alternative = data.dialogue_understanding?.intent === "alternative_after_failed_intervention";
-    contextStatus.textContent = alternative
+    contextStatus.textContent = data.status === "needs_clarification"
+      ? "等待补充描述 · 可点击选项或继续输入"
+      : alternative
       ? "已识别已尝试方案 · 本轮改为替代建议"
       : context.used_for_retrieval
       ? "本轮已承接上一轮语境"
       : `已保存 ${context.available_turns + 1} 轮 · 可继续追问`;
-    await Promise.all([loadConversations(), loadStats()]);
+    const [conversationItems] = await Promise.all([loadConversations(), loadStats()]);
+    const activeSummary = conversationItems.find((item) => item.conversation_id === activeConversationId);
+    if (activeSummary?.title) activeConversationTitle.textContent = activeSummary.title;
   } catch (error) {
     removeLoading();
     const card = element("article", "state-card safety");
@@ -531,6 +585,9 @@ input.addEventListener("keydown", (event) => {
 
 document.querySelectorAll(".example-chip").forEach((button) => {
   button.addEventListener("click", () => submitQuery(button.textContent));
+});
+scopePresetButtons.forEach((button) => {
+  button.addEventListener("click", () => startPresetConversation(button));
 });
 newConversationButton.addEventListener("click", createConversation);
 document.querySelector("#refresh-conversations").addEventListener("click", loadConversations);
@@ -641,23 +698,51 @@ async function loadOntology() {
         const lane = element("section", `ontology-lane ${className}`);
         lane.append(element("h2", "", title));
         lane.append(element("p", "", `${rootId} · 下列为直接或间接子类`));
-        const nodeGrid = element("div", "node-grid");
-        const descendants = data.nodes.filter((node) => {
-          let current = node;
-          const visited = new Set();
-          while (current?.parent && !visited.has(current.id)) {
-            visited.add(current.id);
-            if (current.parent === rootId) return true;
-            current = data.nodes.find((candidate) => candidate.id === current.parent);
-          }
-          return false;
-        });
-        descendants.forEach((node) => {
-          const card = element("div", "ontology-node");
-          card.append(element("strong", "", node.label), element("small", "", `${node.id} · ${node.individuals || 0}个个体`));
-          nodeGrid.append(card);
-        });
-        lane.append(nodeGrid);
+        if (rootId === "MedicalBoundary") {
+          const boundaryGrid = element("div", "boundary-node-grid");
+          (data.boundaries || []).forEach((boundary) => {
+            const card = element("article", `ontology-boundary-card ${boundary.id.toLowerCase().replace("b_", "")}`);
+            const heading = element("div", "ontology-boundary-heading");
+            heading.append(element("strong", "", boundary.label), element("span", "", boundary.id));
+            card.append(heading, element("p", "ontology-boundary-message", boundary.message));
+            card.append(element("p", "boundary-relation-count", `${boundary.linked_records} 条知识通过 has_boundary 归入此级`));
+            if (boundary.rules?.length) {
+              const details = element("details", "boundary-trigger-details");
+              const termCount = boundary.rules.reduce((total, rule) => total + rule.terms.length, 0);
+              details.append(element("summary", "", `查看 ${boundary.rules.length} 条直接触发规则 · ${termCount} 种表述`));
+              const list = element("ul");
+              boundary.rules.forEach((rule) => {
+                const item = element("li");
+                item.append(element("code", "", rule.rule_id), document.createTextNode(` ${rule.terms.join("、")}`));
+                list.append(item);
+              });
+              details.append(list);
+              card.append(details);
+            } else {
+              card.append(element("p", "boundary-trigger-mode", "由命中知识记录的安全等级归类，不会仅凭单个词直接触发。"));
+            }
+            boundaryGrid.append(card);
+          });
+          lane.append(boundaryGrid);
+        } else {
+          const nodeGrid = element("div", "node-grid");
+          const descendants = data.nodes.filter((node) => {
+            let current = node;
+            const visited = new Set();
+            while (current?.parent && !visited.has(current.id)) {
+              visited.add(current.id);
+              if (current.parent === rootId) return true;
+              current = data.nodes.find((candidate) => candidate.id === current.parent);
+            }
+            return false;
+          });
+          descendants.forEach((node) => {
+            const card = element("div", "ontology-node");
+            card.append(element("strong", "", node.label), element("small", "", `${node.id} · ${node.individuals || 0}个个体`));
+            nodeGrid.append(card);
+          });
+          lane.append(nodeGrid);
+        }
         board.append(lane);
       });
   } catch (error) {

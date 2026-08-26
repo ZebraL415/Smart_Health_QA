@@ -7,11 +7,25 @@ from ..models import (
     LLMGenerationResult,
     LLMIntentCandidate,
     LLMIntentResult,
+    LLMQueryConcept,
+    LLMQueryUnderstandingResult,
 )
 
 
 class DisabledLLMProvider:
     name = "disabled"
+
+    def understand_query(
+        self,
+        query: str,
+        concepts: tuple[LLMQueryConcept, ...],
+    ) -> LLMQueryUnderstandingResult:
+        del query, concepts
+        return LLMQueryUnderstandingResult(
+            used=False,
+            status="disabled",
+            note="LLM 未启用，零召回问题保持本地拒答",
+        )
 
     def interpret(
         self,
