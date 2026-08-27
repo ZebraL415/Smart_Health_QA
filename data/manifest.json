@@ -1,6 +1,6 @@
 {
-  "build_timestamp": "2026-08-25T00:00:00+08:00",
-  "data_version": "3.1.1",
+  "build_timestamp": "2026-08-27T00:00:00+08:00",
+  "data_version": "3.1.2",
   "generator_version": "1.1.0",
   "inputs": [
     {
@@ -24,9 +24,9 @@
       "sha256": "33352406eea33897ea6323e43f89c333c9355e27f8e04913c9b52fae49bad919"
     },
     {
-      "bytes": 6289,
+      "bytes": 6520,
       "path": "database/master/query_lexicon.csv",
-      "sha256": "7fdfa50f794770a16cddb48e111cf5621a4fcf10395d50a454a49bb765282a47"
+      "sha256": "932e1e35ba276fe47dec7bfd0e67a2d8ebed4e6b34a76e730b7b17d6474b7504"
     },
     {
       "bytes": 107640,
@@ -103,9 +103,9 @@
       "sha256": "3e5aef5b1683e5427e2f639163117db73ac7f75256af7f461726be2e45c7463d"
     },
     {
-      "bytes": 15669,
+      "bytes": 15945,
       "path": "config/query_lexicon.json",
-      "sha256": "ea0d4bc8e3f5b2d9fe6ae755f351ea261f81b39cedfce2cdefb53b13c5cc0f2c"
+      "sha256": "6c83b38695f7ee3e419ebcaaddd11a647b2e6ac46e820fab97580dfd06d8458c"
     }
   ],
   "review_disclosure": "全部 active 记录已完成来源与逻辑审计，但尚未由持证临床人员逐条医学审核。",

@@ -112,8 +112,10 @@ class AnswerService:
         concept_ids = set(analysis.partial_concepts)
         body_terms = self._compact_terms(analysis.body_terms)
         recognized = body_terms or self._compact_terms(analysis.domain_terms)
+        normalized_focus = ""
 
         if concept_ids & {"C_Wrist", "C_Thumb_Hand"}:
+            normalized_focus = "手腕/手部"
             options = [
                 ("疼痛或酸痛", "手腕疼痛或酸痛怎么办"),
                 ("发麻或刺痛", "手腕发麻或刺痛怎么办"),
@@ -121,6 +123,7 @@ class AnswerService:
                 ("明显无力、影响抓握", "手腕明显无力或影响抓握"),
             ]
         elif concept_ids & {"C_Leg_Swelling", "C_Leg_Cramp", "C_DVT_Concern"}:
+            normalized_focus = "下肢"
             options = [
                 ("酸痛、发紧或抽筋", "腿酸痛发紧或抽筋怎么办"),
                 ("肿胀或沉重", "腿肿胀沉重怎么办"),
@@ -128,16 +131,26 @@ class AnswerService:
                 ("无力或走不稳", "下肢无力或走不稳怎么办"),
             ]
         elif concept_ids & {"C_Eye_Dry", "C_Eye_Blur"}:
+            normalized_focus = "眼部"
             options = [
                 ("干涩、刺痛或流泪", "眼睛干涩刺痛或流泪怎么办"),
                 ("看不清或视物模糊", "看屏幕后视物模糊怎么办"),
                 ("突然视力下降", "视力突然下降"),
             ]
         elif concept_ids & {"C_Headache", "C_Dizziness"}:
+            normalized_focus = "头部"
             options = [
                 ("头痛或发紧", "久坐工作后头痛发紧怎么办"),
                 ("头晕或站不稳", "工作时头晕或站不稳怎么办"),
                 ("突然剧烈头痛", "突然剧烈头痛"),
+            ]
+        elif concept_ids & {"C_Bloating", "C_Constipation"}:
+            normalized_focus = "腹部/消化相关"
+            options = [
+                ("胀气、腹胀或饭后胀", "肚子胀、腹胀或饭后胀怎么办"),
+                ("便秘或排便困难", "便秘或排便困难怎么办"),
+                ("肚子变大、腰围或体重变化", "肚子大或腰围增加怎么调整"),
+                ("持续或明显腹痛、呕吐", "持续腹痛或呕吐，需要就医吗"),
             ]
         else:
             options = [
@@ -151,8 +164,12 @@ class AnswerService:
         if recognized:
             target = "、".join(recognized)
             option_text = "、".join(f"“{label}”" for label, _query in options)
+            normalization_note = (
+                f"（归入“{normalized_focus}”）" if normalized_focus else ""
+            )
             question = (
-                f"我识别到你在说“{target}”，但现在还不能确定具体是哪种不适。"
+                f"我识别到你在说“{target}”{normalization_note}，"
+                "但现在还不能确定具体是哪种不适。"
                 f"请补充更接近{option_text}中的哪一种。"
             )
         else:
@@ -163,6 +180,7 @@ class AnswerService:
         return {
             "reason": analysis.clarification_reason or "insufficient_domain_detail",
             "recognized_terms": recognized,
+            "normalized_focus": normalized_focus,
             "concept_ids": list(analysis.partial_concepts),
             "question": question,
             "options": [

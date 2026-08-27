@@ -150,6 +150,31 @@ class CoreV3AcceptanceTest(unittest.TestCase):
         self.assertTrue(follow_up["context"]["used_for_retrieval"])
         self.assertFalse(follow_up["llm"]["used"])
 
+    def test_abdominal_colloquial_terms_use_digestive_clarification(self) -> None:
+        for query in ("疼肚子", "肚子疼", "腹部不舒服", "内脏不舒服"):
+            with self.subTest(query=query):
+                payload = self.app.answer_service.answer(query, enable_llm=False)
+                self.assertEqual(payload["status"], "needs_clarification")
+                clarification = payload["clarification"]
+                self.assertEqual(clarification["normalized_focus"], "腹部/消化相关")
+                labels = {option["label"] for option in clarification["options"]}
+                self.assertIn("胀气、腹胀或饭后胀", labels)
+                self.assertIn("便秘或排便困难", labels)
+                self.assertNotIn("眼睛", labels)
+                self.assertNotIn("手腕或手部", labels)
+                self.assertFalse(payload["llm"]["used"])
+
+        resolved = (
+            ("肚子胀、腹胀或饭后胀怎么办", "C_Bloating"),
+            ("便秘或排便困难怎么办", "C_Constipation"),
+            ("肚子大或腰围增加怎么调整", "C_Sedentary_Weight"),
+        )
+        for query, concept_id in resolved:
+            with self.subTest(query=query):
+                payload = self.app.answer_service.answer(query, enable_llm=False)
+                self.assertEqual(payload["status"], "ok")
+                self.assertEqual(payload["primary"]["concept_id"], concept_id)
+
     def test_semantic_synonyms_long_queries_and_typos_are_recalled(self) -> None:
         cases = (
             ("久坐之后感觉屁股变大了怎么变回去", "ok", "C_Sedentary_Weight"),

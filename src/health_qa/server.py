@@ -38,7 +38,7 @@ def existing_health_qa_url(host: str, port: int) -> str | None:
 
 
 class HealthQARequestHandler(BaseHTTPRequestHandler):
-    server_version = "HealthQA/3.0.1"
+    server_version = "HealthQA/3.1.2"
 
     @property
     def app(self) -> HealthQAApplication:

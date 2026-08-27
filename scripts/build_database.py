@@ -22,8 +22,8 @@ RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 OWL = "http://www.w3.org/2002/07/owl#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
-BUILD_TIME = "2026-08-25T00:00:00+08:00"
-DATA_VERSION = "3.1.1"
+BUILD_TIME = "2026-08-27T00:00:00+08:00"
+DATA_VERSION = "3.1.2"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:

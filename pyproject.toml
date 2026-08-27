@@ -1,6 +1,6 @@
 [project]
 name = "health-qa-experiment"
-version = "3.0.1"
+version = "3.1.2"
 description = "面向办公室久坐人群的本地、可解释、跨平台健康科普问答实验系统"
 requires-python = ">=3.10,<3.14"
 dependencies = ["jieba==0.42.1"]
