@@ -142,10 +142,19 @@ class InteractionStore:
         with self._connect() as connection:
             connection.execute(
                 """
-                INSERT OR REPLACE INTO interactions (
+                INSERT INTO interactions (
                     request_id, created_at, query_text, status, mode,
                     primary_record_id, confidence_label, response_json, conversation_id
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(request_id) DO UPDATE SET
+                    created_at = excluded.created_at,
+                    query_text = excluded.query_text,
+                    status = excluded.status,
+                    mode = excluded.mode,
+                    primary_record_id = excluded.primary_record_id,
+                    confidence_label = excluded.confidence_label,
+                    response_json = excluded.response_json,
+                    conversation_id = excluded.conversation_id
                 """,
                 (
                     payload["request_id"],
@@ -169,8 +178,21 @@ class InteractionStore:
             if title == "新对话":
                 title = self._title_from_query(payload.get("query", ""))
             connection.execute(
-                "UPDATE conversations SET title = ?, updated_at = ? WHERE conversation_id = ?",
-                (title, payload["created_at"], conversation_id),
+                """
+                UPDATE conversations
+                SET title = ?,
+                    updated_at = CASE
+                        WHEN updated_at < ? THEN ?
+                        ELSE updated_at
+                    END
+                WHERE conversation_id = ?
+                """,
+                (
+                    title,
+                    payload["created_at"],
+                    payload["created_at"],
+                    conversation_id,
+                ),
             )
 
     def conversation_context(self, conversation_id: str, limit: int = 3) -> tuple[str, ...]:

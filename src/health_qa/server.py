@@ -38,7 +38,7 @@ def existing_health_qa_url(host: str, port: int) -> str | None:
 
 
 class HealthQARequestHandler(BaseHTTPRequestHandler):
-    server_version = "HealthQA/3.1.2"
+    server_version = "HealthQA/3.2.0"
 
     @property
     def app(self) -> HealthQAApplication:
@@ -143,6 +143,13 @@ class HealthQARequestHandler(BaseHTTPRequestHandler):
                 limit = 50
             self._json({"items": self.app.conversations(limit)})
             return
+        if parsed.path.startswith("/api/enhancements/"):
+            task_id = unquote(parsed.path.removeprefix("/api/enhancements/"))
+            try:
+                self._json(self.app.enhancement(task_id))
+            except ValueError as exc:
+                self._json({"error": str(exc)}, HTTPStatus.NOT_FOUND)
+            return
         if parsed.path.startswith("/api/conversations/"):
             conversation_id = unquote(parsed.path.removeprefix("/api/conversations/"))
             try:
@@ -167,11 +174,20 @@ class HealthQARequestHandler(BaseHTTPRequestHandler):
             if parsed.path == "/api/query":
                 query = data.get("query")
                 conversation_id = data.get("conversation_id", "")
+                progressive_llm = data.get("progressive_llm", False)
                 if not isinstance(query, str):
                     raise ValueError("query 必须是字符串")
                 if not isinstance(conversation_id, str):
                     raise ValueError("conversation_id 必须是字符串")
-                self._json(self.app.ask(query, conversation_id))
+                if not isinstance(progressive_llm, bool):
+                    raise ValueError("progressive_llm 必须是布尔值")
+                self._json(
+                    self.app.ask(
+                        query,
+                        conversation_id,
+                        progressive_llm=progressive_llm,
+                    )
+                )
                 return
             if parsed.path == "/api/conversations":
                 self._json(self.app.create_conversation(), HTTPStatus.CREATED)
@@ -216,9 +232,13 @@ class HealthQAServer(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, address: tuple[str, int], app: HealthQAApplication, web_root: Path) -> None:
-        super().__init__(address, HealthQARequestHandler)
         self.app = app
         self.web_root = web_root
+        super().__init__(address, HealthQARequestHandler)
+
+    def server_close(self) -> None:
+        self.app.close()
+        super().server_close()
 
 
 def create_server(

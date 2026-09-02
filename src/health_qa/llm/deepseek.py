@@ -27,6 +27,7 @@ from .query import (
     validate_query_understanding_payload,
 )
 from .ollama import (
+    MAX_GENERATED_POINTS,
     MAX_POINT_CHARS,
     MAX_RESPONSE_BYTES,
     MAX_SUMMARY_CHARS,
@@ -465,7 +466,7 @@ class DeepSeekLLMProvider:
                 "summary 必须引用 primary_record_id；每段 evidence_ids 必须穷举实际使用的所有记录。",
                 "只要写入某条记录的动作、数字、条件或设置，就必须引用该 record_id。",
                 "不得输出药物、剂量、处方、确诊、手术建议、URL、source_id 或证据没有的数字。",
-                "summary 自然回应问题并串联建议；points 只补充不同的行动细节，避免机械复述。",
+                "summary 自然回应问题并串联建议；points 只输出 1—2 个不同的行动细节，避免机械复述。",
                 "严格返回一个 JSON 对象，不要 Markdown、解释文字或代码围栏。",
             ],
             "json_shape": schema,
@@ -529,7 +530,7 @@ class DeepSeekLLMProvider:
                 generated.get("schema_version") != "evidence_answer_v1"
                 or generated.get("primary_record_id") != primary_record_id
                 or not isinstance(raw_points, list)
-                or not 1 <= len(raw_points) <= min(3, len(allowed_ids))
+                or not 1 <= len(raw_points) <= min(MAX_GENERATED_POINTS, len(allowed_ids))
             ):
                 raise OllamaRequestError("evidence_rejected", "受约束回答结构不符合协议")
             summary = _validate_section(

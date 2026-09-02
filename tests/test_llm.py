@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -14,6 +16,7 @@ from health_qa.application import HealthQAApplication  # noqa: E402
 from health_qa.llm.ollama import OllamaLLMProvider, OllamaRequestError  # noqa: E402
 from health_qa.models import (  # noqa: E402
     LLMEvidence,
+    LLMGeneratedSection,
     LLMGenerationResult,
     LLMIntentCandidate,
     LLMIntentResult,
@@ -230,6 +233,86 @@ class QueryAwareStubProvider:
             "display_name": "query test",
             "note": "test",
         }
+
+
+class ProgressiveStubProvider:
+    name = "progressive-stub"
+
+    def __init__(self) -> None:
+        self.generation_calls = 0
+
+    def generate(
+        self,
+        query: str,
+        evidence: tuple[LLMEvidence, ...],
+        primary_record_id: str,
+        related_record_ids: tuple[str, ...],
+        conversation_context: tuple[str, ...] = (),
+    ) -> LLMGenerationResult:
+        del query, conversation_context
+        self.generation_calls += 1
+        evidence_ids = tuple(item.record_id for item in evidence)
+        related_id = next(
+            (record_id for record_id in related_record_ids if record_id in evidence_ids),
+            primary_record_id,
+        )
+        return LLMGenerationResult(
+            used=True,
+            provider=self.name,
+            model="progressive-test",
+            status="success",
+            note="test",
+            latency_ms=8,
+            evidence_verified=True,
+            evidence_record_ids=evidence_ids,
+            cited_record_ids=tuple(dict.fromkeys((primary_record_id, related_id))),
+            ordered_related_ids=tuple(related_record_ids),
+            summary=LLMGeneratedSection(
+                "先结合工作姿势减少手腕持续受力，再按本地证据安排短时放松。",
+                (primary_record_id,),
+            ),
+            points=(
+                LLMGeneratedSection(
+                    "根据当前检索到的方案调整键鼠位置和前臂支撑。",
+                    (related_id,),
+                ),
+            ),
+        )
+
+    def runtime_status(self) -> dict:
+        return {
+            "configured": True,
+            "enabled": True,
+            "provider": self.name,
+            "model": "progressive-test",
+            "state": "ready",
+            "available": True,
+            "display_name": "progressive test",
+            "note": "test",
+        }
+
+
+class BlockingProgressiveStubProvider(ProgressiveStubProvider):
+    def __init__(self) -> None:
+        super().__init__()
+        self.release = threading.Event()
+
+    def generate(
+        self,
+        query: str,
+        evidence: tuple[LLMEvidence, ...],
+        primary_record_id: str,
+        related_record_ids: tuple[str, ...],
+        conversation_context: tuple[str, ...] = (),
+    ) -> LLMGenerationResult:
+        self.release.wait(timeout=1.0)
+        return super().generate(
+            query,
+            evidence,
+            primary_record_id,
+            related_record_ids,
+            conversation_context,
+        )
 
 
 class OllamaProviderTest(unittest.TestCase):
@@ -547,6 +630,113 @@ class ApplicationLLMFlowTest(unittest.TestCase):
         self.assertEqual(payload["primary"]["concept_id"], "C_Wrist")
         self.assertEqual(payload["analysis"]["understanding_source"], "llm")
         self.assertTrue(payload["query_understanding"]["used"])
+
+    def test_in_domain_clarification_can_use_whitelisted_llm_semantic_rescue(self) -> None:
+        provider = QueryAwareStubProvider()
+        app = HealthQAApplication(PROJECT_ROOT, llm_provider=provider)
+        payload = app.answer_service.answer("手腕")
+        self.assertEqual(provider.query_calls, 1)
+        self.assertEqual(payload["status"], "ok")
+        self.assertEqual(payload["primary"]["concept_id"], "C_Wrist")
+        self.assertEqual(payload["analysis"]["understanding_source"], "llm")
+        self.assertTrue(payload["query_understanding"]["used"])
+        app.close()
+
+    def test_progressive_llm_returns_local_first_then_updates_same_turn(self) -> None:
+        provider = ProgressiveStubProvider()
+        with tempfile.TemporaryDirectory(prefix="healthqa_progressive_flow_") as temporary:
+            root = Path(temporary)
+            import shutil
+            shutil.copytree(PROJECT_ROOT / "config", root / "config")
+            shutil.copytree(PROJECT_ROOT / "data", root / "data")
+            app = HealthQAApplication(root, llm_provider=provider)
+            try:
+                conversation = app.create_conversation()
+                initial = app.ask(
+                    "鼠标手怎么缓解",
+                    conversation["conversation_id"],
+                    progressive_llm=True,
+                )
+                self.assertEqual(initial["enhancement"]["state"], "pending")
+                self.assertEqual(initial["llm"]["status"], "pending")
+                self.assertIsNone(initial["generated_answer"])
+
+                task = self._wait_for_enhancement(app, initial["enhancement"]["task_id"])
+                self.assertEqual(task["state"], "completed")
+                final = task["payload"]
+                self.assertEqual(final["request_id"], initial["request_id"])
+                self.assertTrue(final["llm"]["used"])
+                self.assertTrue(final["llm"]["evidence_verified"])
+                self.assertIsNotNone(final["generated_answer"])
+                saved = app.conversation(conversation["conversation_id"])
+                self.assertEqual(len(saved["turns"]), 1)
+                self.assertEqual(saved["turns"][0]["request_id"], initial["request_id"])
+                self.assertIsNotNone(saved["turns"][0]["generated_answer"])
+
+                second_conversation = app.create_conversation()
+                cached_initial = app.ask(
+                    "鼠标手怎么缓解",
+                    second_conversation["conversation_id"],
+                    progressive_llm=True,
+                )
+                cached_task = self._wait_for_enhancement(
+                    app, cached_initial["enhancement"]["task_id"]
+                )
+                self.assertEqual(cached_task["state"], "completed")
+                self.assertEqual(cached_task["payload"]["llm"]["status"], "cache_hit")
+                self.assertTrue(cached_task["payload"]["enhancement"]["cache_hit"])
+                self.assertEqual(provider.generation_calls, 1)
+            finally:
+                app.close()
+
+    def test_progressive_queue_saturation_keeps_local_answer(self) -> None:
+        provider = BlockingProgressiveStubProvider()
+        with tempfile.TemporaryDirectory(prefix="healthqa_progressive_queue_") as temporary:
+            root = Path(temporary)
+            import shutil
+            shutil.copytree(PROJECT_ROOT / "config", root / "config")
+            shutil.copytree(PROJECT_ROOT / "data", root / "data")
+            app = HealthQAApplication(root, llm_provider=provider)
+            app._enhancement_max_pending = 1
+            try:
+                first_conversation = app.create_conversation()
+                first = app.ask(
+                    "鼠标手怎么缓解",
+                    first_conversation["conversation_id"],
+                    progressive_llm=True,
+                )
+                self.assertEqual(first["enhancement"]["state"], "pending")
+
+                second = app.ask(
+                    "久坐腰疼怎么办",
+                    first_conversation["conversation_id"],
+                    progressive_llm=True,
+                )
+                self.assertEqual(second["status"], "ok")
+                self.assertEqual(second["enhancement"]["state"], "fallback")
+                self.assertEqual(second["llm"]["status"], "queue_saturated")
+                self.assertIsNotNone(second["primary"])
+            finally:
+                provider.release.set()
+                self._wait_for_enhancement(app, first["enhancement"]["task_id"])
+                saved = app.conversation(first_conversation["conversation_id"])
+                self.assertEqual(
+                    [turn["query"] for turn in saved["turns"]],
+                    ["鼠标手怎么缓解", "久坐腰疼怎么办"],
+                )
+                app.close()
+
+    @staticmethod
+    def _wait_for_enhancement(
+        app: HealthQAApplication, task_id: str, timeout: float = 2.0
+    ) -> dict:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            task = app.enhancement(task_id)
+            if task["state"] != "pending":
+                return task
+            time.sleep(0.01)
+        raise AssertionError("后台 LLM 增强任务未在限时内完成")
 
 
 if __name__ == "__main__":

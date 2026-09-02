@@ -2,13 +2,19 @@
 
 ## 当前实现
 
-v2.7.0 提供三个实现，并由 `SwitchableLLMProvider` 在运行时路由；红旗、通用诊疗请求和 OWL `has_boundary` 命中均先于模型执行：
+v3.2.0 提供三个实现，并由 `SwitchableLLMProvider` 在运行时路由；红旗、通用诊疗请求和 OWL `has_boundary` 命中均先于模型执行：
 
 - `DisabledLLMProvider`：跳过模型，使用确定性本地模板。
 - `OllamaLLMProvider`：调用本机 `qwen3.5:4b`，基于已检索证据生成逐段引用的整理回答。
 - `DeepSeekLLMProvider`：调用官方 `https://api.deepseek.com/chat/completions`，支持 `deepseek-v4-flash` 与 `deepseek-v4-pro`。
 
-两个真实 Provider 同时实现 `interpret` 和 `generate`。`interpret` 只在“这个动作不管用”等本地规则无法唯一解析的反馈中调用，输出 `dialogue_intent_v1`；`generate` 在约束检索完成后输出 `evidence_answer_v1`。模型默认值位于 `config/settings.json`；系统状态页可切换 Provider/DeepSeek 模型，并输入或清除本次运行的临时 Key。默认选中 DeepSeek，未设置 Key 时无损回退。Ollama 端点限制为本机回环 HTTP；DeepSeek 端点限制为官方 HTTPS 主机。`--no-llm` 可强制关闭全部模型。
+两个真实 Provider 同时实现 `understand_query`、`interpret` 和 `generate`。`understand_query` 只在本地判定为信息不足或超范围时返回本地概念白名单；`interpret` 只在“这个动作不管用”等本地规则无法唯一解析的反馈中调用，输出 `dialogue_intent_v1`；`generate` 在约束检索完成后输出 `evidence_answer_v1`。模型默认值位于 `config/settings.json`；系统状态页可切换 Provider/DeepSeek 模型，并输入或清除本次运行的临时 Key。默认选中 DeepSeek，未设置 Key 时无损回退。Ollama 端点限制为本机回环 HTTP；DeepSeek 端点限制为官方 HTTPS 主机。`--no-llm` 可强制关闭全部模型。
+
+## 3.2 渐进式调用
+
+图形界面默认请求 `progressive_llm=true`。每轮先使用本地语义、CSV、OWL 和安全规则产生完整结果，然后把可增强轮次放入最多 2 个工作线、最多 8 个待处理任务的后台队列。达到上限时新问题直接保留本地结果，不会无限堆积模型请求。页面轮询随机任务 ID；最终结果使用同一 request_id 替换 SQLite 中的同一轮。用户可在模型工作时继续提问。
+
+生成缓存仅保存 `used=true` 且 `evidence_verified=true` 的结果，默认最多 128 项、有效 15 分钟。缓存键包含 Provider、模型、问题、核心/关联 record_id、证据正文和最近上下文，不会把不同模型或不同证据的结果混用。缓存只在当前 Python 进程存在，重启即清空。
 
 ## Provider 配置
 
@@ -35,6 +41,7 @@ $env:DEEPSEEK_API_KEY="sk-你的密钥"  # Windows PowerShell
 ```text
 安全与范围路由
 → 本地规则识别明确的“已尝试但无效”
+→ 信息不足/零召回时，可选 understand_query 只返回概念白名单
 → 仅在代词含糊时调用 interpret，返回 dialogue_intent_v1
 → 按候选白名单排除已尝试方案、提升未尝试方案
 → CSV 约束检索
@@ -46,7 +53,7 @@ $env:DEEPSEEK_API_KEY="sk-你的密钥"  # Windows PowerShell
 → AI 整理回答 + 原始知识依据
 ```
 
-两个生成 Provider 都接收当前问题、最多三条最近用户问题、record_id、concept_id 和回答正文，不接收 source_id、来源标题或 URL。上下文被明确标记为非证据；界面根据通过校验的 record_id 在本地重新绑定 source_id。DeepSeek 请求使用 JSON Output，禁用 thinking，再由同一套本地校验器审核。
+两个生成 Provider 都接收当前问题、最多三条最近用户问题，以及核心记录与排名最高的 3 条补充证据的 record_id、concept_id 和正文，不接收 source_id、来源标题或 URL。缩小的生成证据包用于减少时延和漏引；其余本地关联记录仍完整显示。上下文被明确标记为非证据；界面根据通过校验的 record_id 在本地重新绑定 source_id。DeepSeek 请求使用 JSON Output，禁用 thinking，再由同一套本地校验器审核。
 
 意图阶段同样不接收 source_id、来源标题或 URL，只接收当前问题、最近问题以及上一轮核心/补充候选的 record_id、concept_id、语义类型、关键词和正文。返回对象只有 `schema_version`、`intent`、`use_previous_topic` 和 `tried_record_ids`。`tried_record_ids` 只能来自上一轮 related 候选；核心背景记录和未知编号由本地校验拒绝。意图模型不输出任何健康建议。
 
@@ -90,7 +97,7 @@ $env:DEEPSEEK_API_KEY="sk-你的密钥"  # Windows PowerShell
 - `primary_record_id` 必须等于本地核心记录。
 - summary 必须引用核心记录。
 - 每个 summary/point 必须引用 1—5 个本次检索 record_id。
-- 最多生成 3 个补充段落；summary 最长 360 字、每个补充段落最长 220 字，Schema 与本地代码双重限制。
+- 最多生成 2 个补充段落；summary 最长 360 字、每个补充段落最长 220 字，Schema 与本地代码双重限制。其余本地关联方案仍在界面完整显示。
 - 模型引用顺序可用于调整下方补充卡片顺序，但未引用证据不会丢失。
 
 ## 本地二次校验
@@ -112,8 +119,8 @@ Schema 之外，程序还会检查：
 
 - 红旗症状；
 - 药物、诊断、手术等医疗边界请求；
-- 主题外问题；
-- 空输入、纯符号或无检索结果。
+- 已被本地规则判定的真正主题外问题不会让模型直接生成回答；可选语义阶段仅能返回概念白名单。
+- 空输入或纯符号。
 
 ## 可用性与降级
 
@@ -121,7 +128,7 @@ Schema 之外，程序还会检查：
 
 - Ollama 未启动或模型未下载；
 - DeepSeek Key 缺失/无效、余额不足、限流或网络不可用；
-- 45 秒超时、连接中断或响应超过 64 KiB；
+- DeepSeek 15 秒 / 本地 Ollama 25 秒超时、连接中断或响应超过 64 KiB；
 - 非法 JSON、字段越界、未知证据、文本支持度不足或危险表达；
 - 用户使用 `--no-llm`。
 - 用户在系统状态页关闭 LLM 增强。

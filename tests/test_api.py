@@ -99,6 +99,9 @@ class ApiAndUiTest(unittest.TestCase):
         self.assertIn("provider-configuration", css)
         self.assertIn("boundary_evidence", javascript)
         self.assertIn("SAFETY-BOUND EVIDENCE", javascript)
+        self.assertIn("progressive_llm: true", javascript)
+        self.assertIn("pollEnhancement", javascript)
+        self.assertIn("enhancement-progress", css)
 
     def test_status_knowledge_ontology_and_sources_apis(self) -> None:
         health = self.get_json("/api/health")

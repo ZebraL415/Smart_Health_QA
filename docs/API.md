@@ -7,16 +7,22 @@
 `POST /api/query`
 
 ```json
-{"query": "鼠标手怎么缓解", "conversation_id": "c_xxxxxxxxxxxxxxxx"}
+{"query": "鼠标手怎么缓解", "conversation_id": "c_xxxxxxxxxxxxxxxx", "progressive_llm": true}
 ```
 
 返回状态：`ok`、`invalid`、`needs_clarification`、`out_of_scope`、`medical_boundary`、`boundary_evidence`、`safety`。正常回答包含 analysis、confidence、concepts、primary、related、sources、safety、dialogue_understanding、generated_answer 与 llm；每个原始答案项均有 record_id 和 source_id。
 
-`needs_clarification` 表示已识别到领域内部位或不适，但信息不足以安全选定知识记录。此时 `clarification` 包含 reason、recognized_terms、concept_ids、question 和可点击的 `options[{label, query}]`；该状态由本地规则生成，不调用 LLM。`out_of_scope` 只用于没有可信领域锚点的请求。
+`needs_clarification` 表示已识别到领域内部位或不适，但信息不足以安全选定知识记录。此时 `clarification` 包含 reason、recognized_terms、concept_ids、question 和可点击的 `options[{label, query}]`。LLM 关闭时始终使用本地追问；LLM 开启且请求渐进式增强时，后台可先在本地概念白名单内尝试消歧，仍不能确定时保留追问。`out_of_scope` 只用于没有可信领域锚点的请求。
 
 模型通过校验时，`generated_answer.summary` 和每个 `generated_answer.points[]` 均包含 text 与 evidence_ids。`llm` 提供 used、provider、model、status、latency_ms、fallback_reason、evidence_verified、cited_record_ids 和引用对应的展示顺序。`context` 标识可用历史轮数、是否用于补全检索以及是否传给模型。模型关闭或输出被拒绝时，`generated_answer=null`，primary/related/sources 仍完整返回。
 
 conversation_id 可省略；省略时服务器会自动创建新对话。图形界面总是显式传递当前对话 ID。
+
+`progressive_llm=true` 时，接口先返回本地结果。如果本轮可增强，`enhancement.state` 为 `pending`，并提供 `task_id`、`poll_url`、`poll_after_ms` 和 `local_response_ms`。客户端轮询：
+
+`GET /api/enhancements/{task_id}`
+
+返回 `pending`、`completed`、`fallback` 或 `failed`。完成后 `payload` 是最终问答，其 request_id 与首次本地回答一致，SQLite 中也替换同一轮而不新增重复轮次。`fallback`/`failed` 的 `payload` 保留完整本地回答。不传或传 `false` 时保持同步旧契约。
 
 `dialogue_understanding` 包含 `intent`、`source`、`used_previous_topic`、`tried_record_ids`、`excluded_record_ids`、`preferred_record_ids` 和本次意图模型状态。`source` 为 `deterministic` 或 `llm`。当 intent 为 `alternative_after_failed_intervention` 时，已尝试编号不会再出现在 primary/related 中；模型关闭时明确表达仍可由本地规则处理。
 
@@ -90,7 +96,7 @@ rating 仅允许 `helpful` 或 `unhelpful`。
 - `GET /api/health`：健康检查、核心指标与 Ollama / DeepSeek 运行状态。
 - `GET /api/system`：数据校验和系统状态。
 - `GET /api/knowledge?search=鼠标手&source=S002&limit=30`：知识浏览。
-- `GET /api/ontology`：本体类、110 条 `relieved_by` 与 6 条 `has_boundary` 关系。
+- `GET /api/ontology`：本体类、180 条 `relieved_by` 与 180 条 `has_boundary` 关系。
 - `GET /api/sources`：来源及覆盖记录数。
 - `GET /api/history?limit=20`：兼容旧界面的本机最近单轮交互；新版界面使用 conversations 接口。
 

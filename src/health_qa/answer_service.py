@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+from collections import OrderedDict
+from dataclasses import replace
 from datetime import datetime, timezone
 import re
+import threading
+import time
 from typing import Any
 from uuid import uuid4
 
@@ -33,6 +37,7 @@ PERSISTENT_SYMPTOM_NOTE = (
     "你提到已尝试方案但症状仍在。本轮已不再优先重复该方案；"
     "如疼痛持续、加重或影响日常活动，请及时就医。"
 )
+MAX_LLM_EVIDENCE_RECORDS = 4
 
 
 class AnswerService:
@@ -43,12 +48,106 @@ class AnswerService:
         concept_labels: dict[str, str],
         evidence_links: dict[str, tuple[EvidenceLink, ...]] | None = None,
         llm_provider: LLMProvider | None = None,
+        generation_cache: dict[str, Any] | None = None,
     ) -> None:
         self.retriever = retriever
         self.sources = sources
         self.concept_labels = concept_labels
         self.evidence_links = evidence_links or {}
         self.llm_provider = llm_provider or DisabledLLMProvider()
+        cache_settings = generation_cache or {}
+        self._generation_cache_enabled = bool(cache_settings.get("enabled", True))
+        self._generation_cache_max = min(
+            max(int(cache_settings.get("max_entries", 128)), 1), 512
+        )
+        self._generation_cache_ttl = min(
+            max(float(cache_settings.get("ttl_seconds", 900)), 10.0), 86400.0
+        )
+        self._generation_cache: OrderedDict[
+            tuple[Any, ...], tuple[float, LLMGenerationResult]
+        ] = OrderedDict()
+        self._generation_cache_lock = threading.RLock()
+        self._generation_cache_hits = 0
+        self._generation_cache_misses = 0
+
+    @staticmethod
+    def _compact_context_key(context: tuple[str, ...]) -> tuple[str, ...]:
+        return tuple(" ".join(item.strip().split()).lower() for item in context[-3:])
+
+    def _generation_key(
+        self,
+        query: str,
+        evidence: tuple[LLMEvidence, ...],
+        primary_record_id: str,
+        related_record_ids: tuple[str, ...],
+        conversation_context: tuple[str, ...],
+    ) -> tuple[Any, ...]:
+        provider_status = self.llm_provider.runtime_status()
+        return (
+            str(provider_status.get("selected_provider") or provider_status.get("provider") or self.llm_provider.name),
+            str(provider_status.get("model", "")),
+            " ".join(query.strip().split()).lower(),
+            primary_record_id,
+            tuple(related_record_ids),
+            tuple((item.record_id, item.concept_id, item.answer) for item in evidence),
+            self._compact_context_key(conversation_context),
+        )
+
+    def _generate_with_cache(
+        self,
+        query: str,
+        evidence: tuple[LLMEvidence, ...],
+        primary_record_id: str,
+        related_record_ids: tuple[str, ...],
+        conversation_context: tuple[str, ...],
+    ) -> LLMGenerationResult:
+        key = self._generation_key(
+            query,
+            evidence,
+            primary_record_id,
+            related_record_ids,
+            conversation_context,
+        )
+        now = time.monotonic()
+        if self._generation_cache_enabled:
+            with self._generation_cache_lock:
+                cached = self._generation_cache.get(key)
+                if cached is not None and now - cached[0] <= self._generation_cache_ttl:
+                    self._generation_cache.move_to_end(key)
+                    self._generation_cache_hits += 1
+                    return replace(
+                        cached[1],
+                        status="cache_hit",
+                        latency_ms=0,
+                        note="复用本次运行中已经通过证据校验的 AI 整理结果",
+                    )
+                if cached is not None:
+                    self._generation_cache.pop(key, None)
+                self._generation_cache_misses += 1
+        generation = self.llm_provider.generate(
+            query,
+            evidence,
+            primary_record_id,
+            related_record_ids,
+            conversation_context,
+        )
+        if self._generation_cache_enabled and generation.used and generation.evidence_verified:
+            with self._generation_cache_lock:
+                self._generation_cache[key] = (now, generation)
+                self._generation_cache.move_to_end(key)
+                while len(self._generation_cache) > self._generation_cache_max:
+                    self._generation_cache.popitem(last=False)
+        return generation
+
+    def generation_cache_stats(self) -> dict[str, Any]:
+        with self._generation_cache_lock:
+            return {
+                "enabled": self._generation_cache_enabled,
+                "entries": len(self._generation_cache),
+                "hits": self._generation_cache_hits,
+                "misses": self._generation_cache_misses,
+                "ttl_seconds": int(self._generation_cache_ttl),
+            }
 
     def _enrich_evidence(self, item: dict[str, Any]) -> dict[str, Any]:
         links = self.evidence_links.get(item["record_id"], ())
@@ -506,7 +605,7 @@ class AnswerService:
             if contextual_result["status"] == "ok":
                 result = contextual_result
                 payload["context"]["used_for_retrieval"] = True
-        if result["status"] == "out_of_scope" and enable_llm:
+        if result["status"] in {"out_of_scope", "needs_clarification"} and enable_llm:
             resolver = getattr(self.llm_provider, "understand_query", None)
             if resolver is None:
                 query_understanding = LLMQueryUnderstandingResult(
@@ -574,15 +673,21 @@ class AnswerService:
 
         if result["status"] == "needs_clarification":
             clarification = self._clarification_payload(analysis)
-            payload["query_understanding"].update(
-                status="deterministic_clarification",
-                needs_clarification=True,
-                note="本地规则识别到领域内表达，但信息不足；本轮未调用 LLM",
-            )
-            payload["llm"].update(
-                status="not_invoked_clarification",
-                note="本地已决定先追问补充信息，本轮未调用大模型",
-            )
+            if payload["query_understanding"].get("status") == "not_invoked":
+                payload["query_understanding"].update(
+                    status="deterministic_clarification",
+                    needs_clarification=True,
+                    note="本地规则识别到领域内表达，但信息不足；本轮未调用 LLM",
+                )
+                payload["llm"].update(
+                    status="not_invoked_clarification",
+                    note="本地已决定先追问补充信息，本轮未调用大模型",
+                )
+            else:
+                payload["llm"].update(
+                    status="query_understanding_only",
+                    note="AI 已尝试语义归类，但信息仍不足；为避免猜测，先请用户补充",
+                )
             payload.update(
                 status="needs_clarification",
                 title="先确认一下你的具体感觉",
@@ -705,16 +810,23 @@ class AnswerService:
         ]
         evidence = [primary, *supplement_dicts]
         immutable_evidence = self._immutable_evidence(evidence)
+        llm_evidence = immutable_evidence[:MAX_LLM_EVIDENCE_RECORDS]
+        llm_evidence_ids = {item.record_id for item in llm_evidence}
+        llm_related_ids = tuple(
+            item["record_id"]
+            for item in supplement_dicts
+            if item["record_id"] in llm_evidence_ids
+        )
         evidence_snapshot = tuple(
             (item.record_id, item.source_id, item.concept_id, item.answer)
             for item in immutable_evidence
         )
         if enable_llm:
-            generation = self.llm_provider.generate(
+            generation = self._generate_with_cache(
                 query,
-                immutable_evidence,
+                llm_evidence,
                 primary["record_id"],
-                tuple(item["record_id"] for item in supplement_dicts),
+                llm_related_ids,
                 conversation_context,
             )
             payload["context"]["passed_to_llm"] = bool(conversation_context)

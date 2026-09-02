@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+import copy
+from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import threading
+import time
 from typing import Any
+from uuid import uuid4
 
 from .audit import AuditLogger
 from .answer_service import AnswerService
@@ -70,8 +75,27 @@ class HealthQAApplication:
             concept_labels=self.concept_labels,
             evidence_links=self.evidence_links,
             llm_provider=self.llm_provider,
+            generation_cache=self.settings.get("llm", {}).get("generation_cache", {}),
         )
         self.audit = AuditLogger(self.project_root / "logs" / "audit.jsonl")
+        progressive = self.settings.get("llm", {}).get("progressive", {})
+        self._progressive_enabled = bool(progressive.get("enabled", True))
+        self._enhancement_ttl = min(
+            max(float(progressive.get("task_ttl_seconds", 900)), 60.0), 86400.0
+        )
+        self._enhancement_workers = min(
+            max(int(progressive.get("max_workers", 2)), 1), 4
+        )
+        self._enhancement_max_pending = min(
+            max(int(progressive.get("max_pending_tasks", 8)), self._enhancement_workers),
+            32,
+        )
+        self._enhancement_executor = ThreadPoolExecutor(
+            max_workers=self._enhancement_workers,
+            thread_name_prefix="healthqa-llm",
+        )
+        self._enhancement_lock = threading.RLock()
+        self._enhancements: dict[str, dict[str, Any]] = {}
         self._feature_lock = threading.RLock()
         llm_provider_preference = self.store.get_setting("llm_provider")
         if (
@@ -198,7 +222,128 @@ class HealthQAApplication:
         status = self.llm_provider.runtime_status()
         return {"features": self.feature_settings(), "llm": status}
 
-    def ask(self, query: str, conversation_id: str = "") -> dict[str, Any]:
+    def _prune_enhancements_locked(self) -> None:
+        now = time.monotonic()
+        expired = [
+            task_id
+            for task_id, task in self._enhancements.items()
+            if now - float(task["created_monotonic"]) > self._enhancement_ttl
+        ]
+        for task_id in expired:
+            self._enhancements.pop(task_id, None)
+        if len(self._enhancements) > 128:
+            oldest = sorted(
+                self._enhancements,
+                key=lambda task_id: float(self._enhancements[task_id]["created_monotonic"]),
+            )[: len(self._enhancements) - 128]
+            for task_id in oldest:
+                self._enhancements.pop(task_id, None)
+
+    def _enhancement_public(self, task: dict[str, Any]) -> dict[str, Any]:
+        payload = task.get("payload")
+        return {
+            "task_id": task["task_id"],
+            "state": task["state"],
+            "request_id": task["request_id"],
+            "conversation_id": task["conversation_id"],
+            "created_at": task["created_at"],
+            "updated_at": task["updated_at"],
+            "payload": copy.deepcopy(payload) if isinstance(payload, dict) else None,
+        }
+
+    def enhancement(self, task_id: str) -> dict[str, Any]:
+        with self._enhancement_lock:
+            self._prune_enhancements_locked()
+            task = self._enhancements.get(task_id)
+            if task is None:
+                raise ValueError("增强任务不存在或已过期")
+            return self._enhancement_public(task)
+
+    def _run_enhancement(
+        self,
+        task_id: str,
+        base_payload: dict[str, Any],
+        query: str,
+        conversation_id: str,
+        context: tuple[str, ...],
+        turn_context: tuple[dict[str, Any], ...],
+        ontology_enabled: bool,
+    ) -> None:
+        try:
+            final_payload = self.answer_service.answer(
+                query,
+                conversation_id=conversation_id,
+                conversation_context=context,
+                conversation_turns=turn_context,
+                enable_ontology=ontology_enabled,
+                enable_llm=True,
+            )
+            final_payload["request_id"] = base_payload["request_id"]
+            final_payload["created_at"] = base_payload["created_at"]
+            final_payload["conversation_id"] = conversation_id
+            llm_used = bool(final_payload.get("llm", {}).get("used"))
+            understanding_used = bool(
+                final_payload.get("query_understanding", {}).get("used")
+                or final_payload.get("dialogue_understanding", {}).get("llm", {}).get("used")
+            )
+            changed_route = final_payload.get("status") != base_payload.get("status")
+            state = "completed" if llm_used or understanding_used or changed_route else "fallback"
+            now = datetime.now(timezone.utc).isoformat()
+            if llm_used:
+                enhancement_note = "AI 整理已通过本地证据校验"
+            elif understanding_used or changed_route:
+                enhancement_note = (
+                    "AI 已完成白名单语义理解；最终回答仍来自本地检索或追问"
+                )
+            else:
+                enhancement_note = "模型不可用或输出未通过校验，已保留本地回答"
+            final_payload["enhancement"] = {
+                "requested": True,
+                "strategy": "progressive_polling",
+                "task_id": task_id,
+                "state": state,
+                "local_response_ms": base_payload.get("enhancement", {}).get("local_response_ms"),
+                "cache_hit": final_payload.get("llm", {}).get("status") == "cache_hit",
+                "note": enhancement_note,
+                "completed_at": now,
+            }
+            self.store.save_interaction(final_payload, conversation_id)
+            self.audit.record(final_payload)
+        except Exception as exc:  # pragma: no cover - 后台线程最外层保护
+            state = "failed"
+            now = datetime.now(timezone.utc).isoformat()
+            final_payload = copy.deepcopy(base_payload)
+            final_payload["enhancement"] = {
+                **final_payload.get("enhancement", {}),
+                "state": state,
+                "note": "后台增强失败，已保留完整本地回答",
+                "completed_at": now,
+            }
+            final_payload["llm"] = {
+                **final_payload.get("llm", {}),
+                "used": False,
+                "status": "background_error",
+                "fallback_reason": type(exc).__name__,
+                "note": "后台增强失败，已保留完整本地回答",
+            }
+            self.store.save_interaction(final_payload, conversation_id)
+            self.audit.record(final_payload)
+        with self._enhancement_lock:
+            task = self._enhancements.get(task_id)
+            if task is not None:
+                task.update(
+                    state=state,
+                    updated_at=now,
+                    payload=final_payload,
+                )
+
+    def ask(
+        self,
+        query: str,
+        conversation_id: str = "",
+        *,
+        progressive_llm: bool = False,
+    ) -> dict[str, Any]:
         if conversation_id:
             if not self.store.conversation_exists(conversation_id):
                 raise ValueError("conversation_id 不存在")
@@ -208,17 +353,107 @@ class HealthQAApplication:
         turn_context = self.store.conversation_turn_context(conversation_id, limit=3)
         with self._feature_lock:
             features = dict(self._features)
+        progressive_active = bool(
+            progressive_llm and self._progressive_enabled and features["llm_enabled"]
+        )
+        started = time.perf_counter()
         payload = self.answer_service.answer(
             query[:500],
             conversation_id=conversation_id,
             conversation_context=context,
             conversation_turns=turn_context,
             enable_ontology=features["ontology_enabled"],
-            enable_llm=features["llm_enabled"],
+            enable_llm=False if progressive_active else features["llm_enabled"],
         )
-        self.store.save_interaction(payload, conversation_id)
-        self.audit.record(payload)
+        task_id = ""
+        eligible = progressive_active and payload["status"] in {
+            "ok", "needs_clarification", "out_of_scope"
+        }
+        queue_saturated = False
+        if eligible:
+            with self._enhancement_lock:
+                self._prune_enhancements_locked()
+                pending_count = sum(
+                    task["state"] == "pending" for task in self._enhancements.values()
+                )
+                queue_saturated = pending_count >= self._enhancement_max_pending
+                if not queue_saturated:
+                    task_id = f"e_{uuid4().hex[:20]}"
+                    now = datetime.now(timezone.utc).isoformat()
+                    self._enhancements[task_id] = {
+                        "task_id": task_id,
+                        "state": "pending",
+                        "request_id": payload["request_id"],
+                        "conversation_id": conversation_id,
+                        "created_at": now,
+                        "updated_at": now,
+                        "created_monotonic": time.monotonic(),
+                        "payload": None,
+                    }
+        if task_id:
+            local_response_ms = max(0, int((time.perf_counter() - started) * 1000))
+            provider_status = self.llm_provider.runtime_status()
+            payload["features"]["llm_enabled"] = True
+            payload["llm"].update(
+                used=False,
+                provider=str(provider_status.get("selected_provider") or provider_status.get("provider") or self.llm_provider.name),
+                model=str(provider_status.get("model", "")),
+                status="pending",
+                note="本地答案已先返回，AI 正在后台进行语义理解与证据整理",
+                fallback_reason="",
+            )
+            payload["enhancement"] = {
+                "requested": True,
+                "strategy": "progressive_polling",
+                "task_id": task_id,
+                "poll_url": f"/api/enhancements/{task_id}",
+                "poll_after_ms": 350,
+                "state": "pending",
+                "local_response_ms": local_response_ms,
+                "cache_hit": False,
+                "note": "本地结果已完成；AI 增强不会阻塞继续提问",
+            }
+        elif queue_saturated:
+            payload["llm"].update(
+                status="queue_saturated",
+                note="AI 后台任务已达当前上限，本轮保留完整本地回答",
+                fallback_reason="queue_saturated",
+            )
+            payload["enhancement"] = {
+                "requested": True,
+                "strategy": "progressive_polling",
+                "state": "fallback",
+                "note": "AI 后台正在处理其他问题；当前本地证据回答仍然有效",
+            }
+        else:
+            payload["enhancement"] = {
+                "requested": False,
+                "strategy": "synchronous" if features["llm_enabled"] else "local_only",
+                "state": "not_requested",
+            }
+        try:
+            self.store.save_interaction(payload, conversation_id)
+            self.audit.record(payload)
+        except Exception:
+            if task_id:
+                with self._enhancement_lock:
+                    self._enhancements.pop(task_id, None)
+            raise
+        if task_id:
+            self._enhancement_executor.submit(
+                self._run_enhancement,
+                task_id,
+                copy.deepcopy(payload),
+                query[:500],
+                conversation_id,
+                context,
+                turn_context,
+                features["ontology_enabled"],
+            )
         return payload
+
+    def close(self) -> None:
+        self._enhancement_executor.shutdown(wait=False, cancel_futures=True)
 
     def create_conversation(self) -> dict[str, Any]:
         return self.store.create_conversation()
@@ -253,6 +488,12 @@ class HealthQAApplication:
                 "note": "可在系统状态中手动开启；关闭时使用确定性本地知识回答",
             }
         llm_status["user_enabled"] = features["llm_enabled"]
+        with self._enhancement_lock:
+            self._prune_enhancements_locked()
+            enhancement_counts = {
+                state: sum(task["state"] == state for task in self._enhancements.values())
+                for state in ("pending", "completed", "fallback", "failed")
+            }
         return {
             "app_name": self.settings["app_name"],
             "version": self.settings["version"],
@@ -261,6 +502,13 @@ class HealthQAApplication:
             "ontology_error": self.ontology_error,
             "llm_enabled": llm_status["enabled"],
             "llm": llm_status,
+            "progressive_llm": {
+                "enabled": self._progressive_enabled,
+                "max_workers": self._enhancement_workers,
+                "max_pending_tasks": self._enhancement_max_pending,
+                "tasks": enhancement_counts,
+            },
+            "llm_cache": self.answer_service.generation_cache_stats(),
             "features": features,
             "validation_ok": self.validation["ok"],
             "data_version": self.data_manifest["data_version"],

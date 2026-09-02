@@ -33,6 +33,7 @@ from .query import (
 MAX_RESPONSE_BYTES = 64 * 1024
 MAX_SUMMARY_CHARS = 360
 MAX_POINT_CHARS = 220
+MAX_GENERATED_POINTS = 2
 MIN_GROUNDING_COVERAGE = 0.12
 UNSAFE_GENERATION_PATTERNS = tuple(
     re.compile(pattern, re.IGNORECASE)
@@ -512,7 +513,7 @@ class OllamaLLMProvider:
                     "type": "array",
                     "items": section_schema,
                     "minItems": 1,
-                    "maxItems": min(3, len(allowed_ids)),
+                    "maxItems": min(MAX_GENERATED_POINTS, len(allowed_ids)),
                 },
             },
             "required": ["schema_version", "primary_record_id", "summary", "points"],
@@ -587,7 +588,7 @@ class OllamaLLMProvider:
                 generated.get("schema_version") != "evidence_answer_v1"
                 or generated.get("primary_record_id") != primary_record_id
                 or not isinstance(raw_points, list)
-                or not 1 <= len(raw_points) <= min(3, len(allowed_ids))
+                or not 1 <= len(raw_points) <= min(MAX_GENERATED_POINTS, len(allowed_ids))
             ):
                 raise OllamaRequestError("evidence_rejected", "受约束回答结构不符合协议")
             summary = _validate_section(

@@ -206,7 +206,9 @@ async function openConversation(conversationId) {
     conversation.replaceChildren();
     data.turns.forEach((turn) => {
       addQueryBubble(turn.query);
-      conversation.append(["ok", "boundary_evidence"].includes(turn.status) ? renderOk(turn) : renderState(turn));
+      const responseNode = renderResponse(turn);
+      conversation.append(responseNode);
+      if (turn.enhancement?.state === "pending") pollEnhancement(turn, responseNode);
     });
     currentRequestId = data.turns.at(-1)?.request_id || null;
     intro.hidden = data.turns.length > 0;
@@ -420,6 +422,27 @@ function generatedAnswerCard(data) {
   return section;
 }
 
+function enhancementBanner(data) {
+  const enhancement = data.enhancement || {};
+  if (!enhancement.requested || !["pending", "fallback", "failed"].includes(enhancement.state)) return null;
+  const pending = enhancement.state === "pending";
+  const banner = element("section", `enhancement-progress ${pending ? "pending" : "fallback"}`);
+  banner.setAttribute("role", "status");
+  banner.dataset.enhancementTask = enhancement.task_id || "";
+  const indicator = element("span", pending ? "enhancement-spinner" : "enhancement-fallback-mark", pending ? "" : "↪");
+  const copy = element("div");
+  copy.append(element("strong", "", pending ? "本地回答已就绪，AI 正在后台增强" : "已保留本地证据回答"));
+  copy.append(element(
+    "small",
+    "",
+    pending
+      ? `你可以继续提问；增强完成后会自动更新${Number.isFinite(enhancement.local_response_ms) ? ` · 本地响应 ${enhancement.local_response_ms} ms` : ""}`
+      : enhancement.note || "模型不可用或输出未通过证据校验，不影响当前回答。",
+  ));
+  banner.append(indicator, copy);
+  return banner;
+}
+
 function visibleCoreAnswer(data) {
   const core = element("section", "core-answer visible-core");
   const alternative = data.dialogue_understanding?.intent === "alternative_after_failed_intervention";
@@ -479,9 +502,13 @@ function renderOk(data) {
   badges.append(element("span", `confidence ${data.confidence.level}`, data.confidence.label));
   if (boundary) badges.append(element("span", "model-badge", "需专业判断"));
   if (data.llm.used) badges.append(element("span", "model-badge", `${data.llm.model} · 知识增强生成`));
+  else if (data.query_understanding?.used) badges.append(element("span", "model-badge", `${data.query_understanding.model} · 语义增强`));
+  else if (data.enhancement?.state === "pending") badges.append(element("span", "model-badge pending", "AI 增强中"));
   head.append(headingCopy, badges);
 
   const body = element("div", "answer-body");
+  const progress = enhancementBanner(data);
+  if (progress) body.append(progress);
   body.append(data.generated_answer ? generatedAnswerCard(data) : visibleCoreAnswer(data));
   body.append(visibleRelated(data));
   body.append(evidenceDetails(data));
@@ -509,6 +536,8 @@ function renderState(data) {
   card.append(element("p", "eyebrow", eyebrow));
   card.append(element("h2", "", data.title));
   card.append(element("p", "", data.message));
+  const progress = enhancementBanner(data);
+  if (progress) card.append(progress);
   if (data.status === "needs_clarification" && data.clarification?.options?.length) {
     const choices = element("div", "clarification-choices");
     data.clarification.options.forEach((option) => {
@@ -527,6 +556,58 @@ function renderState(data) {
   return card;
 }
 
+function renderResponse(data) {
+  const node = ["ok", "boundary_evidence"].includes(data.status) ? renderOk(data) : renderState(data);
+  node.dataset.requestId = data.request_id || "";
+  return node;
+}
+
+function wait(milliseconds) {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
+
+async function pollEnhancement(data, responseNode) {
+  const enhancement = data.enhancement || {};
+  const pollUrl = enhancement.poll_url || (enhancement.task_id ? `/api/enhancements/${encodeURIComponent(enhancement.task_id)}` : "");
+  if (!pollUrl || enhancement.state !== "pending") return;
+  const interval = Math.min(Math.max(Number(enhancement.poll_after_ms) || 350, 200), 1500);
+  let failures = 0;
+  for (let attempt = 0; attempt < 120 && responseNode.isConnected; attempt += 1) {
+    await wait(interval);
+    if (!responseNode.isConnected) return;
+    try {
+      const task = await api(pollUrl);
+      failures = 0;
+      if (task.state === "pending") continue;
+      if (task.payload) {
+        const replacement = renderResponse(task.payload);
+        responseNode.replaceWith(replacement);
+        currentRequestId = task.payload.request_id || currentRequestId;
+        contextStatus.textContent = task.state === "completed"
+          ? task.payload.enhancement?.cache_hit
+            ? "AI 增强已从安全缓存完成"
+            : task.payload.llm?.evidence_verified
+            ? "AI 整理已完成并通过证据校验"
+            : "AI 语义理解已完成 · 回答仍由本地证据提供"
+          : "AI 未通过校验 · 已保留本地回答";
+      }
+      return;
+    } catch (error) {
+      failures += 1;
+      if (failures < 3) continue;
+      const banner = responseNode.querySelector(".enhancement-progress");
+      if (banner) {
+        banner.className = "enhancement-progress fallback";
+        banner.replaceChildren(
+          element("span", "enhancement-fallback-mark", "↪"),
+          element("small", "", "增强任务已中断；当前本地证据回答仍然有效。"),
+        );
+      }
+      return;
+    }
+  }
+}
+
 async function submitQuery(query) {
   const cleanQuery = query.trim();
   if (!cleanQuery || conversationBusy) return;
@@ -539,13 +620,21 @@ async function submitQuery(query) {
   input.disabled = true;
   conversationBusy = true;
   try {
-    const data = await postJSON("/api/query", { query: cleanQuery, conversation_id: activeConversationId });
+    const data = await postJSON("/api/query", {
+      query: cleanQuery,
+      conversation_id: activeConversationId,
+      progressive_llm: true,
+    });
     currentRequestId = data.request_id;
     removeLoading();
-    conversation.append(["ok", "boundary_evidence"].includes(data.status) ? renderOk(data) : renderState(data));
+    const responseNode = renderResponse(data);
+    conversation.append(responseNode);
+    if (data.enhancement?.state === "pending") pollEnhancement(data, responseNode);
     const context = data.context || {};
     const alternative = data.dialogue_understanding?.intent === "alternative_after_failed_intervention";
-    contextStatus.textContent = data.status === "needs_clarification"
+    contextStatus.textContent = data.enhancement?.state === "pending"
+      ? "本地结果已显示 · AI 正在后台增强"
+      : data.status === "needs_clarification"
       ? "等待补充描述 · 可点击选项或继续输入"
       : alternative
       ? "已识别已尝试方案 · 本轮改为替代建议"
@@ -970,7 +1059,7 @@ function renderFeatureControls(stats) {
   controls.append(featureToggle(
     "llm_enabled",
     "LLM 增强",
-    "调用当前选中的 LLM 整理检索证据；关闭或失败时自动回到确定性知识回答。",
+    "先给出确定性本地回答，再由当前 LLM 在后台补强语义和证据表达；关闭或失败都不影响本地结果。",
     features.llm_enabled,
     features.llm_available,
   ));
@@ -993,6 +1082,11 @@ async function loadSystem() {
       ["知识规模", `${stats.metrics.records} 条`, `${stats.metrics.classes} 类 / ${stats.metrics.relations} 条关系 / ${stats.data_statistics?.cited_sources || 0} 个已引用来源（${stats.metrics.sources} 个登记）`],
       ["来源与审核", "100% 已绑定证据", stats.data_review || "审核信息未提供"],
       ["大模型接口", stats.llm.display_name, stats.llm.note],
+      [
+        "渐进式 AI 增强",
+        stats.progressive_llm?.enabled ? "已启用" : "未启用",
+        `后台并发 ${stats.progressive_llm?.max_workers || 0} · 待处理 ${stats.progressive_llm?.tasks?.pending || 0}/${stats.progressive_llm?.max_pending_tasks || 0} · 缓存 ${stats.llm_cache?.entries || 0} 项 / ${stats.llm_cache?.hits || 0} 次命中`,
+      ],
       ["本机会话", `${stats.metrics.conversations} 个`, `${stats.metrics.interactions} 轮问答 / ${stats.metrics.feedback} 条反馈`],
     ];
     grid.replaceChildren();

@@ -18,6 +18,7 @@ class AuditLogger:
         primary = payload.get("primary") or {}
         related = payload.get("related") or []
         dialogue = payload.get("dialogue_understanding", {})
+        enhancement = payload.get("enhancement", {})
         entry = {
             "created_at": payload.get("created_at"),
             "request_id": payload.get("request_id"),
@@ -58,6 +59,9 @@ class AuditLogger:
                 if payload.get("generated_answer")
                 else 0
             ),
+            "enhancement_task_id": enhancement.get("task_id", ""),
+            "enhancement_state": enhancement.get("state", "not_requested"),
+            "enhancement_cache_hit": enhancement.get("cache_hit", False),
         }
         with self._lock, self.path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
